@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Evidence for the low-power pipelined DCT processor</title>
+<style>
+/*{{CSS}}*/
+</style>
+</head>
+<body data-build="{{BUILD_ID}}" data-live="pending">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="top-in">
+  <span class="brand">Pipelined DCT evidence</span>
+  <nav class="nav" aria-label="Sections">
+    <a href="#claims">Claims</a><a href="#verify">Re-run here</a><a href="#accuracy">Accuracy</a>
+    <a href="#photos">Photos and sizes</a><a href="#pipeline">Pipeline</a><a href="#constants">Constants</a>
+    <a href="#hardware">FPGA</a><a href="#reproduce">Reproduce</a>
+  </nav>
+  <button class="btn" id="theme" type="button" aria-label="Colour theme">Theme: auto</button>
+</div></div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Novel low-power pipelined DCT processor for real-time IoT applications</h1>
+    <p class="cite" id="cite"></p>
+    <div class="hero-stat" id="hero"></div>
+    <p class="lede" id="hero-lede"></p>
+  </section>
+
+  <section id="claims">
+    <h2>Claims and how each one is established</h2>
+    <p class="lede">Every number on this page is computed by the repository's own code, or quoted from the paper and marked as quoted. The basis column says which.</p>
+    <div class="card" id="claims-card"></div>
+  </section>
+
+  <section id="verify">
+    <h2>Re-run in this browser</h2>
+    <p class="lede">These checks run when the page opens, with a model written for this page (<code>model.js</code>) and the vector files embedded in it. It shares no code with the Python models.</p>
+    <div id="verify-body"></div>
+  </section>
+
+  <section id="accuracy">
+    <h2>Accuracy</h2>
+    <p class="lede">Errors against double-precision references: SQNR of the 1-D transforms on random 8-bit frames; PSNR and SSIM of photographs reconstructed from the processors' 2-D coefficients.</p>
+    <div id="accuracy-body"></div>
+  </section>
+
+  <section id="photos">
+    <h2>Photographs at several sizes</h2>
+    <p class="lede">Twelve photographs at their own sizes and three of them on a resolution ladder from QCIF to 1080p, through the 8&#215;8 and 16&#215;16 processors.</p>
+    <div id="photos-body"></div>
+  </section>
+
+  <section id="pipeline">
+    <h2>Pipeline</h2>
+    <p class="lede">Four stages with one stage controller each; every register advances with the global clock enable, so the input may pause anywhere.</p>
+    <div id="pipeline-body"></div>
+  </section>
+
+  <section id="constants">
+    <h2>Rotation unit constants</h2>
+    <div id="constants-body"></div>
+  </section>
+
+  <section id="hardware">
+    <h2>FPGA figures</h2>
+    <div id="hardware-body"></div>
+  </section>
+
+  <section id="reproduce">
+    <h2>Reproduce</h2>
+    <div id="reproduce-body"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script type="application/json" id="evidence">{{EVIDENCE_JSON}}</script>
+<script type="application/json" id="vectors">{{VECTORS_JSON}}</script>
+<script type="application/json" id="fpga">{{FPGA_JSON}}</script>
+<script>
+/*{{JS}}*/
+</script>
+</body>
+</html>

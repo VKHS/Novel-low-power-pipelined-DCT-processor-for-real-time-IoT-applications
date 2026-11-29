@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdct"
+version = "1.0.0"
+description = "Bit-accurate and cycle-accurate models of the novel low-power pipelined DCT processor"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abdolvahab Khalili Sadaghiani" }]
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "scikit-image>=0.19", "matplotlib>=3.5", "pillow>=9"]
+figures = ["matplotlib>=3.5", "scikit-image>=0.19", "pillow>=9"]
+
+[tool.setuptools]
+packages = ["pdct"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

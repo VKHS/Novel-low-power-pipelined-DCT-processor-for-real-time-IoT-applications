@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this processor or code, please cite the article below."
+title: "Novel low-power pipelined DCT processor for real-time IoT applications: models, RTL, HLS and experiments"
+authors:
+  - family-names: "Khalili Sadaghiani"
+    given-names: "Abdolvahab"
+    orcid: "https://orcid.org/0000-0003-4870-2768"
+repository-code: "https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Novel low-power pipelined DCT processor for real-time IoT applications"
+  authors:
+    - family-names: "Khalili Sadaghiani"
+      given-names: "AbdolVahab"
+    - family-names: "Forouzandeh"
+      given-names: "Behjat"
+  journal: "Journal of Real-Time Image Processing"
+  volume: 20
+  year: 2023
+  doi: "10.1007/s11554-023-01304-9"

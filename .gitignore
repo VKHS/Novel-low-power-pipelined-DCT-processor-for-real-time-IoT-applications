@@ -1,0 +1,12 @@
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build_hls_*/
+*.vvp
+*.vcd
+.Xil/
+vivado*.jou
+vivado*.log
+artifact/data/fpga_measured.json.bak

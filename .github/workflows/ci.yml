@@ -1,0 +1,81 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e "python[test]"
+      - name: Unit tests, ranges, cycle models, generated files and vectors up to date, build record fresh
+        run: pytest -q python/tests
+      - name: Command line
+        run: python -m pdct info
+
+  artifact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install (the versions recorded in artifact/data/evidence.json)
+        run: |
+          pip install numpy==2.5.3 scikit-image==0.26.0 pillow==12.3.0 matplotlib==3.11.2 pytest
+          pip install -e python
+      - name: Results page - every number equals a fresh run
+        run: python scripts/make_artifact.py --check
+      - name: Results report - docs/results.md equals the build record
+        run: python scripts/report.py | diff - docs/results.md
+      - name: Results page - JavaScript checks against the vectors
+        run: node artifact/tests/selfcheck.js artifact/index.html
+      - name: Results page - every in-browser check passes (headless Chrome)
+        run: |
+          timeout 300 google-chrome --headless=new --no-sandbox --disable-gpu \
+            --virtual-time-budget=60000 --dump-dom "file://$PWD/artifact/index.html" > /tmp/dom.html
+          grep -o '<body[^>]*>' /tmp/dom.html
+          grep -q 'data-live="pass"' /tmp/dom.html
+
+  rtl:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog and Verilator
+        run: sudo apt-get update && sudo apt-get install -y iverilog verilator
+      - name: Lint (Verilator)
+        run: |
+          verilator --lint-only -Wall -Wno-fatal -Irtl rtl/*.v --top-module pdct8_core
+          verilator --lint-only -Wall -Wno-fatal -Irtl rtl/*.v --top-module pdct8_2d
+      - name: Simulate every streamed vector set
+        run: python3 scripts/run_rtl.py
+
+  hls-csim:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: C simulation with the stand-in headers
+        run: python3 scripts/run_hls_csim.py
+      - name: C simulation with the official ap_int headers
+        run: |
+          git clone --depth 1 https://github.com/Xilinx/HLS_arbitrary_Precision_Types.git /tmp/ap_types
+          python3 scripts/run_hls_csim.py --ap-include /tmp/ap_types/include
+
+  octave:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GNU Octave
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave
+      - name: MATLAB model against the golden vectors
+        run: octave --no-gui --eval "addpath('matlab'); run_tests"
