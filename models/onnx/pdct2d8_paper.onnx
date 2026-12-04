@@ -1,0 +1,1094 @@
+pdct.modelfiles1.0"se.liu.pdct(2‹Bit-accurate model of the 2-D 8 x 8 DCT processor (row pass, transpose buffer, column pass) with the paper's constants, from the paper "Novel low-power pipelined DCT processor for real-time IoT applications" (Journal of Real-Time Image Processing 20, 49, 2023, doi:10.1007/s11554-023-01304-9) and its repository https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications. The paper's 8-point pipeline: stage 1 butterflies, stage 2 safe scaling (von Neumann rounding) and butterflies, stage 3 safe scaling, sqrt(2)/2 scaling and butterflies, stage 4 the shared rotation unit (COR.1-COR.3: radius scale-up, Gaussian-integer rotation, radius scale-down, rounding half to even). Inputs: x, signed 8-bit samples carried as int32 (blocks [frames, M, M], rows in raster order); W, the word length (int64 scalar, 8 ... 24). Outputs: X, the processor's output words (int32, two's complement, the same integers as the RTL, HLS and MATLAB models and the golden vectors); X_dct, the same scaled by (M/4) 2^-F, F = W - 10 to the orthonormal DCT-II. Integers are int64 inside; an arithmetic right shift by s is (z - (z & (2^s - 1))) / 2^s; the rounding primitives are local functions of the domain 'pdct' (rno1: von Neumann rounding; rno<s>: round half to odd; rne<s>: round half to even; rnd<s>: round half up). Node names give the place of every operation in the architecture. Traced from the repository's Python model, so the graph is that model operation for operation; checked against the golden vectors in ONNX Runtime.:õ”
+-
+xv1input/input_int64_1"Cast*	
+to 
+1
+v1
+c_0v2input/word0_2"Gather*
+axis 
+!
+W
+c_9v3rows/align/F_3"Sub
++
+v3
+c_0v4rows/align/left_shift_4"Max
+0
+c_1v5rows/align/one_u64_5"Cast*	
+to 
+1
+v4v6rows/align/shift_u64_6"Cast*	
+to 
+?
+v5
+v6v7rows/align/pow2_7"BitShift*
+	direction"LEFT 
+0
+v7v8rows/align/pow2_i64_8"Cast*	
+to 
++
+v3
+c_0v9rows/align/W_below_9_9"Less
++
+v2
+v8v10rows/align/x_shifted_10"Mul
+)
+v2v11rows/align/rno1_11"rno1:pdct
+1
+v9
+v11
+v10v12rows/align/aligned_12"Where
+3
+v1
+c_1v13input/word1_13"Gather*
+axis 
+,
+v13
+v8v14rows/align/x_shifted_14"Mul
+*
+v13v15rows/align/rno1_15"rno1:pdct
+1
+v9
+v15
+v14v16rows/align/aligned_16"Where
+3
+v1
+c_2v17input/word2_17"Gather*
+axis 
+,
+v17
+v8v18rows/align/x_shifted_18"Mul
+*
+v17v19rows/align/rno1_19"rno1:pdct
+1
+v9
+v19
+v18v20rows/align/aligned_20"Where
+3
+v1
+c_3v21input/word3_21"Gather*
+axis 
+,
+v21
+v8v22rows/align/x_shifted_22"Mul
+*
+v21v23rows/align/rno1_23"rno1:pdct
+1
+v9
+v23
+v22v24rows/align/aligned_24"Where
+3
+v1
+c_4v25input/word4_25"Gather*
+axis 
+,
+v25
+v8v26rows/align/x_shifted_26"Mul
+*
+v25v27rows/align/rno1_27"rno1:pdct
+1
+v9
+v27
+v26v28rows/align/aligned_28"Where
+3
+v1
+c_5v29input/word5_29"Gather*
+axis 
+,
+v29
+v8v30rows/align/x_shifted_30"Mul
+*
+v29v31rows/align/rno1_31"rno1:pdct
+1
+v9
+v31
+v30v32rows/align/aligned_32"Where
+3
+v1
+c_6v33input/word6_33"Gather*
+axis 
+,
+v33
+v8v34rows/align/x_shifted_34"Mul
+*
+v33v35rows/align/rno1_35"rno1:pdct
+1
+v9
+v35
+v34v36rows/align/aligned_36"Where
+3
+v1
+c_7v37input/word7_37"Gather*
+axis 
+,
+v37
+v8v38rows/align/x_shifted_38"Mul
+*
+v37v39rows/align/rno1_39"rno1:pdct
+1
+v9
+v39
+v38v40rows/align/aligned_40"Where
+(
+v12
+v40v41rows/stage1/Add_41"Add
+(
+v16
+v20v42rows/stage1/Add_42"Add
+(
+v16
+v20v43rows/stage1/Sub_43"Sub
+(
+v24
+v28v44rows/stage1/Add_44"Add
+(
+v24
+v28v45rows/stage1/Sub_45"Sub
+(
+v32
+v36v46rows/stage1/Add_46"Add
+(
+v32
+v36v47rows/stage1/Sub_47"Sub
+(
+v12
+v40v48rows/stage1/Sub_48"Sub
++
+v41v49rows/stage2/rno1_49"rno1:pdct
++
+v42v50rows/stage2/rno1_50"rno1:pdct
++
+v43v51rows/stage2/rno1_51"rno1:pdct
++
+v44v52rows/stage2/rno1_52"rno1:pdct
++
+v45v53rows/stage2/rno1_53"rno1:pdct
++
+v46v54rows/stage2/rno1_54"rno1:pdct
++
+v47v55rows/stage2/rno1_55"rno1:pdct
++
+v48v56rows/stage2/rno1_56"rno1:pdct
+(
+v52
+v49v57rows/stage2/Add_57"Add
+(
+v50
+v54v58rows/stage2/Add_58"Add
+(
+v51
+v55v59rows/stage2/Add_59"Add
+(
+v52
+v49v60rows/stage2/Sub_60"Sub
+(
+v50
+v54v61rows/stage2/Sub_61"Sub
+(
+v51
+v55v62rows/stage2/Sub_62"Sub
++
+v57v63rows/stage3/rno1_63"rno1:pdct
++
+v58v64rows/stage3/rno1_64"rno1:pdct
++
+v59v65rows/stage3/rno1_65"rno1:pdct
++
+v60v66rows/stage3/rno1_66"rno1:pdct
++
+v53v67rows/stage3/rno1_67"rno1:pdct
++
+v61v68rows/stage3/rno1_68"rno1:pdct
++
+v62v69rows/stage3/rno1_69"rno1:pdct
++
+v56v70rows/stage3/rno1_70"rno1:pdct
+-
+v53
+c_8v71rows/stage3/ss2/shl3_71"Mul
+-
+v53
+c_2v72rows/stage3/ss2/shl1_72"Mul
+,
+v71
+v72v73rows/stage3/ss2/Add_73"Add
+,
+v73
+v53v74rows/stage3/ss2/Add_74"Add
+/
+v74v75rows/stage3/ss2/rno4_75"rno4:pdct
+-
+v56
+c_8v76rows/stage3/ss2/shl3_76"Mul
+-
+v56
+c_2v77rows/stage3/ss2/shl1_77"Mul
+,
+v76
+v77v78rows/stage3/ss2/Add_78"Add
+,
+v78
+v56v79rows/stage3/ss2/Add_79"Add
+/
+v79v80rows/stage3/ss2/rno4_80"rno4:pdct
+(
+v64
+v63v81rows/stage3/Add_81"Add
+(
+v63
+v64v82rows/stage3/Sub_82"Sub
+(
+v65
+v75v83rows/stage3/Add_83"Add
+(
+v75
+v65v84rows/stage3/Sub_84"Sub
+(
+v68
+v80v85rows/stage3/Add_85"Add
+(
+v80
+v68v86rows/stage3/Sub_86"Sub
+4
+v85
+c_16v87rows/stage4/COR.1/rsu/shl4_87"Mul
+3
+v85
+c_4v88rows/stage4/COR.1/rsu/shl2_88"Mul
+2
+v87
+v88v89rows/stage4/COR.1/rsu/Add_89"Add
+4
+v83
+c_16v90rows/stage4/COR.1/rsu/shl4_90"Mul
+3
+v83
+c_4v91rows/stage4/COR.1/rsu/shl2_91"Mul
+2
+v90
+v91v92rows/stage4/COR.1/rsu/Add_92"Add
+8
+c_10
+v89v93!rows/stage4/COR.1/rotation/mul_93"Mul
+8
+c_m2
+v92v94!rows/stage4/COR.1/rotation/mul_94"Mul
+7
+v93
+v94v95!rows/stage4/COR.1/rotation/Sub_95"Sub
+8
+c_m2
+v89v96!rows/stage4/COR.1/rotation/mul_96"Mul
+8
+c_10
+v92v97!rows/stage4/COR.1/rotation/mul_97"Mul
+7
+v96
+v97v98!rows/stage4/COR.1/rotation/Add_98"Add
+7
+v95
+c_1024v99rows/stage4/COR.1/rsd/shl10_99"Mul
+7
+v95
+c_256v100rows/stage4/COR.1/rsd/shl8_100"Mul
+5
+v99
+v100v101rows/stage4/COR.1/rsd/Add_101"Add
+:
+v101v102rows/stage4/COR.1/rsd/rne18_102"rne18:pdct
+9
+v98
+c_1024v103rows/stage4/COR.1/rsd/shl10_103"Mul
+0
+v103v104rows/stage4/COR.1/rsd/Neg_104"Neg
+7
+v98
+c_256v105rows/stage4/COR.1/rsd/shl8_105"Mul
+6
+v104
+v105v106rows/stage4/COR.1/rsd/Sub_106"Sub
+:
+v106v107rows/stage4/COR.1/rsd/rne18_107"rne18:pdct
+6
+v66
+c_16v108rows/stage4/COR.2/rsu/shl4_108"Mul
+5
+v66
+c_8v109rows/stage4/COR.2/rsu/shl3_109"Mul
+6
+v108
+v109v110rows/stage4/COR.2/rsu/Add_110"Add
+5
+v66
+c_2v111rows/stage4/COR.2/rsu/shl1_111"Mul
+6
+v110
+v111v112rows/stage4/COR.2/rsu/Add_112"Add
+5
+v112
+v66v113rows/stage4/COR.2/rsu/Add_113"Add
+6
+v69
+c_16v114rows/stage4/COR.2/rsu/shl4_114"Mul
+5
+v69
+c_8v115rows/stage4/COR.2/rsu/shl3_115"Mul
+6
+v114
+v115v116rows/stage4/COR.2/rsu/Add_116"Add
+5
+v69
+c_2v117rows/stage4/COR.2/rsu/shl1_117"Mul
+6
+v116
+v117v118rows/stage4/COR.2/rsu/Add_118"Add
+5
+v118
+v69v119rows/stage4/COR.2/rsu/Add_119"Add
+;
+c_50
+v113v120"rows/stage4/COR.2/rotation/mul_120"Mul
+;
+c_21
+v119v121"rows/stage4/COR.2/rotation/mul_121"Mul
+;
+v120
+v121v122"rows/stage4/COR.2/rotation/Sub_122"Sub
+;
+c_21
+v113v123"rows/stage4/COR.2/rotation/mul_123"Mul
+;
+c_50
+v119v124"rows/stage4/COR.2/rotation/mul_124"Mul
+;
+v123
+v124v125"rows/stage4/COR.2/rotation/Add_125"Add
+8
+v122
+c_256v126rows/stage4/COR.2/rsd/shl8_126"Mul
+0
+v126v127rows/stage4/COR.2/rsd/Neg_127"Neg
+6
+v122
+c_2v128rows/stage4/COR.2/rsd/shl1_128"Mul
+6
+v127
+v128v129rows/stage4/COR.2/rsd/Add_129"Add
+6
+v129
+v122v130rows/stage4/COR.2/rsd/Add_130"Add
+:
+v130v131rows/stage4/COR.2/rsd/rne18_131"rne18:pdct
+8
+v125
+c_256v132rows/stage4/COR.2/rsd/shl8_132"Mul
+0
+v132v133rows/stage4/COR.2/rsd/Neg_133"Neg
+6
+v125
+c_2v134rows/stage4/COR.2/rsd/shl1_134"Mul
+6
+v133
+v134v135rows/stage4/COR.2/rsd/Add_135"Add
+6
+v135
+v125v136rows/stage4/COR.2/rsd/Add_136"Add
+:
+v136v137rows/stage4/COR.2/rsd/rne18_137"rne18:pdct
+5
+v86
+c_8v138rows/stage4/COR.3/rsu/shl3_138"Mul
+5
+v86
+c_4v139rows/stage4/COR.3/rsu/shl2_139"Mul
+6
+v138
+v139v140rows/stage4/COR.3/rsu/Add_140"Add
+5
+v86
+c_2v141rows/stage4/COR.3/rsu/shl1_141"Mul
+6
+v140
+v141v142rows/stage4/COR.3/rsu/Add_142"Add
+5
+v142
+v86v143rows/stage4/COR.3/rsu/Add_143"Add
+5
+v84
+c_8v144rows/stage4/COR.3/rsu/shl3_144"Mul
+5
+v84
+c_4v145rows/stage4/COR.3/rsu/shl2_145"Mul
+6
+v144
+v145v146rows/stage4/COR.3/rsu/Add_146"Add
+5
+v84
+c_2v147rows/stage4/COR.3/rsu/shl1_147"Mul
+6
+v146
+v147v148rows/stage4/COR.3/rsu/Add_148"Add
+5
+v148
+v84v149rows/stage4/COR.3/rsu/Add_149"Add
+;
+c_50
+v143v150"rows/stage4/COR.3/rotation/mul_150"Mul
+;
+c_33
+v149v151"rows/stage4/COR.3/rotation/mul_151"Mul
+;
+v150
+v151v152"rows/stage4/COR.3/rotation/Sub_152"Sub
+;
+c_33
+v143v153"rows/stage4/COR.3/rotation/mul_153"Mul
+;
+c_50
+v149v154"rows/stage4/COR.3/rotation/mul_154"Mul
+;
+v153
+v154v155"rows/stage4/COR.3/rotation/Add_155"Add
+8
+v152
+c_256v156rows/stage4/COR.3/rsd/shl8_156"Mul
+7
+v152
+c_32v157rows/stage4/COR.3/rsd/shl5_157"Mul
+6
+v156
+v157v158rows/stage4/COR.3/rsd/Add_158"Add
+6
+v152
+c_4v159rows/stage4/COR.3/rsd/shl2_159"Mul
+6
+v158
+v159v160rows/stage4/COR.3/rsd/Add_160"Add
+:
+v160v161rows/stage4/COR.3/rsd/rne18_161"rne18:pdct
+8
+v155
+c_256v162rows/stage4/COR.3/rsd/shl8_162"Mul
+7
+v155
+c_32v163rows/stage4/COR.3/rsd/shl5_163"Mul
+6
+v162
+v163v164rows/stage4/COR.3/rsd/Add_164"Add
+6
+v155
+c_4v165rows/stage4/COR.3/rsd/shl2_165"Mul
+6
+v164
+v165v166rows/stage4/COR.3/rsd/Add_166"Add
+:
+v166v167rows/stage4/COR.3/rsd/rne18_167"rne18:pdct
+3
+v81
+axes_2v168input/unsqueeze_168"	Unsqueeze
+4
+v102
+axes_2v169input/unsqueeze_169"	Unsqueeze
+4
+v131
+axes_2v170input/unsqueeze_170"	Unsqueeze
+4
+v161
+axes_2v171input/unsqueeze_171"	Unsqueeze
+3
+v82
+axes_2v172input/unsqueeze_172"	Unsqueeze
+4
+v167
+axes_2v173input/unsqueeze_173"	Unsqueeze
+4
+v137
+axes_2v174input/unsqueeze_174"	Unsqueeze
+4
+v107
+axes_2v175input/unsqueeze_175"	Unsqueeze
+\
+v168
+v169
+v170
+v171
+v172
+v173
+v174
+v175v176input/pack8_176"Concat*
+axis 
+=
+v176v177input/transpose_177"	Transpose*
+perm@ @@ 
+7
+v177
+c_0v178input/word0_178"Gather*
+axis 
+0
+v178v179columns/align/rno1_179"rno1:pdct
+7
+v177
+c_1v180input/word1_180"Gather*
+axis 
+0
+v180v181columns/align/rno1_181"rno1:pdct
+7
+v177
+c_2v182input/word2_182"Gather*
+axis 
+0
+v182v183columns/align/rno1_183"rno1:pdct
+7
+v177
+c_3v184input/word3_184"Gather*
+axis 
+0
+v184v185columns/align/rno1_185"rno1:pdct
+7
+v177
+c_4v186input/word4_186"Gather*
+axis 
+0
+v186v187columns/align/rno1_187"rno1:pdct
+7
+v177
+c_5v188input/word5_188"Gather*
+axis 
+0
+v188v189columns/align/rno1_189"rno1:pdct
+7
+v177
+c_6v190input/word6_190"Gather*
+axis 
+0
+v190v191columns/align/rno1_191"rno1:pdct
+7
+v177
+c_7v192input/word7_192"Gather*
+axis 
+0
+v192v193columns/align/rno1_193"rno1:pdct
+/
+v179
+v193v194columns/stage1/Add_194"Add
+/
+v181
+v183v195columns/stage1/Add_195"Add
+/
+v181
+v183v196columns/stage1/Sub_196"Sub
+/
+v185
+v187v197columns/stage1/Add_197"Add
+/
+v185
+v187v198columns/stage1/Sub_198"Sub
+/
+v189
+v191v199columns/stage1/Add_199"Add
+/
+v189
+v191v200columns/stage1/Sub_200"Sub
+/
+v179
+v193v201columns/stage1/Sub_201"Sub
+1
+v194v202columns/stage2/rno1_202"rno1:pdct
+1
+v195v203columns/stage2/rno1_203"rno1:pdct
+1
+v196v204columns/stage2/rno1_204"rno1:pdct
+1
+v197v205columns/stage2/rno1_205"rno1:pdct
+1
+v198v206columns/stage2/rno1_206"rno1:pdct
+1
+v199v207columns/stage2/rno1_207"rno1:pdct
+1
+v200v208columns/stage2/rno1_208"rno1:pdct
+1
+v201v209columns/stage2/rno1_209"rno1:pdct
+/
+v205
+v202v210columns/stage2/Add_210"Add
+/
+v203
+v207v211columns/stage2/Add_211"Add
+/
+v204
+v208v212columns/stage2/Add_212"Add
+/
+v205
+v202v213columns/stage2/Sub_213"Sub
+/
+v203
+v207v214columns/stage2/Sub_214"Sub
+/
+v204
+v208v215columns/stage2/Sub_215"Sub
+1
+v210v216columns/stage3/rno1_216"rno1:pdct
+1
+v211v217columns/stage3/rno1_217"rno1:pdct
+1
+v212v218columns/stage3/rno1_218"rno1:pdct
+1
+v213v219columns/stage3/rno1_219"rno1:pdct
+1
+v206v220columns/stage3/rno1_220"rno1:pdct
+1
+v214v221columns/stage3/rno1_221"rno1:pdct
+1
+v215v222columns/stage3/rno1_222"rno1:pdct
+1
+v209v223columns/stage3/rno1_223"rno1:pdct
+3
+v206
+c_8v224columns/stage3/ss2/shl3_224"Mul
+3
+v206
+c_2v225columns/stage3/ss2/shl1_225"Mul
+3
+v224
+v225v226columns/stage3/ss2/Add_226"Add
+3
+v226
+v206v227columns/stage3/ss2/Add_227"Add
+5
+v227v228columns/stage3/ss2/rno4_228"rno4:pdct
+3
+v209
+c_8v229columns/stage3/ss2/shl3_229"Mul
+3
+v209
+c_2v230columns/stage3/ss2/shl1_230"Mul
+3
+v229
+v230v231columns/stage3/ss2/Add_231"Add
+3
+v231
+v209v232columns/stage3/ss2/Add_232"Add
+5
+v232v233columns/stage3/ss2/rno4_233"rno4:pdct
+/
+v217
+v216v234columns/stage3/Add_234"Add
+/
+v216
+v217v235columns/stage3/Sub_235"Sub
+/
+v218
+v228v236columns/stage3/Add_236"Add
+/
+v228
+v218v237columns/stage3/Sub_237"Sub
+/
+v221
+v233v238columns/stage3/Add_238"Add
+/
+v233
+v221v239columns/stage3/Sub_239"Sub
+:
+v238
+c_16v240!columns/stage4/COR.1/rsu/shl4_240"Mul
+9
+v238
+c_4v241!columns/stage4/COR.1/rsu/shl2_241"Mul
+9
+v240
+v241v242 columns/stage4/COR.1/rsu/Add_242"Add
+:
+v236
+c_16v243!columns/stage4/COR.1/rsu/shl4_243"Mul
+9
+v236
+c_4v244!columns/stage4/COR.1/rsu/shl2_244"Mul
+9
+v243
+v244v245 columns/stage4/COR.1/rsu/Add_245"Add
+>
+c_10
+v242v246%columns/stage4/COR.1/rotation/mul_246"Mul
+>
+c_m2
+v245v247%columns/stage4/COR.1/rotation/mul_247"Mul
+>
+v246
+v247v248%columns/stage4/COR.1/rotation/Sub_248"Sub
+>
+c_m2
+v242v249%columns/stage4/COR.1/rotation/mul_249"Mul
+>
+c_10
+v245v250%columns/stage4/COR.1/rotation/mul_250"Mul
+>
+v249
+v250v251%columns/stage4/COR.1/rotation/Add_251"Add
+=
+v248
+c_1024v252"columns/stage4/COR.1/rsd/shl10_252"Mul
+;
+v248
+c_256v253!columns/stage4/COR.1/rsd/shl8_253"Mul
+9
+v252
+v253v254 columns/stage4/COR.1/rsd/Add_254"Add
+=
+v254v255"columns/stage4/COR.1/rsd/rne18_255"rne18:pdct
+=
+v251
+c_1024v256"columns/stage4/COR.1/rsd/shl10_256"Mul
+3
+v256v257 columns/stage4/COR.1/rsd/Neg_257"Neg
+;
+v251
+c_256v258!columns/stage4/COR.1/rsd/shl8_258"Mul
+9
+v257
+v258v259 columns/stage4/COR.1/rsd/Sub_259"Sub
+=
+v259v260"columns/stage4/COR.1/rsd/rne18_260"rne18:pdct
+:
+v219
+c_16v261!columns/stage4/COR.2/rsu/shl4_261"Mul
+9
+v219
+c_8v262!columns/stage4/COR.2/rsu/shl3_262"Mul
+9
+v261
+v262v263 columns/stage4/COR.2/rsu/Add_263"Add
+9
+v219
+c_2v264!columns/stage4/COR.2/rsu/shl1_264"Mul
+9
+v263
+v264v265 columns/stage4/COR.2/rsu/Add_265"Add
+9
+v265
+v219v266 columns/stage4/COR.2/rsu/Add_266"Add
+:
+v222
+c_16v267!columns/stage4/COR.2/rsu/shl4_267"Mul
+9
+v222
+c_8v268!columns/stage4/COR.2/rsu/shl3_268"Mul
+9
+v267
+v268v269 columns/stage4/COR.2/rsu/Add_269"Add
+9
+v222
+c_2v270!columns/stage4/COR.2/rsu/shl1_270"Mul
+9
+v269
+v270v271 columns/stage4/COR.2/rsu/Add_271"Add
+9
+v271
+v222v272 columns/stage4/COR.2/rsu/Add_272"Add
+>
+c_50
+v266v273%columns/stage4/COR.2/rotation/mul_273"Mul
+>
+c_21
+v272v274%columns/stage4/COR.2/rotation/mul_274"Mul
+>
+v273
+v274v275%columns/stage4/COR.2/rotation/Sub_275"Sub
+>
+c_21
+v266v276%columns/stage4/COR.2/rotation/mul_276"Mul
+>
+c_50
+v272v277%columns/stage4/COR.2/rotation/mul_277"Mul
+>
+v276
+v277v278%columns/stage4/COR.2/rotation/Add_278"Add
+;
+v275
+c_256v279!columns/stage4/COR.2/rsd/shl8_279"Mul
+3
+v279v280 columns/stage4/COR.2/rsd/Neg_280"Neg
+9
+v275
+c_2v281!columns/stage4/COR.2/rsd/shl1_281"Mul
+9
+v280
+v281v282 columns/stage4/COR.2/rsd/Add_282"Add
+9
+v282
+v275v283 columns/stage4/COR.2/rsd/Add_283"Add
+=
+v283v284"columns/stage4/COR.2/rsd/rne18_284"rne18:pdct
+;
+v278
+c_256v285!columns/stage4/COR.2/rsd/shl8_285"Mul
+3
+v285v286 columns/stage4/COR.2/rsd/Neg_286"Neg
+9
+v278
+c_2v287!columns/stage4/COR.2/rsd/shl1_287"Mul
+9
+v286
+v287v288 columns/stage4/COR.2/rsd/Add_288"Add
+9
+v288
+v278v289 columns/stage4/COR.2/rsd/Add_289"Add
+=
+v289v290"columns/stage4/COR.2/rsd/rne18_290"rne18:pdct
+9
+v239
+c_8v291!columns/stage4/COR.3/rsu/shl3_291"Mul
+9
+v239
+c_4v292!columns/stage4/COR.3/rsu/shl2_292"Mul
+9
+v291
+v292v293 columns/stage4/COR.3/rsu/Add_293"Add
+9
+v239
+c_2v294!columns/stage4/COR.3/rsu/shl1_294"Mul
+9
+v293
+v294v295 columns/stage4/COR.3/rsu/Add_295"Add
+9
+v295
+v239v296 columns/stage4/COR.3/rsu/Add_296"Add
+9
+v237
+c_8v297!columns/stage4/COR.3/rsu/shl3_297"Mul
+9
+v237
+c_4v298!columns/stage4/COR.3/rsu/shl2_298"Mul
+9
+v297
+v298v299 columns/stage4/COR.3/rsu/Add_299"Add
+9
+v237
+c_2v300!columns/stage4/COR.3/rsu/shl1_300"Mul
+9
+v299
+v300v301 columns/stage4/COR.3/rsu/Add_301"Add
+9
+v301
+v237v302 columns/stage4/COR.3/rsu/Add_302"Add
+>
+c_50
+v296v303%columns/stage4/COR.3/rotation/mul_303"Mul
+>
+c_33
+v302v304%columns/stage4/COR.3/rotation/mul_304"Mul
+>
+v303
+v304v305%columns/stage4/COR.3/rotation/Sub_305"Sub
+>
+c_33
+v296v306%columns/stage4/COR.3/rotation/mul_306"Mul
+>
+c_50
+v302v307%columns/stage4/COR.3/rotation/mul_307"Mul
+>
+v306
+v307v308%columns/stage4/COR.3/rotation/Add_308"Add
+;
+v305
+c_256v309!columns/stage4/COR.3/rsd/shl8_309"Mul
+:
+v305
+c_32v310!columns/stage4/COR.3/rsd/shl5_310"Mul
+9
+v309
+v310v311 columns/stage4/COR.3/rsd/Add_311"Add
+9
+v305
+c_4v312!columns/stage4/COR.3/rsd/shl2_312"Mul
+9
+v311
+v312v313 columns/stage4/COR.3/rsd/Add_313"Add
+=
+v313v314"columns/stage4/COR.3/rsd/rne18_314"rne18:pdct
+;
+v308
+c_256v315!columns/stage4/COR.3/rsd/shl8_315"Mul
+:
+v308
+c_32v316!columns/stage4/COR.3/rsd/shl5_316"Mul
+9
+v315
+v316v317 columns/stage4/COR.3/rsd/Add_317"Add
+9
+v308
+c_4v318!columns/stage4/COR.3/rsd/shl2_318"Mul
+9
+v317
+v318v319 columns/stage4/COR.3/rsd/Add_319"Add
+=
+v319v320"columns/stage4/COR.3/rsd/rne18_320"rne18:pdct
+4
+v234
+axes_2v321input/unsqueeze_321"	Unsqueeze
+4
+v255
+axes_2v322input/unsqueeze_322"	Unsqueeze
+4
+v284
+axes_2v323input/unsqueeze_323"	Unsqueeze
+4
+v314
+axes_2v324input/unsqueeze_324"	Unsqueeze
+4
+v235
+axes_2v325input/unsqueeze_325"	Unsqueeze
+4
+v320
+axes_2v326input/unsqueeze_326"	Unsqueeze
+4
+v290
+axes_2v327input/unsqueeze_327"	Unsqueeze
+4
+v260
+axes_2v328input/unsqueeze_328"	Unsqueeze
+\
+v321
+v322
+v323
+v324
+v325
+v326
+v327
+v328v329input/pack8_329"Concat*
+axis 
+=
+v329v330input/transpose_330"	Transpose*
+perm@ @@ 
+5
+v330v331output/words_int32_331"Cast*	
+to 
+(
+c_10
+Wv332output/minus_F_332"Sub
+8
+v332v333output/minus_F_double_333"Cast*	
+to 
+4
+cf_20
+v333v334output/two_pow_minus_F_334"Pow
+*
+v334
+cf_20v335output/scale_335"Mul
+6
+v330v336output/words_double_336"Cast*	
+to 
+/
+v336
+v335v337output/orthonormal_337"Mul
+
+v331Xoutput/X"Identity
+%
+v337X_dctoutput/X_dct"Identitypdct2d8_paper*Bc_0J        *Bc_9J	       *Bc_1J       *Bc_2J       *Bc_3J       *Bc_4J       *Bc_5J       *Bc_6J       *Bc_7J       *Bc_8J       *Bc_16J       *Bc_10J
+       *Bc_m2Jþÿÿÿÿÿÿÿ*Bc_1024J       *Bc_256J       *Bc_50J2       *Bc_21J       *Bc_33J!       *Bc_32J        *Baxes_2J       *Bcf_20J       @Zr
+x
+
+frames
+
+Ssigned 8-bit samples (-128 ... 127) as int32; blocks of M x M, rows in raster orderZ"
+W
+word length W, 8 ... 24b’
+X
+
+frames
+
+sprocessor output words: X[u, v], u vertical, v horizontal frequency; two's complement with F = W - 10 fraction bitsbI
+X_dct
+
+frames
+
+&the same scaled to the orthonormal DCTB
+ B
+pdctrF
+title=2-D 8 x 8 DCT processor, the paper's constants (bit-accurate)r¸
+paper®AbdolVahab Khalili Sadaghiani, Behjat Forouzandeh. Novel low-power pipelined DCT processor for real-time IoT applications. Journal of Real-Time Image Processing 20, 49 (2023)r!
+doi10.1007/s11554-023-01304-9rl
+
+repository^https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applicationsr
+transform_size8r
+
+dimensions2r
+constant_setpaperrG
+inputs=x: int32 samples -128..127; W: int64 scalar word length 8..24rL
+outputsAX: int32 processor words; X_dct: double, orthonormal DCT-II scaler
+fraction_bitsW - 10r5
+output_gain&1/2 (orthonormal 2-D DCT = 2 x output)r
+latency_clocks103rQ
+source_sha256@9da16c65b0f3f0a45099e8f0287ae853900fb53d9b20269544ea80c22a5e1677r
+licenseMITÊ¸
+rne18"z*y:(t0"Constant*
+value*Jÿÿ      :
+z
+t0t1"
+BitwiseAnd:
+z
+t1t2"Sub:(t3"Constant*
+value*J        :
+t2
+t3t4"Div:(t5"Constant*
+value*J        :(t6"Constant*
+value*J        :
+t1
+t5t7"Greater:
+t1
+t5t8"Equal:
+t4
+t6t9"
+BitwiseAnd:
+t9
+t6t10"Equal:
+t8
+t10t11"And:
+t7
+t11t12"Or:
+t12t13"Cast*	
+to :
+t4
+t13t14"Add:
+t14y"IdentityBlround half to even by 18 bits (convergent rounding); hardware: (z >>> 18) + (z[17] & (z[18] | z[16:0] != 0))J
+ RpdctÊ¿
+rno1"z*y:(t0"Constant*
+value*J        :
+z
+t0t1"
+BitwiseAnd:
+z
+t1t2"Sub:(t3"Constant*
+value*J        :
+t2
+t3t4"Div:
+t4
+t1t5"	BitwiseOr:
+t5y"IdentityBgvon Neumann rounding (jamming) by 1 bit: (z >>> 1) | z[0], the dropped bit OR-ed into the LSB, no adderJ
+ RpdctÊƒ
+rno4"z*y:(t0"Constant*
+value*J        :
+z
+t0t1"
+BitwiseAnd:
+z
+t1t2"Sub:(t3"Constant*
+value*J        :
+t2
+t3t4"Div:(t5"Constant*
+value*J        :(t6"Constant*
+value*J        :
+t1
+t5t7"Greater:
+t1
+t5t8"Equal:
+t4
+t6t9"Add:
+t4
+t6t10"	BitwiseOr:
+t8
+t10
+t4t11"Where:
+t7
+t9
+t11t12"Where:
+t12y"IdentityB`round half to odd by 4 bits: q = z >>> 4, r = z[3:0]; q + 1 if r > 2^3, q | 1 if r = 2^3, else qJ
+ Rpdct

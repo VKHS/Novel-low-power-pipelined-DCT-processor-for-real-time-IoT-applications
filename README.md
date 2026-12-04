@@ -213,11 +213,62 @@ the clock of the first output as well as every word.
 | HLS | C simulation of every set with the stand-in and the official `ap_int` headers | CI job `hls-csim`, `python3 scripts/run_hls_csim.py` |
 | MATLAB | `run_tests` under Octave | CI job `octave` |
 | results page | a JavaScript model of the pipeline written for the page replays every set in the browser | CI job `artifact`, `node artifact/tests/selfcheck.js` |
+| ONNX graphs | every set word for word in ONNX Runtime and in the repository's interpreter of the graphs; graphs and HDF5 files equal a rebuild | CI job `models`, `python3 scripts/make_models.py --check` |
 
 Faults injected into the models (a wrong constant, a cheaper rounding rule, a wrong delay-line tap,
 a swapped output; in the page model also a clock enable tied high) must make vector sets fail;
 they do, in the Python models (`pdct.evidence.controls`) and in the page model. `python3 scripts/make_artifact.py --check`
 recomputes every number of the results page and compares it with what is committed.
+
+## Model files: ONNX and HDF5
+
+Every processor is also a pair of model files in [`models/`](models)
+([index](models/README.md), [documentation](docs/models.md)):
+
+* **12 ONNX graphs** (opset 18): the 8- and 16-point processors and the 2-D processors on 8 × 8 and
+  16 × 16 blocks with both constant sets, bit-accurate (185 to 943 nodes), and the double-precision
+  DCT-II references. Inputs `x` (samples) and `W` (word length 8 … 24); outputs `X`, the
+  processor's words, and `X_dct` on the orthonormal scale. Every node is one adder, wiring shift,
+  constant product or rounding step of the hardware, named after its place in the architecture;
+  the rounding rules are ONNX local functions built from standard operators.
+* **4 HDF5 files**, one per processor and constant set: the exact and effective transform
+  matrices, the architecture (pipeline stages, registers, adders, rotation units), the latency, the
+  operation inventory, the paper's FPGA measurements, accuracy and experiment results, the golden
+  vectors and both graphs embedded.
+
+![Interface of the graphs and the rounding functions](figures/onnx_functions.png)
+
+**Interface of the graphs and the rounding functions.** (a) W sets only the input alignment and the
+output scale; the arithmetic between is the same for every W. (b)–(d) The rounding rules as stored
+in the files, node by node: von Neumann rounding, round half to odd, round half to even.
+
+![The ONNX graph of the 8-point processor](figures/onnx_graph_dct8.png)
+
+**The ONNX graph of the 8-point processor**, every node grouped by its place in the architecture:
+alignment to W, the four pipeline stages, the three rotations of the shared rotation unit, output.
+
+![Nodes of the 16-point graph by scope](figures/onnx_scopes.png)
+
+**Nodes of the 16-point graph by scope**: box width = nodes; levels = the even 8-point part with its
+stages and rotation unit, the rotations O1 … O4, the √2/2 scalings and the alignment.
+
+![Effective transforms from the graphs](figures/effective_transform.png)
+
+**Effective transforms from the graphs.** Every rounding replaced by the exact scaling gives the
+linear map the constants realise; its SQNR limit equals the SQNR measured at W = 24 within 0.02 dB.
+
+```python
+import numpy as np, onnxruntime as ort
+proc = ort.InferenceSession("models/onnx/pdct8_paper.onnx")
+x = np.loadtxt("vectors/p8_paper_w12_in.txt", dtype=np.int32, ndmin=2)
+X, X_dct = proc.run(None, {"x": x, "W": np.array(12, dtype=np.int64)})   # X = vectors/p8_paper_w12_out.txt
+```
+
+All 10 vector sets (9,216 words) come out of the graphs bit for bit in ONNX Runtime 1.29.0 and in
+the repository's own interpreter of the graphs; `python3 scripts/make_models.py --check` repeats
+the replay and compares the files with a rebuild.
+
+![How the model files are made and checked](figures/model_files.png)
 
 ## Quick start
 
@@ -245,6 +296,7 @@ print(X, core8.dct8_approx(x, Config(w=12)), reference.dct(x))
 | `make test` | unit tests, generated files and vectors up to date, build record fresh |
 | `make rtl` / `make hls` / `make matlab` | every vector set through Icarus Verilog / HLS C simulation / Octave |
 | `make figures` | `figures/*.png` |
+| `make models` / `make models-check` | ONNX graphs and HDF5 files of every processor / compare them with a rebuild and replay every vector set |
 | `make artifact` / `make check` | rebuild / recompute and compare the results page and `docs/results.md` |
 | `vitis_hls -f hls/run_hls.tcl` | HLS C simulation, synthesis and IP export of `pdct8_top` |
 | `vivado -mode batch -source scripts/vivado_synth.tcl` | FPGA resources, timing and power of `pdct8_core` |
@@ -261,10 +313,11 @@ sim/              self-checking test benches (Icarus Verilog)
 hls/              Vitis HLS kernels, C test benches, run_hls.tcl
 matlab/           bit-accurate MATLAB / Octave functions and run_tests
 vectors/          golden vectors and manifest
+models/           ONNX graphs and HDF5 files of every processor, with their index (scripts/make_models.py)
 artifact/         results page (index.html), its sources, data and self-check
 figures/          figures of this README (scripts/make_figures.py)
-docs/             results.md (generated), implementation.md
-scripts/          figure, page and report builders; RTL and HLS runners; smoke test; Vivado flow
+docs/             results.md (generated), implementation.md, models.md
+scripts/          figure, page, report and model-file builders; RTL and HLS runners; smoke test; Vivado flow
 ```
 
 ## Citation

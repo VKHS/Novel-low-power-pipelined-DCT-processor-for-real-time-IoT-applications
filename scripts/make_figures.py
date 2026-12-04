@@ -103,6 +103,36 @@ def _activity(path):
     charts.activity(path, evidence())
 
 
+@register("onnx8", "onnx_graph_dct8.png")
+def _onnx8(path):
+    from figs import modelfiles
+    modelfiles.onnx_graph(path)
+
+
+@register("onnxfunctions", "onnx_functions.png")
+def _onnxfunctions(path):
+    from figs import modelfiles
+    modelfiles.onnx_functions(path)
+
+
+@register("onnxscopes", "onnx_scopes.png")
+def _onnxscopes(path):
+    from figs import modelfiles
+    modelfiles.onnx_scopes(path)
+
+
+@register("modelfiles", "model_files.png")
+def _modelfiles(path):
+    from figs import modelfiles
+    modelfiles.model_files(path)
+
+
+@register("effective", "effective_transform.png")
+def _effective(path):
+    from figs import modelfiles
+    modelfiles.effective(path)
+
+
 @register("verification", "verification_flow.png")
 def _ver(path):
     from figs import diagrams

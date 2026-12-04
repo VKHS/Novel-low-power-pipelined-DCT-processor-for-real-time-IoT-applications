@@ -20,6 +20,22 @@ jobs:
       - name: Command line
         run: python -m pdct info
 
+  models:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (HDF5 C library, ONNX Runtime, h5py, onnx)
+        run: |
+          sudo apt-get update && sudo apt-get install -y libhdf5-dev
+          pip install -e "python[test,models]" onnx
+      - name: ONNX graphs, HDF5 files and models/README.md equal a rebuild; every vector set through ONNX Runtime
+        run: python scripts/make_models.py --check
+      - name: Model-file tests (ONNX Runtime, h5py, the onnx checker)
+        run: pytest -q python/tests/test_models.py
+
   artifact:
     runs-on: ubuntu-24.04
     steps:

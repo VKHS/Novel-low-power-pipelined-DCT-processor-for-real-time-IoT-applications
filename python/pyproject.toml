@@ -12,8 +12,9 @@ authors = [{ name = "Abdolvahab Khalili Sadaghiani" }]
 dependencies = ["numpy>=1.22"]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "scikit-image>=0.19", "matplotlib>=3.5", "pillow>=9"]
+test = ["pytest>=7", "scikit-image>=0.19", "matplotlib>=3.5", "pillow>=9", "protobuf>=3.20"]
 figures = ["matplotlib>=3.5", "scikit-image>=0.19", "pillow>=9"]
+models = ["protobuf>=3.20", "onnxruntime>=1.16", "h5py>=3.8"]
 
 [tool.setuptools]
 packages = ["pdct"]

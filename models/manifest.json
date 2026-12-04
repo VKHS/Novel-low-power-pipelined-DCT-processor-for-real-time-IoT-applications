@@ -1,0 +1,275 @@
+{
+ "generator": "scripts/make_models.py",
+ "source_sha256": "9da16c65b0f3f0a45099e8f0287ae853900fb53d9b20269544ea80c22a5e1677",
+ "repository": "https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications",
+ "onnx": {
+  "ir_version": 8,
+  "opset": 18,
+  "domain": "pdct"
+ },
+ "files": [
+  {
+   "file": "onnx/dct16_reference.onnx",
+   "bytes": 2644,
+   "sha256": "f80fac26e66c17a6839ae226e0a7c808dbc787006acf76cef22358dd87ecb3b6",
+   "nodes": 1,
+   "functions": 0,
+   "description": "DCT-II reference, M = 16"
+  },
+  {
+   "file": "onnx/dct2d16_reference.onnx",
+   "bytes": 4762,
+   "sha256": "cc9342100f55b14fb49abae1583001406ec902e59573e4d98d7bb6caf2fdbfc9",
+   "nodes": 2,
+   "functions": 0,
+   "description": "2-D DCT-II reference, M = 16"
+  },
+  {
+   "file": "onnx/dct2d8_reference.onnx",
+   "bytes": 1687,
+   "sha256": "498cbb7090c9875a5a7d2020546803bc3f0b85048e033658e3770089d1687324",
+   "nodes": 2,
+   "functions": 0,
+   "description": "2-D DCT-II reference, M = 8"
+  },
+  {
+   "file": "onnx/dct8_reference.onnx",
+   "bytes": 1105,
+   "sha256": "02288a7a822dc63e1e3d0a0fe33b8398855ec245629a86ff0aaa0ba0f2576e74",
+   "nodes": 1,
+   "functions": 0,
+   "description": "DCT-II reference, M = 8"
+  },
+  {
+   "file": "onnx/pdct16_fine.onnx",
+   "bytes": 30928,
+   "sha256": "7d63c6383e629b086c63c4b3f5507a363664986bc5635965e390044cf0eaf3d5",
+   "nodes": 495,
+   "functions": 5,
+   "description": "16-point DCT processor, the fine constants (bit-accurate)"
+  },
+  {
+   "file": "onnx/pdct16_paper.onnx",
+   "bytes": 26236,
+   "sha256": "dfa7d84677c70a65ae13f3b194b4a09b2f60d691b53c0e86b4d58eb8439536f3",
+   "nodes": 407,
+   "functions": 5,
+   "description": "16-point DCT processor, the paper's constants (bit-accurate)"
+  },
+  {
+   "file": "onnx/pdct2d16_fine.onnx",
+   "bytes": 54204,
+   "sha256": "34095ce6025c77123cc22e10fbe401dbcbf11e197b650df766b65f1c2addd264",
+   "nodes": 943,
+   "functions": 5,
+   "description": "2-D 16 x 16 DCT processor, the fine constants (bit-accurate)"
+  },
+  {
+   "file": "onnx/pdct2d16_paper.onnx",
+   "bytes": 44978,
+   "sha256": "5773a456431158dde054d79dcfc27a2b835f8703b1e9ec32c7f4388e2c2522e5",
+   "nodes": 767,
+   "functions": 5,
+   "description": "2-D 16 x 16 DCT processor, the paper's constants (bit-accurate)"
+  },
+  {
+   "file": "onnx/pdct2d8_fine.onnx",
+   "bytes": 24274,
+   "sha256": "bf6661a8f6726f0a7134791b2070661e61d06a8c5509c7882da36dd473cea475",
+   "nodes": 359,
+   "functions": 3,
+   "description": "2-D 8 x 8 DCT processor, the fine constants (bit-accurate)"
+  },
+  {
+   "file": "onnx/pdct2d8_paper.onnx",
+   "bytes": 22902,
+   "sha256": "ed23b523fa9725b75d59be8314d35f16af4f79da769c31e38db470d5bb646223",
+   "nodes": 339,
+   "functions": 3,
+   "description": "2-D 8 x 8 DCT processor, the paper's constants (bit-accurate)"
+  },
+  {
+   "file": "onnx/pdct8_fine.onnx",
+   "bytes": 14854,
+   "sha256": "4b6949a514aba71f3568120b98e750091c0ce06aa994c84cb55e6a67c380b5e5",
+   "nodes": 195,
+   "functions": 3,
+   "description": "8-point DCT processor, the fine constants (bit-accurate)"
+  },
+  {
+   "file": "onnx/pdct8_paper.onnx",
+   "bytes": 14110,
+   "sha256": "6f9e25ea2c248f93109750f9215760307f63f47e21d785062bbc0ffeededc039",
+   "nodes": 185,
+   "functions": 3,
+   "description": "8-point DCT processor, the paper's constants (bit-accurate)"
+  },
+  {
+   "file": "h5/pdct16_fine.h5",
+   "content_sha256": "1f8fcdacc13ec6f26e8283000e241c969eaffb2270644a87549a56f6f01c69c7",
+   "description": "16-point DCT processor, the fine constants: model file"
+  },
+  {
+   "file": "h5/pdct16_paper.h5",
+   "content_sha256": "dcc9e9d2dacc3eec17ce261082ab851b2480a337eaaf89dfa795ce1dad4d842a",
+   "description": "16-point DCT processor, the paper's constants: model file"
+  },
+  {
+   "file": "h5/pdct8_fine.h5",
+   "content_sha256": "19dfd14b52e5263cd769dbdc470a744c7d3fe1d5659bd560d54939498ac0015e",
+   "description": "8-point DCT processor, the fine constants: model file"
+  },
+  {
+   "file": "h5/pdct8_paper.h5",
+   "content_sha256": "b5b3cfc631927271ecd8a4242a808727d630df14491add2ebe140a6f0e0bdb7e",
+   "description": "8-point DCT processor, the paper's constants: model file"
+  }
+ ],
+ "vector_replay": {
+  "onnxruntime_version": "1.29.0",
+  "onnxruntime": [
+   {
+    "set": "p8_paper_w8",
+    "model": "pdct8_paper",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_paper_w10",
+    "model": "pdct8_paper",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_paper_w12",
+    "model": "pdct8_paper",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_paper_w16",
+    "model": "pdct8_paper",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_fine_w12",
+    "model": "pdct8_fine",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_fine_w16",
+    "model": "pdct8_fine",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "d2_paper_w12",
+    "model": "pdct2d8_paper",
+    "frames": 12,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "d2_fine_w16",
+    "model": "pdct2d8_fine",
+    "frames": 12,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p16_paper_w12",
+    "model": "pdct16_paper",
+    "frames": 96,
+    "words": 1536,
+    "ok": true
+   },
+   {
+    "set": "p16_fine_w16",
+    "model": "pdct16_fine",
+    "frames": 96,
+    "words": 1536,
+    "ok": true
+   }
+  ],
+  "numpy_interpreter": [
+   {
+    "set": "p8_paper_w8",
+    "model": "pdct8_paper",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_paper_w10",
+    "model": "pdct8_paper",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_paper_w12",
+    "model": "pdct8_paper",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_paper_w16",
+    "model": "pdct8_paper",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_fine_w12",
+    "model": "pdct8_fine",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p8_fine_w16",
+    "model": "pdct8_fine",
+    "frames": 96,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "d2_paper_w12",
+    "model": "pdct2d8_paper",
+    "frames": 12,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "d2_fine_w16",
+    "model": "pdct2d8_fine",
+    "frames": 12,
+    "words": 768,
+    "ok": true
+   },
+   {
+    "set": "p16_paper_w12",
+    "model": "pdct16_paper",
+    "frames": 96,
+    "words": 1536,
+    "ok": true
+   },
+   {
+    "set": "p16_fine_w16",
+    "model": "pdct16_fine",
+    "frames": 96,
+    "words": 1536,
+    "ok": true
+   }
+  ]
+ }
+}
