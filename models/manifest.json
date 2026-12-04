@@ -42,86 +42,86 @@
   },
   {
    "file": "onnx/pdct16_fine.onnx",
-   "bytes": 30928,
-   "sha256": "7d63c6383e629b086c63c4b3f5507a363664986bc5635965e390044cf0eaf3d5",
+   "bytes": 30930,
+   "sha256": "ef71a04bb721552a6bfd080fad62cbe957a8a73d59aeb478334fd3f8badc18dd",
    "nodes": 495,
    "functions": 5,
    "description": "16-point DCT processor, the fine constants (bit-accurate)"
   },
   {
    "file": "onnx/pdct16_paper.onnx",
-   "bytes": 26236,
-   "sha256": "dfa7d84677c70a65ae13f3b194b4a09b2f60d691b53c0e86b4d58eb8439536f3",
+   "bytes": 26238,
+   "sha256": "59434bc34a0277144af06e4a72600609691b488c79b7d88e3f12cfd23cf4809a",
    "nodes": 407,
    "functions": 5,
    "description": "16-point DCT processor, the paper's constants (bit-accurate)"
   },
   {
    "file": "onnx/pdct2d16_fine.onnx",
-   "bytes": 54204,
-   "sha256": "34095ce6025c77123cc22e10fbe401dbcbf11e197b650df766b65f1c2addd264",
+   "bytes": 54206,
+   "sha256": "0c5b94656eb18434ca8d37b11a54e6382d087781d40ed16c778e1b9c04eb2468",
    "nodes": 943,
    "functions": 5,
    "description": "2-D 16 x 16 DCT processor, the fine constants (bit-accurate)"
   },
   {
    "file": "onnx/pdct2d16_paper.onnx",
-   "bytes": 44978,
-   "sha256": "5773a456431158dde054d79dcfc27a2b835f8703b1e9ec32c7f4388e2c2522e5",
+   "bytes": 44980,
+   "sha256": "7231aa794e83d761fd02ad64ca1771680838c2a33be1f2a7e2ee30fde6a3e0c9",
    "nodes": 767,
    "functions": 5,
    "description": "2-D 16 x 16 DCT processor, the paper's constants (bit-accurate)"
   },
   {
    "file": "onnx/pdct2d8_fine.onnx",
-   "bytes": 24274,
-   "sha256": "bf6661a8f6726f0a7134791b2070661e61d06a8c5509c7882da36dd473cea475",
+   "bytes": 24276,
+   "sha256": "4597fd1762934aa923a4b9cdd266af06e17546055324483ceabafcb88b3e49c8",
    "nodes": 359,
    "functions": 3,
    "description": "2-D 8 x 8 DCT processor, the fine constants (bit-accurate)"
   },
   {
    "file": "onnx/pdct2d8_paper.onnx",
-   "bytes": 22902,
-   "sha256": "ed23b523fa9725b75d59be8314d35f16af4f79da769c31e38db470d5bb646223",
+   "bytes": 22904,
+   "sha256": "517ee3a7eff1e2d73be8f4f6068c194e6de0278d3458de624d556da5f280a3bd",
    "nodes": 339,
    "functions": 3,
    "description": "2-D 8 x 8 DCT processor, the paper's constants (bit-accurate)"
   },
   {
    "file": "onnx/pdct8_fine.onnx",
-   "bytes": 14854,
-   "sha256": "4b6949a514aba71f3568120b98e750091c0ce06aa994c84cb55e6a67c380b5e5",
+   "bytes": 14856,
+   "sha256": "27923b685f6219310b061432ca817d54273c3a7991ce3aa5fa7c5df72743ea0a",
    "nodes": 195,
    "functions": 3,
    "description": "8-point DCT processor, the fine constants (bit-accurate)"
   },
   {
    "file": "onnx/pdct8_paper.onnx",
-   "bytes": 14110,
-   "sha256": "6f9e25ea2c248f93109750f9215760307f63f47e21d785062bbc0ffeededc039",
+   "bytes": 14112,
+   "sha256": "009e3ad28e9e14ac985aa02091a07fbcbe177b45e0447c93e6012373d3ee68f9",
    "nodes": 185,
    "functions": 3,
    "description": "8-point DCT processor, the paper's constants (bit-accurate)"
   },
   {
    "file": "h5/pdct16_fine.h5",
-   "content_sha256": "1f8fcdacc13ec6f26e8283000e241c969eaffb2270644a87549a56f6f01c69c7",
+   "content_sha256": "ad3caac769074b7c7225b09220cf6a22d0eb2f61f556482798965593ea6e4c69",
    "description": "16-point DCT processor, the fine constants: model file"
   },
   {
    "file": "h5/pdct16_paper.h5",
-   "content_sha256": "dcc9e9d2dacc3eec17ce261082ab851b2480a337eaaf89dfa795ce1dad4d842a",
+   "content_sha256": "17376d378da56a5935a911858302e84a9be8c1d68762916f83cc110bddf20f71",
    "description": "16-point DCT processor, the paper's constants: model file"
   },
   {
    "file": "h5/pdct8_fine.h5",
-   "content_sha256": "19dfd14b52e5263cd769dbdc470a744c7d3fe1d5659bd560d54939498ac0015e",
+   "content_sha256": "5a886c6956c855177fd7945b66aec3d44b06f9cd99a437e8c356f5b6a5e2f2ea",
    "description": "8-point DCT processor, the fine constants: model file"
   },
   {
    "file": "h5/pdct8_paper.h5",
-   "content_sha256": "b5b3cfc631927271ecd8a4242a808727d630df14491add2ebe140a6f0e0bdb7e",
+   "content_sha256": "2c6160580425a83d914ebd633438207253d07444bbdf39f24ea1d82fce594667",
    "description": "8-point DCT processor, the paper's constants: model file"
   }
  ],

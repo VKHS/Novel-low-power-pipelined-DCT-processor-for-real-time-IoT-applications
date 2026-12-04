@@ -8,14 +8,14 @@ This index is written by the generator; `python scripts/make_models.py --check` 
 
 | file | graph | nodes | local functions | bytes | SHA-256 (first 16) |
 |---|---|---:|---|---:|---|
-| `pdct8_fine.onnx` | 8-point DCT processor, the fine constants (bit-accurate) | 195 | rne24, rno1, rno14 | 14,854 | `4b6949a514aba71f` |
-| `pdct8_paper.onnx` | 8-point DCT processor, the paper's constants (bit-accurate) | 185 | rne18, rno1, rno4 | 14,110 | `6f9e25ea2c248f93` |
-| `pdct16_fine.onnx` | 16-point DCT processor, the fine constants (bit-accurate) | 495 | rne22, rne24, rno1, rno14, rno15 | 30,928 | `7d63c6383e629b08` |
-| `pdct16_paper.onnx` | 16-point DCT processor, the paper's constants (bit-accurate) | 407 | rne16, rne18, rno1, rno4, rno5 | 26,236 | `dfa7d84677c70a65` |
-| `pdct2d8_fine.onnx` | 2-D 8 x 8 DCT processor, the fine constants (bit-accurate) | 359 | rne24, rno1, rno14 | 24,274 | `bf6661a8f6726f0a` |
-| `pdct2d8_paper.onnx` | 2-D 8 x 8 DCT processor, the paper's constants (bit-accurate) | 339 | rne18, rno1, rno4 | 22,902 | `ed23b523fa9725b7` |
-| `pdct2d16_fine.onnx` | 2-D 16 x 16 DCT processor, the fine constants (bit-accurate) | 943 | rne22, rne24, rno1, rno14, rno15 | 54,204 | `34095ce6025c7712` |
-| `pdct2d16_paper.onnx` | 2-D 16 x 16 DCT processor, the paper's constants (bit-accurate) | 767 | rne16, rne18, rno1, rno4, rno5 | 44,978 | `5773a456431158dd` |
+| `pdct8_fine.onnx` | 8-point DCT processor, the fine constants (bit-accurate) | 195 | rne24, rno1, rno14 | 14,856 | `27923b685f621931` |
+| `pdct8_paper.onnx` | 8-point DCT processor, the paper's constants (bit-accurate) | 185 | rne18, rno1, rno4 | 14,112 | `009e3ad28e9e14ac` |
+| `pdct16_fine.onnx` | 16-point DCT processor, the fine constants (bit-accurate) | 495 | rne22, rne24, rno1, rno14, rno15 | 30,930 | `ef71a04bb721552a` |
+| `pdct16_paper.onnx` | 16-point DCT processor, the paper's constants (bit-accurate) | 407 | rne16, rne18, rno1, rno4, rno5 | 26,238 | `59434bc34a027714` |
+| `pdct2d8_fine.onnx` | 2-D 8 x 8 DCT processor, the fine constants (bit-accurate) | 359 | rne24, rno1, rno14 | 24,276 | `4597fd1762934aa9` |
+| `pdct2d8_paper.onnx` | 2-D 8 x 8 DCT processor, the paper's constants (bit-accurate) | 339 | rne18, rno1, rno4 | 22,904 | `517ee3a7eff1e2d7` |
+| `pdct2d16_fine.onnx` | 2-D 16 x 16 DCT processor, the fine constants (bit-accurate) | 943 | rne22, rne24, rno1, rno14, rno15 | 54,206 | `0c5b94656eb18434` |
+| `pdct2d16_paper.onnx` | 2-D 16 x 16 DCT processor, the paper's constants (bit-accurate) | 767 | rne16, rne18, rno1, rno4, rno5 | 44,980 | `7231aa794e83d761` |
 | `dct8_reference.onnx` | DCT-II reference, M = 8 | 1 | - | 1,105 | `02288a7a822dc63e` |
 | `dct16_reference.onnx` | DCT-II reference, M = 16 | 1 | - | 2,644 | `f80fac26e66c17a6` |
 | `dct2d8_reference.onnx` | 2-D DCT-II reference, M = 8 | 2 | - | 1,687 | `498cbb7090c9875a` |
@@ -40,10 +40,10 @@ Nodes by what they are in the hardware: adders and subtracters (`Add`, `Sub`, `N
 
 | file | processor | groups | vector sets | content SHA-256 (first 16) |
 |---|---|---|---|---|
-| `pdct8_fine.h5` | 8-point DCT processor, the fine constants | transform, architecture, timing, operations, fpga, accuracy, vectors, onnx | d2_fine_w16, p8_fine_w12, p8_fine_w16 | `19dfd14b52e5263c` |
-| `pdct8_paper.h5` | 8-point DCT processor, the paper's constants | transform, architecture, timing, operations, fpga, accuracy, vectors, onnx | d2_paper_w12, p8_paper_w8, p8_paper_w10, p8_paper_w12, p8_paper_w16 | `b5b3cfc631927271` |
-| `pdct16_fine.h5` | 16-point DCT processor, the fine constants | transform, architecture, timing, operations, fpga, accuracy, vectors, onnx | p16_fine_w16 | `1f8fcdacc13ec6f2` |
-| `pdct16_paper.h5` | 16-point DCT processor, the paper's constants | transform, architecture, timing, operations, fpga, accuracy, vectors, onnx | p16_paper_w12 | `dcc9e9d2dacc3eec` |
+| `pdct8_fine.h5` | 8-point DCT processor, the fine constants | transform, architecture, timing, operations, fpga, accuracy, vectors, onnx | d2_fine_w16, p8_fine_w12, p8_fine_w16 | `5a886c6956c85517` |
+| `pdct8_paper.h5` | 8-point DCT processor, the paper's constants | transform, architecture, timing, operations, fpga, accuracy, vectors, onnx | d2_paper_w12, p8_paper_w8, p8_paper_w10, p8_paper_w12, p8_paper_w16 | `2c6160580425a83d` |
+| `pdct16_fine.h5` | 16-point DCT processor, the fine constants | transform, architecture, timing, operations, fpga, accuracy, vectors, onnx | p16_fine_w16 | `ad3caac769074b7c` |
+| `pdct16_paper.h5` | 16-point DCT processor, the paper's constants | transform, architecture, timing, operations, fpga, accuracy, vectors, onnx | p16_paper_w12 | `17376d378da56a59` |
 
 The content SHA-256 is the root attribute `content_sha256` of each file: a digest of the names, types, shapes and values of every group, dataset and attribute, independent of chunking, compression and the HDF5 library version (`scripts/modelfiles/hdf5.py`).
 
@@ -246,6 +246,6 @@ vectors/
 onnx/
     @ description, file_1d, file_2d, functions, ir_version, nodes_1d, nodes_2d, opset, sha256_1d
       sha256_2d
-    model_1d                     uint8 [26236]
-    model_2d                     uint8 [44978]
+    model_1d                     uint8 [26238]
+    model_2d                     uint8 [44980]
 ```

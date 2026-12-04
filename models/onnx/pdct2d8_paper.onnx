@@ -1,4 +1,4 @@
-pdct.modelfiles1.0"se.liu.pdct(2‹Bit-accurate model of the 2-D 8 x 8 DCT processor (row pass, transpose buffer, column pass) with the paper's constants, from the paper "Novel low-power pipelined DCT processor for real-time IoT applications" (Journal of Real-Time Image Processing 20, 49, 2023, doi:10.1007/s11554-023-01304-9) and its repository https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications. The paper's 8-point pipeline: stage 1 butterflies, stage 2 safe scaling (von Neumann rounding) and butterflies, stage 3 safe scaling, sqrt(2)/2 scaling and butterflies, stage 4 the shared rotation unit (COR.1-COR.3: radius scale-up, Gaussian-integer rotation, radius scale-down, rounding half to even). Inputs: x, signed 8-bit samples carried as int32 (blocks [frames, M, M], rows in raster order); W, the word length (int64 scalar, 8 ... 24). Outputs: X, the processor's output words (int32, two's complement, the same integers as the RTL, HLS and MATLAB models and the golden vectors); X_dct, the same scaled by (M/4) 2^-F, F = W - 10 to the orthonormal DCT-II. Integers are int64 inside; an arithmetic right shift by s is (z - (z & (2^s - 1))) / 2^s; the rounding primitives are local functions of the domain 'pdct' (rno1: von Neumann rounding; rno<s>: round half to odd; rne<s>: round half to even; rnd<s>: round half up). Node names give the place of every operation in the architecture. Traced from the repository's Python model, so the graph is that model operation for operation; checked against the golden vectors in ONNX Runtime.:õ”
+pdct.modelfiles1.0"se.liu.pdct(2‹Bit-accurate model of the 2-D 8 x 8 DCT processor (row pass, transpose buffer, column pass) with the paper's constants, from the paper "Novel low-power pipelined DCT processor for real-time IoT applications" (Journal of Real-Time Image Processing 20, 49, 2023, doi:10.1007/s11554-023-01304-9) and its repository https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications. The paper's 8-point pipeline: stage 1 butterflies, stage 2 safe scaling (von Neumann rounding) and butterflies, stage 3 safe scaling, sqrt(2)/2 scaling and butterflies, stage 4 the shared rotation unit (COR.1-COR.3: radius scale-up, Gaussian-integer rotation, radius scale-down, rounding half to even). Inputs: x, signed 8-bit samples carried as int32 (blocks [frames, M, M], rows in raster order); W, the word length (int64 scalar, 8 ... 24). Outputs: X, the processor's output words (int32, two's complement, the same integers as the RTL, HLS and MATLAB models and the golden vectors); X_dct, the same scaled by (M/4) 2^-F, F = W - 10 to the orthonormal DCT-II. Integers are int64 inside; an arithmetic right shift by s is (z - (z & (2^s - 1))) / 2^s; the rounding primitives are local functions of the domain 'pdct' (rno1: von Neumann rounding; rno<s>: round half to odd; rne<s>: round half to even; rnd<s>: round half up). Node names give the place of every operation in the architecture. Traced from the repository's Python model, so the graph is that model operation for operation; checked against the golden vectors in ONNX Runtime.:÷”
 -
 xv1input/input_int64_1"Cast*	
 to 
@@ -988,9 +988,9 @@
 
 frames
 
-Ssigned 8-bit samples (-128 ... 127) as int32; blocks of M x M, rows in raster orderZ"
-W
-word length W, 8 ... 24b’
+Ssigned 8-bit samples (-128 ... 127) as int32; blocks of M x M, rows in raster orderZ$
+W
+ word length W, 8 ... 24b’
 X
 
 frames

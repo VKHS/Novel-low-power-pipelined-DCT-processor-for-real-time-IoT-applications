@@ -151,6 +151,7 @@ def value_info(name: str, elem_type: int, shape, doc: str = ""):
     tt = v.type.tensor_type
     tt.elem_type = elem_type
     shp = tt.shape
+    shp.SetInParent()                  # present even with no dimensions: a scalar has the shape []
     for d in shape:
         dim = shp.dim.add()
         if isinstance(d, str):
