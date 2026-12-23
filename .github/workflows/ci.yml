@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -13,8 +16,8 @@ jobs:
   python:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install
@@ -27,8 +30,8 @@ jobs:
   models:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install (HDF5 C library, ONNX Runtime, h5py, onnx)
@@ -43,11 +46,11 @@ jobs:
   artifact:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Install (the versions recorded in artifact/data/evidence.json)
@@ -72,7 +75,7 @@ jobs:
   rtl:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Icarus Verilog and Verilator
         run: sudo apt-get update && sudo apt-get install -y iverilog verilator
       - name: Lint every top module and parameter set, warnings are errors (Verilator)
@@ -83,8 +86,8 @@ jobs:
   demos:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install
@@ -101,12 +104,12 @@ jobs:
   board:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Yosys, nextpnr, icestorm and Icarus Verilog
         run: sudo apt-get update && sudo apt-get install -y yosys nextpnr-ice40 fpga-icestorm iverilog
       - name: iCEBreaker example - bitstream, simulation of the design and of the finished bitstream
         run: make -C examples/icebreaker all sim bitsim
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: icebreaker-bitstream
           path: build/icebreaker/pdct.bin
@@ -114,8 +117,8 @@ jobs:
   integration:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install
@@ -135,7 +138,7 @@ jobs:
   hls-csim:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: C simulation with the stand-in headers
         run: python3 scripts/run_hls_csim.py
       - name: C simulation with the official ap_int headers
@@ -146,7 +149,7 @@ jobs:
   octave:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install GNU Octave
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave
       - name: MATLAB model against the golden vectors
