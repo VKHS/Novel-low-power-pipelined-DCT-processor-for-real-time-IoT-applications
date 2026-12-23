@@ -9,6 +9,8 @@
 //   iverilog -g2005 -s tb_pdct8_2d -P tb_pdct8_2d.W=12 -o build/tb rtl/*.v sim/tb_pdct8_2d.v
 //   vvp build/tb +stim=vectors/d2_paper_w12_stim.hex +expect=vectors/d2_paper_w12_expect.hex
 //
+// ARCH and PIPE go to both cores; 2 PIPE more enabled clocks follow the stimulus.  With NETLIST
+// defined the design is a synthesised netlist without parameters (scripts/run_synth.py).
 // scripts/run_rtl.py runs every set with its parameters.
 // ============================================================================
 `timescale 1ns/1ps
@@ -19,6 +21,8 @@ module tb_pdct8_2d;
     parameter N_STIM    = 971;
     parameter N_EXP     = 768;
     parameter FIRST_OUT = 110;
+    parameter ARCH      = 1;
+    parameter PIPE      = 0;
 
     reg                 clk, rst, in_valid;
     reg  signed [7:0]   in_data;
@@ -26,7 +30,11 @@ module tb_pdct8_2d;
     wire [2:0]          out_u, out_v;
     wire signed [W-1:0] out_data;
 
-    pdct8_2d #(.W(W), .MODE(MODE)) dut (
+`ifdef NETLIST
+    pdct8_2d dut (
+`else
+    pdct8_2d #(.W(W), .MODE(MODE), .ARCH(ARCH), .PIPE(PIPE)) dut (
+`endif
         .clk(clk), .rst(rst), .in_valid(in_valid), .in_data(in_data),
         .out_valid(out_valid), .out_data(out_data), .out_u(out_u), .out_v(out_v));
 
@@ -85,9 +93,9 @@ module tb_pdct8_2d;
         @(negedge clk);
         rst = 1'b0;
 
-        for (i = 0; i < N_STIM; i = i + 1) begin
-            in_valid = stim[i][8];
-            in_data  = stim[i][7:0];
+        for (i = 0; i < N_STIM + 2 * PIPE; i = i + 1) begin
+            in_valid = (i < N_STIM) ? stim[i][8] : 1'b1;
+            in_data  = (i < N_STIM) ? stim[i][7:0] : 8'd0;
             running  = 1'b1;
             @(negedge clk);
         end
@@ -100,10 +108,10 @@ module tb_pdct8_2d;
             errors = errors + 1;
         end
         if (errors == 0)
-            $display("PASS: pdct8_2d W=%0d MODE=%0d -- %0d coefficients bit-exact, first output at clock %0d",
-                     W, MODE, N_EXP, FIRST_OUT);
+            $display("PASS: pdct8_2d W=%0d MODE=%0d ARCH=%0d PIPE=%0d -- %0d coefficients bit-exact, first output at clock %0d",
+                     W, MODE, ARCH, PIPE, N_EXP, FIRST_OUT);
         else
-            $display("FAIL: pdct8_2d W=%0d MODE=%0d -- %0d errors", W, MODE, errors);
+            $display("FAIL: pdct8_2d W=%0d MODE=%0d ARCH=%0d PIPE=%0d -- %0d errors", W, MODE, ARCH, PIPE, errors);
         $finish;
     end
 endmodule

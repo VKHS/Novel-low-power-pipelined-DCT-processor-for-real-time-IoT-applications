@@ -14,7 +14,9 @@
 // ============================================================================
 module pdct8_2d #(
     parameter W    = 12,
-    parameter MODE = 0
+    parameter MODE = 0,
+    parameter ARCH = 1,                             // 1: compact cores, 0: cores of Fig. 5
+    parameter PIPE = 0                              // 0 ... 4 (ARCH 1): latency 103 + 2 PIPE
 ) (
     input  wire               clk,
     input  wire               rst,
@@ -28,7 +30,7 @@ module pdct8_2d #(
     wire               rv;
     wire signed [W-1:0] ry;
     wire [2:0]         r_idx;
-    pdct8_core #(.W(W), .MODE(MODE), .B_IN(8), .F_IN(0)) u_row (
+    pdct8_core #(.W(W), .MODE(MODE), .B_IN(8), .F_IN(0), .ARCH(ARCH), .PIPE(PIPE)) u_row (
         .clk(clk), .rst(rst), .in_valid(in_valid), .in_data(in_data),
         .out_valid(rv), .out_data(ry), .out_index(r_idx));
 
@@ -56,7 +58,7 @@ module pdct8_2d #(
 
     wire       c_en = in_valid && started;
     wire [2:0] c_idx;
-    pdct8_core #(.W(W), .MODE(MODE), .B_IN(9), .F_IN(W - 9)) u_col (
+    pdct8_core #(.W(W), .MODE(MODE), .B_IN(9), .F_IN(W - 9), .ARCH(ARCH), .PIPE(PIPE)) u_col (
         .clk(clk), .rst(rst), .in_valid(c_en), .in_data(mr),
         .out_valid(out_valid), .out_data(out_data), .out_index(c_idx));
 

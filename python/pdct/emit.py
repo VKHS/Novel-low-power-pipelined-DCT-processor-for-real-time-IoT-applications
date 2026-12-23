@@ -5,11 +5,14 @@ The constants live in ``rotator.MODES``; this module turns them into
 * ``rtl/pdct_rot.v``      -- the stage-4 rotation unit (RSU -> PA -> rotation -> PB -> RSD,
                              rounding -> PC), both constant sets, selected by the MODE parameter
 * ``rtl/pdct_ss2.v``      -- the stage-3 sqrt(2)/2 scaling unit
+* ``rtl/pdct_rotf.v``     -- the folded rotation unit of the compact architecture (``folded``)
+* ``rtl/pdct8c_ctrl.v``   -- the control store of the compact architecture (``compact8``)
+* ``rtl/pdct8_selftest.v`` -- the core with its on-chip self-test (``bist``)
 * ``hls/src/pdct_consts.h`` -- the same shift-add expressions as C++ functions (8- and 16-point)
 * ``matlab/pdct_consts.m``  -- the constants as MATLAB term lists
 
 so that the four implementations cannot disagree on a constant.  ``python -m pdct emit``
-rewrites both files; a test fails if the committed files differ from a fresh run.
+rewrites the files; a test fails if the committed files differ from a fresh run.
 """
 from __future__ import annotations
 
@@ -285,8 +288,24 @@ def verilog_ss2() -> str:
     return "\n".join(L)
 
 
-FILES = {"rtl/pdct_rot.v": verilog_rot, "rtl/pdct_ss2.v": verilog_ss2, "hls/src/pdct_consts.h": hls_consts,
-         "matlab/pdct_consts.m": matlab_consts}
+def verilog_rotf() -> str:
+    from .folded import verilog
+    return verilog(HEADER.replace("rotator", "folded"))
+
+
+def verilog_ctrl() -> str:
+    from .compact8 import verilog_ctrl as v
+    return v(HEADER.replace("rotator", "compact8"))
+
+
+def verilog_selftest() -> str:
+    from .bist import verilog
+    return verilog(HEADER.replace("rotator", "bist"))
+
+
+FILES = {"rtl/pdct_rot.v": verilog_rot, "rtl/pdct_ss2.v": verilog_ss2, "rtl/pdct_rotf.v": verilog_rotf,
+         "rtl/pdct8c_ctrl.v": verilog_ctrl, "rtl/pdct8_selftest.v": verilog_selftest,
+         "hls/src/pdct_consts.h": hls_consts, "matlab/pdct_consts.m": matlab_consts}
 
 
 def write_all(root: Path = ROOT) -> list[Path]:

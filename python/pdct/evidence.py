@@ -4,12 +4,15 @@
 controls, and states the claims with their basis:
 
     built    computed here from the bit-accurate and cycle-accurate models and the vectors
-    ci       established by a CI job outside Python (Icarus, g++ C simulation, Octave)
+    ci       established by a CI job outside Python (Icarus Verilog, g++ C simulation, Octave, nextpnr)
+    tool     measured by a script in experiments/ with open tools (Yosys, nextpnr, OpenSTA, Verilator)
+             or on a public data set; the stored result carries the digest of the RTL it used
     paper    quoted from the paper, not re-measured here
     pending  not measured yet
 
 Freshness: ``meta.source`` is the digest of python/pdct/*.py and vectors/*; a test fails when
-the committed evidence.json was built from other sources.
+the committed evidence.json was built from other sources, and another one when a stored result
+of an experiment belongs to another version of the RTL.
 """
 from __future__ import annotations
 
@@ -24,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from . import analysis as A
-from . import core8, core16, dct2d, emit, flowgraph, pipeline2d, pipeline8, reference, rotator
+from . import bist, compact8, core8, core16, dct2d, emit, flowgraph, folded, pipeline2d, pipeline8, reference, rotator
 from .core8 import Config
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,6 +85,56 @@ def environment() -> dict:
     except Exception:                                                  # pragma: no cover
         pass
     return env
+
+
+# ============================================================================ stored experiments
+def rtl_digest(root: Path = ROOT) -> str:
+    """Digest of rtl/*.v, as experiments/common.py records it in every result."""
+    h = hashlib.sha256()
+    for p in sorted((root / "rtl").glob("*.v")):
+        h.update(f"{p.name}:{_sha(p.read_bytes())}\n".encode())
+    return h.hexdigest()
+
+
+def experiments(root: Path = ROOT) -> dict:
+    """The stored results of experiments/, reduced to what the results page shows."""
+    R = {p.stem: json.loads(p.read_text()) for p in sorted((root / "experiments" / "results").glob("*.json"))}
+    pick = lambda rows, *keys: [{k: r[k] for k in keys if k in r} for r in rows]                 # noqa: E731
+    tools: dict = {}
+    for r in R.values():
+        tools.update(r.get("tools", {}))
+    ecg = [r for r in R["ecg"]["rows"] if r["dct"] in ("double precision", "paper, W = 8", "paper, W = 10", "paper, W = 12")]
+    return {
+        "tools": tools,
+        "synthesis": pick(R["synthesis"]["rows"], "design", "w", "mode", "pipe", "lut", "ff", "carry4", "dsp", "lut_ram", "netlist_simulation"),
+        "place_route": pick(R["place_route"]["rows"], "device", "design", "w", "mode", "pipe", "seeds", "mhz_median", "mhz_min", "mhz_max", "lut", "ff"),
+        "asic": [{**pick([r], "design", "w", "mode", "pipe", "gate_equivalents", "flip_flops")[0], "pj_photo": r["power_photo"]["pj_per_sample"],
+                  "pj_random": r["power_random"]["pj_per_sample"], "mhz_fast": r["fast"]["mhz"]} for r in R["asic"]["rows"]],
+        "asic_library": R["asic"]["library"], "asic_clock_mhz": R["asic"]["power_clock_mhz"],
+        "exhaustive": {"outputs": R["rtl_exhaustive"]["total_outputs"], "mismatches": sum(r["mismatches"] for r in R["rtl_exhaustive"]["rows"]),
+                       "widths": sorted({r["w"] for r in R["rtl_exhaustive"]["rows"]})},
+        "stress": R["rtl_stress"]["total"],
+        "photos": {"coefficients": R["rtl_photos"]["total_coefficients"], "wrong": R["rtl_photos"]["total_wrong"],
+                   "pictures": len({r["image"] for r in R["rtl_photos"]["rows"]})},
+        "faults": pick(R["fault_coverage"]["rows"], "w", "mode", "arch", "pipe", "faults", "found_by_vectors", "found_by_selftest", "found_by_any"),
+        "bsd100": pick(R["bsd100"]["rows"], "n", "mode", "w", "ssim_mean", "psnr_of_mean_mse", "paper_ssim"),
+        "jpeg": {"quality": R["jpeg_rd"]["quality"], "rows": pick(R["jpeg_rd"]["rows"], "transform", "bpp", "psnr", "ssim", "bd_rate_percent", "bd_psnr_db")},
+        "transforms": pick(R["transforms"]["rows"], "transform", "epsilon", "mse", "cg", "eta"),
+        "ecg": {"samples": R["ecg"]["samples"], "beats": R["ecg"]["beats"],
+                "rows": pick(ecg, "dct", "step", "bits_per_sample", "compression", "prdn_percent", "beats_found")},
+    }
+
+
+def compact_architecture() -> dict:
+    """Schedule, control store, registers and exactness proof of the compact architecture."""
+    out = {"operands": [{"phase": c, "output": o, "k": folded.SCHEDULE[o][0], "a": sa, "b": sb, "a_node": folded.SCHEDULE[o][1],
+                         "b_node": folded.SCHEDULE[o][2], "subtract_b": folded.SCHEDULE[o][3], "negate": folded.SCHEDULE[o][4]}
+                        for c, (o, sa, sb) in sorted(compact8.OPERANDS.items(), key=lambda t: t[1][0])],
+           "control": {n: [compact8.control_tables("paper", 0)[n] >> c & 1 for c in range(8)] for n in compact8.SIGNALS},
+           "registers": {f"{m}_w{w}": compact8.register_inventory(w, m) for m in rotator.MODE_NAMES for w in (8, 12, 16)},
+           "adder_bits_w8": {m: folded.CHAINS[m].adder_bits(8) for m in rotator.MODE_NAMES},
+           "proof": {m: folded.prove(m) for m in rotator.MODE_NAMES}}
+    return out
 
 
 # ============================================================================ constants
@@ -291,8 +344,16 @@ def cross_checks(root: Path = ROOT) -> list[dict]:
         c_ok = c is None or np.array_equal(c, yout)
         add(f"vec:{name}", f"{name}: bit-accurate model{' and cycle model' if c is not None else ''} reproduce the committed outputs",
             f_ok and c_ok, f"{len(xin)} frames")
+        if e["kind"] == "dct8":
+            z, _ = compact8.run_frames(xin.tolist(), Config(w=e["w"], mode=e["mode"]))
+            add(f"compact:{name}", f"{name}: register-level model of the compact architecture reproduces the committed outputs",
+                np.array_equal(np.array(z), yout), f"{len(xin)} frames")
+    for m in rotator.MODE_NAMES:
+        rows = folded.prove(m)
+        add(f"folded:{m}", f"folded rotation unit, {'the constants of the paper' if m == 'paper' else 'fine constants'}: coefficients of all outputs equal "
+            "those of Fig. 6 in rational arithmetic", all(r["equal"] for r in rows), f"{len(rows)} outputs")
     add("emit", "generated RTL, HLS and MATLAB constant files equal a fresh run", emit.stale(root) == [],
-        ", ".join(emit.stale(root)) or "4 files")
+        ", ".join(emit.stale(root)) or f"{len(emit.FILES)} files")
     return out
 
 
@@ -326,7 +387,7 @@ def claims(d: dict) -> list[dict]:
     n_img = len(d["photos"]["images"])
     sizes = sorted({tuple(i["shape"]) for i in d["photos"]["images"]}, key=lambda t: t[0] * t[1])
     hd = _row(lad, source="retina", size="1080p", n=8, w=12)
-    f8 = A.PAPER["table3"]["Proposed"][5]
+    f_paper = A.PAPER["table3"]["Proposed"][5]
     gap = max(abs(r["psnr_hw"] - r["psnr_float"]) for r in comp)
     t12 = [r for r in tog if r["w"] == 12 and r["mode"] == "paper"]
     tphoto = _row(t12, input="photo rows (camera)")
@@ -339,13 +400,22 @@ def claims(d: dict) -> list[dict]:
     fine_ang, fine_gain = rot("fine", "angle_err_rad"), rot("fine", "gain_err")
     paper_ang, paper_gain = rot("paper", "angle_err_rad"), rot("paper", "gain_err")
     ctrl = d["controls"]
+    E = d["experiments"]
+    f8_mhz = A.PAPER["table3"]["Proposed"][5]
+    c8, f8 = _row(E["synthesis"], design="compact", w=8, pipe=0), _row(E["synthesis"], design="fig5", w=8)
+    unit = {r["design"][6:]: r for r in E["synthesis"] if r["design"].startswith("unit: ")}
+    x7 = [r for r in E["place_route"] if r["device"] == "xc7a50t-1" and r["w"] == 8]
+    b0, b4, bf = _row(x7, design="compact", pipe=0), _row(x7, design="compact", pipe=4), _row(x7, design="fig5")
+    jp = {r["transform"]: r["bd_rate_percent"] for r in E["jpeg"]["rows"]}
+    ac, af = _row(E["asic"], design="compact", w=8, pipe=0), _row(E["asic"], design="fig5", w=8)
+    axis = _row(E["synthesis"], design="8-point with AXI4-Stream ports")
     return [
         {"id": "C1", "basis": "built",
          "claim": "The 8-point pipeline takes one sample per clock in natural order and returns X0 ... X7 in natural order, "
                   f"{pipeline8.LATENCY} enabled clocks after x0, frame after frame.",
          "evidence": f"cycle model = bit-accurate model on every 8-point vector set ({sum(1 for n in vec if n.startswith('p8'))} sets, "
-                     "with and without paused input); register plan of 40 W-bit words plus the rotation unit's PA and PB",
-         "reproduce": "pytest python/tests/test_pipeline8.py"},
+                     "with and without paused input), for the register plan of Fig. 5 and for the compact architecture",
+         "reproduce": "pytest python/tests/test_pipeline8.py python/tests/test_compact8.py"},
         {"id": "C2", "basis": "built",
          "claim": "No word between the stages leaves its W bits, for W = 8 ... 16, both constant sets, 8 and 16 points; "
                   "the tightest node reaches the limit exactly.",
@@ -389,7 +459,7 @@ def claims(d: dict) -> list[dict]:
         {"id": "C8", "basis": "built",
          "claim": f"The 8 \u00d7 8 2-D processor returns its first coefficient {pipeline2d.LATENCY_2D} clocks after the first pixel and "
                   f"then one coefficient per clock: a 1080p frame takes {hd['clocks_per_frame']:,} clocks, "
-                  f"{hd['clocks_per_frame'] / f8 / 1e3:.2f} ms at the {f8} MHz of Table 3.",
+                  f"{hd['clocks_per_frame'] / f_paper / 1e3:.2f} ms at the {f_paper} MHz of Table 3.",
          "evidence": "pipeline2d cycle model = bit-accurate model on the 2-D vector sets; clock frequency quoted from the paper",
          "reproduce": "pytest python/tests/test_dct2d.py"},
         {"id": "C9", "basis": "built",
@@ -409,8 +479,8 @@ def claims(d: dict) -> list[dict]:
          "reproduce": "python3 scripts/make_artifact.py"},
         {"id": "C12", "basis": "ci",
          "claim": f"The RTL reproduces every streamed vector set ({len(stream_sets)} sets: 8-point and 8 \u00d7 8 2-D, paused input "
-                  "included) word for word, with the first output on the expected clock.",
-         "evidence": "CI job rtl: Icarus Verilog test benches sim/tb_pdct8_core.v, sim/tb_pdct8_2d.v; Verilator lint",
+                  "included) word for word, with the first output on the expected clock, in both architectures and at every pipeline depth.",
+         "evidence": "CI job rtl: Icarus Verilog test benches sim/tb_pdct8_core.v and sim/tb_pdct8_2d.v; the on-chip self-test in sim/tb_pdct8_selftest.v; Verilator lint",
          "reproduce": "python3 scripts/run_rtl.py"},
         {"id": "C13", "basis": "ci",
          "claim": f"The HLS kernels (8-point and 2-D cycle-exact, 16-point per frame) and the MATLAB model reproduce all "
@@ -421,9 +491,71 @@ def claims(d: dict) -> list[dict]:
          "claim": "Artix-7 XC7A25T, WL = 8, Vivado 2019.1: 8-point 352 LUT, 440 FF, no DSP, 256 MHz, 80 mW, latency 51 clocks; "
                   "16-point 468 LUT, 621 FF, 198 MHz, 112 mW, latency 89 clocks.",
          "evidence": "Tables 3 and 4 of the paper", "reproduce": "-"},
-        {"id": "C15", "basis": "pending",
-         "claim": "LUT, FF, clock frequency and power of this repository's RTL on the same device.",
-         "evidence": "not synthesised here; scripts/vivado_synth.tcl and artifact/data/fpga_measured.template.json",
+        {"id": "C15", "basis": "tool",
+         "claim": f"The compact architecture takes {c8['lut']} LUT and {c8['ff']} FF at W = 8 with the paper's constants (Yosys, 7-series cells), "
+                  f"the pipeline built register for register from Fig. 5 {f8['lut']} and {f8['ff']}; the paper quotes {A.PAPER['table3']['Proposed'][1]} and "
+                  f"{A.PAPER['table3']['Proposed'][2]} (Vivado). Both give the same words on the same clocks.",
+         "evidence": f"synthesis: {sum(1 for r in E['synthesis'] if r['netlist_simulation'])} netlists simulated against the vector sets, all pass; the rotation unit "
+                     f"shrinks from {unit['rotation, Fig. 5']['lut']} to {unit['rotation, folded']['lut']} LUT",
+         "reproduce": "python3 experiments/synthesis.py"},
+        {"id": "C16", "basis": "tool",
+         "claim": f"Placed and routed on an Artix-7 XC7A50T-1 the compact core reaches {b0['mhz_median']:.0f} MHz at 19 clocks latency and {b4['mhz_median']:.0f} MHz "
+                  f"at 23 (PIPE = 4); the Fig. 5 pipeline {bf['mhz_median']:.0f} MHz. The paper quotes {f8_mhz} MHz at 51 clocks on the XC7A25T.",
+         "evidence": f"place_route: Yosys and nextpnr, median of {b0['seeds']} seeds; PIPE = 4 ranges from {b4['mhz_min']:.0f} to {b4['mhz_max']:.0f} MHz",
+         "reproduce": "python3 experiments/place_route.py"},
+        {"id": "C17", "basis": "built",
+         "claim": "The folded rotation unit computes the same six linear combinations as RSU, rotation and RSD of Fig. 6, for both constant sets, and rounds "
+                  "once like them; so both units agree for every input and every word length.",
+         "evidence": "rational arithmetic on the shift-add chains (pdct.folded.prove): 8 outputs, 2 constant sets",
+         "reproduce": "pytest python/tests/test_compact8.py -k exact"},
+        {"id": "C18", "basis": "tool",
+         "claim": f"Every pair of W-bit operands through every output of both rotation units (W = {', '.join(map(str, E['exhaustive']['widths']))}): "
+                  f"{E['exhaustive']['outputs']:,} outputs, {E['exhaustive']['mismatches']} mismatches.",
+         "evidence": "rtl_exhaustive: Verilator, 64-bit integer reference written from Figs. 5 and 6",
+         "reproduce": "python3 experiments/rtl_exhaustive.py"},
+        {"id": "C19", "basis": "tool",
+         "claim": f"Random stress runs of both architectures side by side: {E['stress']['words_compared']:,} output words over {E['stress']['clocks']:,} clocks with "
+                  f"{E['stress']['paused_clocks']:,} paused clocks and {E['stress']['resets']:,} resets, "
+                  f"{E['stress']['word_mismatches'] + E['stress']['valid_mismatches']} errors; {E['photos']['coefficients']:,} coefficients of whole photographs, "
+                  f"{E['photos']['wrong']} wrong.",
+         "evidence": "rtl_stress, rtl_photos: Verilator against an integer reference that shares no code with the design, and against the bit-accurate model",
+         "reproduce": "python3 experiments/rtl_stress.py; python3 experiments/rtl_photos.py"},
+        {"id": "C20", "basis": "tool",
+         "claim": f"The on-chip self-test finds {min(r['found_by_selftest'] / r['faults'] for r in E['faults']) * 100:.1f} to "
+                  f"{max(r['found_by_selftest'] / r['faults'] for r in E['faults']) * 100:.1f} % of all stuck-at faults of the gate-level netlist.",
+         "evidence": f"fault_coverage: {sum(r['faults'] for r in E['faults']):,} faults in {len(E['faults'])} configurations, parallel fault simulation",
+         "reproduce": "python3 experiments/fault_coverage.py"},
+        {"id": "C21", "basis": "tool",
+         "claim": "On BSD-100, the data set of Tables 6 and 7, the processor with the paper's constants gives a mean SSIM of "
+                  + ", ".join(f"{_row(E['bsd100'], n=8, mode='paper', w=w)['ssim_mean']:.3f}" for w in A.WS_IMG) + " (8 \u00d7 8) and "
+                  + ", ".join(f"{_row(E['bsd100'], n=16, mode='paper', w=w)['ssim_mean']:.3f}" for w in A.WS_IMG) + " (16 \u00d7 16) at W = 8, 10, 12, 14, 16; the paper "
+                  "reports " + ", ".join(f"{v:.3f}" for v in A.PAPER["table6"]["Proposed"]) + " and " + ", ".join(f"{v:.3f}" for v in A.PAPER["table7"]["Proposed"]) + ".",
+         "evidence": "bsd100: 100 pictures, no compression, double-precision inverse DCT",
+         "reproduce": "python3 experiments/bsd100.py"},
+        {"id": "C22", "basis": "tool",
+         "claim": f"As the DCT of a standard JPEG encoder the 12-bit processor changes the bit rate at equal PSNR by {_pc(jp['processor, paper, W = 12'] / 100, 2)} "
+                  f"against double precision ({_pc(jp['processor, fine, W = 16'] / 100, 2)} with the fine constants at W = 16; the HEVC core transform {_pc(jp['HEVC'] / 100, 2)}, "
+                  f"the rounded DCT {_pc(jp['RDCT'] / 100, 0)}).",
+         "evidence": "jpeg_rd: 24 Kodak pictures, ten quality factors, Bjoentegaard difference, standard decoder",
+         "reproduce": "python3 experiments/jpeg_rd.py"},
+        {"id": "C23", "basis": "tool",
+         "claim": f"In SkyWater 130 nm standard cells the compact core takes {ac['gate_equivalents']:,} gate equivalents and {ac['pj_photo']:.1f} pJ per sample at W = 8, "
+                  f"the Fig. 5 pipeline {af['gate_equivalents']:,} and {af['pj_photo']:.1f} pJ.",
+         "evidence": f"asic: Yosys, gate-level simulation of a photograph, OpenSTA, {E['asic_clock_mhz']:.0f} MHz, before placement",
+         "reproduce": "python3 experiments/asic.py"},
+        {"id": "C24", "basis": "ci",
+         "claim": "The AXI4-Stream wrapper passes one beat per clock in and out, also from packet to packet, pushes the last coefficients of a packet out by itself and "
+                  f"loses no word under back-pressure; it adds {axis['lut'] - _row(E['synthesis'], design='compact', w=12, mode='paper', pipe=0)['lut']} LUT to the 8-point core at W = 12.",
+         "evidence": "CI job rtl: sim/tb_pdct_axis.v (golden vectors, random stalls on both sides, short packets, a reset inside a packet; protocol checks in every clock)",
+         "reproduce": "python3 scripts/run_rtl.py"},
+        {"id": "C25", "basis": "ci",
+         "claim": "The bitstream of the iCEBreaker example (iCE40 UP5K, open tools) contains a working processor: its logic, decoded from the finished bitstream, "
+                  f"returns the signature {bist.signature(8, 'paper'):08X} of the bit-accurate model in simulation.",
+         "evidence": "CI job board: Yosys, nextpnr-ice40, icepack, icebox_vlog, Icarus Verilog; not run on a physical board yet",
+         "reproduce": "make -C examples/icebreaker all bitsim"},
+        {"id": "C26", "basis": "pending",
+         "claim": "LUT, FF, clock frequency and power of this repository's RTL with Vivado on the device of the paper.",
+         "evidence": "scripts/vivado_synth.tcl writes the reports and fpga_measured.json",
          "reproduce": "vivado -mode batch -source scripts/vivado_synth.tcl"},
     ]
 
@@ -442,6 +574,8 @@ def collect(root: Path = ROOT, log=lambda s: None) -> dict:
     d["ss2_limit"] = ss2_limit()
     log("vectors")
     d["vectors"] = vector_sets(root)
+    d["compact"] = compact_architecture()
+    d["experiments"] = experiments(root)
     log("accuracy 1-D")
     d["accuracy_1d"] = A.accuracy_1d()
     log("range")

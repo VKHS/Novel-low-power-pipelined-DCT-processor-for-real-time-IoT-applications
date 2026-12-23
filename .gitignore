@@ -10,3 +10,5 @@ build_hls_*/
 vivado*.jou
 vivado*.log
 artifact/data/fpga_measured.json.bak
+demo/out/
+/data

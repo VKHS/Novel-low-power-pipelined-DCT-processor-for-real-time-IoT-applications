@@ -4,20 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdct"
-version = "1.0.0"
+version = "2.0.0"
 description = "Bit-accurate and cycle-accurate models of the novel low-power pipelined DCT processor"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Abdolvahab Khalili Sadaghiani" }]
+keywords = ["DCT", "FPGA", "Verilog", "bit-accurate model", "JPEG", "low power"]
 dependencies = ["numpy>=1.22"]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "scikit-image>=0.19", "matplotlib>=3.5", "pillow>=9", "protobuf>=3.20"]
+test = ["pytest>=7", "scikit-image>=0.19", "scipy>=1.8", "matplotlib>=3.5", "pillow>=9", "protobuf>=3.20"]
 figures = ["matplotlib>=3.5", "scikit-image>=0.19", "pillow>=9"]
 models = ["protobuf>=3.20", "onnxruntime>=1.16", "h5py>=3.8"]
 
+[project.urls]
+Repository = "https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications"
+Paper = "https://doi.org/10.1007/s11554-023-01304-9"
+
 [tool.setuptools]
-packages = ["pdct"]
+packages = ["pdct", "pdct_apps"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
