@@ -1,0 +1,188 @@
+{
+ "experiment": "rtl_exhaustive",
+ "command": "python3 experiments/rtl_exhaustive.py",
+ "rtl_sha256": "0916472f40531b42583b670ea157eae634e13da8607205af771dbaa8f9dbde23",
+ "rows": [
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 0,
+   "operand_pairs": 65536,
+   "outputs_compared": 524285,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 1,
+   "operand_pairs": 65536,
+   "outputs_compared": 524284,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 2,
+   "operand_pairs": 65536,
+   "outputs_compared": 524283,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 3,
+   "operand_pairs": 65536,
+   "outputs_compared": 524282,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 4,
+   "operand_pairs": 65536,
+   "outputs_compared": 524281,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "fine",
+   "pipe": 0,
+   "operand_pairs": 65536,
+   "outputs_compared": 524285,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "fine",
+   "pipe": 1,
+   "operand_pairs": 65536,
+   "outputs_compared": 524284,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "fine",
+   "pipe": 2,
+   "operand_pairs": 65536,
+   "outputs_compared": 524283,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "fine",
+   "pipe": 3,
+   "operand_pairs": 65536,
+   "outputs_compared": 524282,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 8,
+   "mode": "fine",
+   "pipe": 4,
+   "operand_pairs": 65536,
+   "outputs_compared": 524281,
+   "mismatches": 0
+  },
+  {
+   "unit": "fig5",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 0,
+   "operand_pairs": 65536,
+   "outputs_compared": 393212,
+   "mismatches": 0
+  },
+  {
+   "unit": "fig5",
+   "w": 8,
+   "mode": "fine",
+   "pipe": 0,
+   "operand_pairs": 65536,
+   "outputs_compared": 393212,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "operand_pairs": 1048576,
+   "outputs_compared": 8388605,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 10,
+   "mode": "fine",
+   "pipe": 0,
+   "operand_pairs": 1048576,
+   "outputs_compared": 8388605,
+   "mismatches": 0
+  },
+  {
+   "unit": "fig5",
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "operand_pairs": 1048576,
+   "outputs_compared": 6291452,
+   "mismatches": 0
+  },
+  {
+   "unit": "fig5",
+   "w": 10,
+   "mode": "fine",
+   "pipe": 0,
+   "operand_pairs": 1048576,
+   "outputs_compared": 6291452,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 12,
+   "mode": "paper",
+   "pipe": 0,
+   "operand_pairs": 16777216,
+   "outputs_compared": 134217725,
+   "mismatches": 0
+  },
+  {
+   "unit": "folded",
+   "w": 12,
+   "mode": "fine",
+   "pipe": 0,
+   "operand_pairs": 16777216,
+   "outputs_compared": 134217725,
+   "mismatches": 0
+  },
+  {
+   "unit": "fig5",
+   "w": 12,
+   "mode": "paper",
+   "pipe": 0,
+   "operand_pairs": 16777216,
+   "outputs_compared": 100663292,
+   "mismatches": 0
+  },
+  {
+   "unit": "fig5",
+   "w": 12,
+   "mode": "fine",
+   "pipe": 0,
+   "operand_pairs": 16777216,
+   "outputs_compared": 100663292,
+   "mismatches": 0
+  }
+ ],
+ "total_outputs": 505151402
+}

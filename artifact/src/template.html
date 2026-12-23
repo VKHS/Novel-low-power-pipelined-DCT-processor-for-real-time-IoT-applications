@@ -16,7 +16,7 @@
   <nav class="nav" aria-label="Sections">
     <a href="#claims">Claims</a><a href="#verify">Re-run here</a><a href="#accuracy">Accuracy</a>
     <a href="#photos">Photos and sizes</a><a href="#pipeline">Pipeline</a><a href="#constants">Constants</a>
-    <a href="#hardware">FPGA</a><a href="#reproduce">Reproduce</a>
+    <a href="#hardware">Hardware</a><a href="#evaluation">Evaluation</a><a href="#reproduce">Reproduce</a>
   </nav>
   <button class="btn" id="theme" type="button" aria-label="Colour theme">Theme: auto</button>
 </div></div>
@@ -31,7 +31,7 @@
 
   <section id="claims">
     <h2>Claims and how each one is established</h2>
-    <p class="lede">Every number on this page is computed by the repository's own code, or quoted from the paper and marked as quoted. The basis column says which.</p>
+    <p class="lede">Every number on this page is computed or measured by the repository's own code, or quoted from the paper and marked as quoted. The basis column says which.</p>
     <div class="card" id="claims-card"></div>
   </section>
 
@@ -65,8 +65,15 @@
   </section>
 
   <section id="hardware">
-    <h2>FPGA figures</h2>
+    <h2>Area, clock and energy</h2>
+    <p class="lede">The synthesizable RTL in open tools, beside the figures the paper reports. Both architectures give the same words on the same clocks; they differ in how stage 4 is built.</p>
     <div id="hardware-body"></div>
+  </section>
+
+  <section id="evaluation">
+    <h2>Evaluation</h2>
+    <p class="lede">Exhaustive and random tests of the RTL, and the processor at work on public data: the picture set of the paper, a standard JPEG encoder and a sensor signal.</p>
+    <div id="evaluation-body"></div>
   </section>
 
   <section id="reproduce">

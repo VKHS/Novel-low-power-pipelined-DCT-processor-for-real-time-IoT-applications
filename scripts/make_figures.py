@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate every figure in figures/ from the models in python/pdct and the results in
-artifact/data/evidence.json.
+"""Generate the figures in figures/ from the models in python/pdct and the results in
+artifact/data/evidence.json and experiments/results (the moving picture: scripts/make_hero.py).
 
     python3 scripts/make_figures.py              # all figures
     python3 scripts/make_figures.py sfg timing   # selected figures
@@ -41,6 +41,30 @@ def _sfg(path):
 def _arch(path):
     from figs import diagrams
     diagrams.architecture(path)
+
+
+@register("compact", "compact_architecture.png")
+def _compact(path):
+    from figs import compact
+    compact.architecture(path)
+
+
+@register("schedule", "compact_schedule.png")
+def _schedule(path):
+    from figs import compact
+    compact.schedule(path)
+
+
+@register("hardware", "evaluation_hardware.png")
+def _hardware(path):
+    from figs import evaluation
+    evaluation.hardware(path)
+
+
+@register("pictures", "evaluation_images.png")
+def _pictures(path):
+    from figs import evaluation
+    evaluation.pictures(path)
 
 
 @register("rotation", "rotation_unit.png")

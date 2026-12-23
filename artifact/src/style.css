@@ -155,6 +155,7 @@ h3 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
 .chip.built, .chip.measured { border-color: var(--s1); }
 .chip.live { border-color: var(--good); color: var(--good-ink); }
 .chip.ci { border-color: var(--ink-2); color: var(--ink-2); }
+.chip.tool { border-color: var(--s3); }
 .chip.paper { border-color: var(--ink-2); border-style: dashed; color: var(--ink-2); }
 .chip.pending { border-color: var(--crit); color: var(--crit-ink); }
 .pending-ink { color: var(--crit-ink); font-weight: 600; }

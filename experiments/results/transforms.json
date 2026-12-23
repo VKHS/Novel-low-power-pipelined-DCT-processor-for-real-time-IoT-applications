@@ -1,0 +1,79 @@
+{
+ "experiment": "transforms",
+ "command": "python3 experiments/transforms.py",
+ "source_model": "first-order Markov, correlation 0.95",
+ "rows": [
+  {
+   "transform": "DCT",
+   "epsilon": 0.0,
+   "mse": 0.0,
+   "cg": 8.82591,
+   "eta": 93.9912,
+   "delta": 0.0
+  },
+  {
+   "transform": "processor, paper",
+   "epsilon": 0.00583161,
+   "mse": 4.40963e-05,
+   "cg": 8.82077,
+   "eta": 93.6624,
+   "delta": 0.000383101
+  },
+  {
+   "transform": "processor, fine",
+   "epsilon": 2.06569e-08,
+   "mse": 1.61696e-10,
+   "cg": 8.82591,
+   "eta": 93.9915,
+   "delta": 2.10142e-10
+  },
+  {
+   "transform": "HEVC",
+   "epsilon": 0.00196076,
+   "mse": 8.66548e-06,
+   "cg": 8.82478,
+   "eta": 93.8236,
+   "delta": 2.33229e-06
+  },
+  {
+   "transform": "LO",
+   "epsilon": 0.869526,
+   "mse": 0.00605816,
+   "cg": 8.39022,
+   "eta": 88.7023,
+   "delta": 0.0
+  },
+  {
+   "transform": "RDCT",
+   "epsilon": 1.79447,
+   "mse": 0.0098002,
+   "cg": 8.18266,
+   "eta": 87.4297,
+   "delta": 0.0
+  },
+  {
+   "transform": "MRDCT",
+   "epsilon": 8.65924,
+   "mse": 0.0593891,
+   "cg": 7.33261,
+   "eta": 80.8969,
+   "delta": 0.0
+  },
+  {
+   "transform": "BAS-2008",
+   "epsilon": 5.92936,
+   "mse": 0.0237826,
+   "cg": 8.11937,
+   "eta": 86.8626,
+   "delta": 0.0
+  },
+  {
+   "transform": "SDCT",
+   "epsilon": 3.31583,
+   "mse": 0.0207293,
+   "cg": 6.28188,
+   "eta": 82.619,
+   "delta": 0.2
+  }
+ ]
+}

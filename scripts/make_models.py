@@ -375,6 +375,8 @@ def architecture(M: int, mode: str) -> dict:
     a["registers8"] = {k: table(v) for k, v in imp["registers"].items() if k.startswith(mode)}
     a["adders8"] = table(imp["adders"][mode])
     a["rotation_units8"] = rotation_units(mode)
+    if M == 8 and EV.get("compact"):
+        a["compact8"] = compact(mode)
     if M >= 16:
         a["units16"] = unit16(mode)
     if M >= 32:
@@ -384,6 +386,43 @@ def architecture(M: int, mode: str) -> dict:
             N //= 2
         a["stage1_address_maps"] = stage1_maps(M)
     return a
+
+
+def compact(mode: str) -> dict:
+    """The compact architecture of the RTL (ARCH = 1): schedule of stage 4, registers, adder row, control store."""
+    c = EV["compact"]
+    g = {"attrs": {"description": "compact architecture, the default of the RTL: the same words on the same clocks with one real rotation output per clock; "
+                                  "schedule: phase of the counter, output X(k), rotation, operand registers and stage-3 nodes (x\u2034), sign of B, sign of the result"},
+         "schedule": table(c["operands"]), "registers": {k: table(v) for k, v in c["registers"].items() if k.startswith(mode)},
+         "adder_bits_w8": np.array(c["adder_bits_w8"][mode], dtype=np.int64)}
+    if mode == "paper":
+        g["control_store"] = table([{"signal": n, **{f"c{i}": b for i, b in enumerate(v)}} for n, v in c["control"].items()])
+    return g
+
+
+def evaluation(M: int, mode: str) -> dict:
+    """Stored results of experiments/ that belong to this processor and constant set."""
+    X = EV.get("experiments")
+    if not X or M not in (8, 16):
+        return {}
+    g = {"attrs": {"status": "measured with open tools or on public data by the scripts in experiments/; docs/evaluation.md"}}
+    if M == 8:
+        rows = lambda key: [r for r in X[key] if r.get("mode") == mode and r.get("design", "compact") in ("compact", "fig5", "2-D compact", "2-D fig5")]    # noqa: E731
+        for name, key, text in (("synthesis", "synthesis", "LUT, FF and carry cells after synthesis with Yosys for the 7-series, out of context"),
+                                ("place_route", "place_route", "clock in MHz (median, lowest, highest placement seed) and logic cells after nextpnr"),
+                                ("standard_cells", "asic", f"{X['asic_library']}: gate equivalents, flip-flops, energy per sample in pJ at {X['asic_clock_mhz']:.0f} MHz"),
+                                ("fault_coverage", "faults", "stuck-at faults of the gate-level netlist and how many each test finds")):
+            t = table(rows(key))
+            if t:
+                t["attrs"]["description"] = text
+                g[name] = t
+        jp = table([r for r in X["jpeg"]["rows"] if r["transform"].startswith(f"processor, {mode}")])
+        jp["attrs"]["description"] = "the processor as the DCT of a JPEG encoder, 24 Kodak pictures: averages at the quality factors, difference to double precision"
+        jp["quality"] = np.array(X["jpeg"]["quality"], dtype=np.int64)
+        g["jpeg"] = jp
+    g["bsd100"] = table([r for r in X["bsd100"] if r["n"] == M and r["mode"] == mode])
+    g["bsd100"]["attrs"]["description"] = "100 pictures of BSD-100 through the 2-D processor: mean SSIM, PSNR, and the SSIM that the paper reports (quoted)"
+    return g
 
 
 def timing(M: int, mode: str) -> dict:
@@ -493,7 +532,7 @@ def h5_spec(M: int, mode: str, models: dict) -> dict:
                       "output_gain": f"orthonormal DCT / sqrt({M}/4)",
                       "onnx_files": [f"onnx/pdct{M}_{mode}.onnx", f"onnx/pdct2d{M}_{mode}.onnx", f"onnx/dct{M}_reference.onnx"],
                       "source_sha256": SOURCE, "generator": "scripts/make_models.py", "license": "MIT",
-                      "contents": "transform, architecture, timing, operations, resources, fpga, accuracy, vectors, onnx; "
+                      "contents": "transform, architecture, timing, operations, resources, fpga, evaluation, accuracy, vectors, onnx; "
                                   "see docs/models.md"},
             "transform": transform_group(m1, M, mode),
             "architecture": architecture(M, mode),
@@ -501,6 +540,7 @@ def h5_spec(M: int, mode: str, models: dict) -> dict:
             "operations": operations(b1),
             "resources": resources(M, mode),
             "fpga": fpga(M, mode),
+            "evaluation": evaluation(M, mode),
             "accuracy": accuracy(M, mode),
             "vectors": vector_sets(M, mode),
             "onnx": {"attrs": {"description": "the ONNX graphs of this processor, byte for byte as in models/onnx "
@@ -511,7 +551,7 @@ def h5_spec(M: int, mode: str, models: dict) -> dict:
                                "functions": sorted(f.name for f in m1.functions), "opset": trace.OPSET,
                                "ir_version": 8},
                      "model_1d": np.frombuffer(d1, dtype=np.uint8), "model_2d": np.frombuffer(d2, dtype=np.uint8)}}
-    for k in ("resources", "fpga", "vectors"):
+    for k in ("resources", "fpga", "evaluation", "vectors"):
         if not spec[k]:
             del spec[k]
     return spec

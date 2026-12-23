@@ -155,7 +155,7 @@ check('every cross-check and every control of the Python run passed', () => {
   return `${evidence.cross_checks.length} checks, ${evidence.controls.length} controls`;
 });
 check('every claim has a basis, evidence and a command', () => {
-  const kinds = new Set(['built', 'ci', 'paper', 'pending']);
+  const kinds = new Set(['built', 'ci', 'tool', 'paper', 'pending']);
   for (const c of evidence.claims) {
     ok(kinds.has(c.basis), `${c.id}: basis ${c.basis}`);
     ok(c.claim && c.evidence && c.reproduce, `${c.id}: incomplete`);

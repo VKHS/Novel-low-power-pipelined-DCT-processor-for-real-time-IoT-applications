@@ -54,6 +54,7 @@ const ICONS = {
   paper: 'M4.5 2.5h5l2.5 2.5v8.5h-7.5zM6.5 8h3.5M6.5 10.5h3.5',
   pending: 'M8 3a5 5 0 100 10A5 5 0 008 3zM8 5v3.2l2.2 1.3',
   run: 'M3 8a5 5 0 105-5',
+  tool: 'M9.6 6.4a3 3 0 10-4-4l1.9 1.9-1.8 1.8-1.9-1.9a3 3 0 004 4l4.4 4.4 1.8-1.8z',
 };
 function icon(name, fill) {
   return sv('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' },
@@ -63,6 +64,7 @@ function icon(name, fill) {
 const BASIS = {
   built: ['built', 'built here', false], live: ['live', 'live in this page', true],
   ci: ['ci', 'checked in CI', false], paper: ['paper', 'quoted from the paper', false],
+  tool: ['tool', 'measured with open tools', false],
   measured: ['built', 'measured with Vivado', true], pending: ['pending', 'pending', false],
 };
 function chip(kind, label) {
@@ -432,6 +434,7 @@ async function runLive(onProgress) {
 }
 
 /* ================================================================================= sections */
+const X = EV.experiments, CA = EV.compact;
 const A1 = EV.accuracy_1d, PH = EV.photos, LAD = EV.ladder, CMP = EV.compression, IMP = EV.implementation, OV = EV.overflow;
 const WS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
 const WSI = [8, 10, 12, 14, 16];
@@ -486,8 +489,8 @@ function renderHero() {
     ...tiles);
   $('stat-ovf').textContent = `${OV.rows.filter((r) => r.failures === 0).length} / ${OV.rows.length}`;
   $('stat-img').textContent = String(PH.images.length);
-  const nb = countBasis('built'), nc = countBasis('ci'), np = countBasis('paper'), nm = countBasis('measured'), nq = countBasis('pending');
-  $('hero-lede').textContent = `${EV.claims.length} claims, each with its evidence and the command that reproduces it: ${nb} computed in this build, ${nc} checked by CI jobs, ${np} quoted from the paper${nm ? `, ${nm} measured with Vivado` : ''}${nq ? `, ${nq} pending a measurement (the repository's own FPGA figures)` : ''}.`;
+  const nb = countBasis('built'), nc = countBasis('ci'), nt = countBasis('tool'), np = countBasis('paper'), nm = countBasis('measured'), nq = countBasis('pending');
+  $('hero-lede').textContent = `${EV.claims.length} claims, each with its evidence and the command that reproduces it: ${nb} computed in this build, ${nt} measured with open tools or on public data, ${nc} checked by CI jobs, ${np} quoted from the paper${nm ? `, ${nm} measured with Vivado` : ''}${nq ? `, ${nq} pending a measurement (the figures of Vivado)` : ''}.`;
   return () => {
     const okWords = VSETS.filter((n) => LIVE.sets[n].ok).reduce((a, n) => a + WORDS(n), 0);
     num.textContent = int(okWords);
@@ -519,7 +522,7 @@ function renderClaims() {
     }
     paintLive();
   };
-  const keys = ['all', 'built', 'live', 'ci', 'paper', 'measured', 'pending'].filter((k) => k === 'all' || k === 'live' || countBasis(k) > 0);
+  const keys = ['all', 'built', 'live', 'tool', 'ci', 'paper', 'measured', 'pending'].filter((k) => k === 'all' || k === 'live' || countBasis(k) > 0);
   const buttons = keys.map((k) => {
     const n = k === 'all' ? EV.claims.length : k === 'live' ? EV.claims.filter((c) => LIVE_OF[c.id]).length : countBasis(k);
     return h('button', { class: 'btn', type: 'button', 'aria-pressed': String(k === 'all') }, `${k === 'all' ? 'All' : BASIS[k][1]} (${n})`);
@@ -806,11 +809,23 @@ function renderPipeline() {
     extra: tableEl({ head: ['Stage', 'Controller phase 0 at clock', 'Latency (clocks)', 'Output order', 'Storage'], num: [1, 2],
       rows: S.map((s) => [s.stage, s.starts, s.latency, h('span', { class: 'small', text: primes(s.output_order) }), h('span', { class: 'small', text: s.storage })]) }),
     note: `Stage 1 holds x0 in a seven-word line until x7 arrives; stages 2 and 3 are butterflies with four- and two-word feedback lines; stage 4 starts COR.2, COR.1 and COR.3 at phases 4, 5 and 7 of its controller, so the one rotation unit is busy three clocks in eight and every rotation passes RSU, Gaussian rotation and RSD in three clocks. All registers advance only when the input is valid.` }));
+  /* compact architecture */
+  const node = (i, neg) => (i === null ? '' : `${neg ? '−' : ''}x‴${'₀₁₂₃₄₅₆₇'[i]}`);
+  const NEG = [false, false, true, true, true, true, false, true];
+  const REG = { LN3: 'LN (last register)', IN: 'stage input', HA: 'HA', HB: 'HB', HC: 'HC', HD: 'HD' };
+  const sched = tableEl({ head: ['Output', 'Phase c', 'Rotation', 'Operand A', 'from', 'Operand B', 'from', 'B', 'Result'], num: [1],
+    rows: CA.operands.map((o) => [`X${o.output}`, o.phase, o.k ? `COR.${o.k}` : 'passes', node(o.a_node, NEG[o.a_node]), REG[o.a],
+      o.b_node === null ? '' : node(o.b_node, NEG[o.b_node]), o.b ? REG[o.b] : '', o.k ? (o.subtract_b ? 'subtracted' : 'added') : '', o.negate ? 'negated' : 'as it is']) }, 'compact');
+  const store = tableEl({ head: ['Signal', ...[0, 1, 2, 3, 4, 5, 6, 7].map((c) => `c = ${c}`)], num: [1, 2, 3, 4, 5, 6, 7, 8],
+    rows: Object.entries(CA.control).map(([n, v]) => [code(n), ...v.map((b) => (b ? '1' : h('span', { class: 'muted', text: '0' })))]) }, 'compact');
+  host.append(card({ title: 'Compact architecture: one real output per clock', sub: 'the schedule of stage 4: which words the folded rotation unit takes for each output, and from which register', fig: null,
+    extra: h('div', {}, sched, h('details', {}, h('summary', { text: 'Control store: every control signal by phase' }), store)),
+    note: `The pipeline of Fig. 5 computes both outputs of a rotation at once and rests in five clocks of eight. The compact architecture computes X0 … X7 one after the other on one chain of seven adders (${CA.adder_bits_w8.paper.reduce((a, b) => a + b, 0)} adder bits at W = 8) and drops the output delay lines. Its stages subtract later − earlier, so differences arrive negated and the rounding stage restores the sign. The words and the clocks are those of the pipeline above; this architecture is the default of the RTL (ARCH\u00a0=\u00a01).` }));
   /* registers */
-  const st = { w: 12, mode: 'paper' };
+  const st = { w: 12, mode: 'paper', arch: 'compact' };
   const regBox = h('div');
   const paintRegs = () => {
-    const R = IMP.registers[`${st.mode}_w${st.w}`];
+    const R = (st.arch === 'compact' ? CA : IMP).registers[`${st.mode}_w${st.w}`];
     const rows = [];
     let total = 0;
     for (const stg of [1, 2, 3, 4, 0]) {
@@ -828,10 +843,11 @@ function renderPipeline() {
   host.append(
     card({ title: 'Registers of the 8-point pipeline', sub: 'every flip-flop of the RTL, by stage', fig: null,
       extra: h('div', {}, h('div', { class: 'ctl' },
+        seg('Architecture', [['compact', 'compact'], ['fig5', 'as drawn in Fig. 5']], st.arch, (v) => { st.arch = v; paintRegs(); }),
         seg('W', [8, 12, 16].map((w) => [w, String(w)]), st.w, (v) => { st.w = v; paintRegs(); }),
         seg('Constants', MODES.map((m) => [m, MODE_NAME[m]]), st.mode, (v) => { st.mode = v; paintRegs(); })), regBox),
-      note: 'The rotation unit\'s PA and PB registers are wider than W: PA carries the scale-up guard bits, PB the product of the Gaussian rotation before the scale-down.' }),
-    card({ title: 'Adders and subtractors', sub: 'by stage and unit; constant multiplications are shift-and-add', fig: null,
+      note: 'The registers inside the rotation units are wider than W: they carry exact products up to the single rounding at the end.' }),
+    card({ title: 'Adders and subtractors of the Fig. 5 pipeline', sub: 'by stage and unit; constant multiplications are shift-and-add', fig: null,
       extra: tableEl({ head: ['Stage', 'Unit', MODE_NAME.paper, MODE_NAME.fine, 'Note'], num: [2, 3],
         rows: [...ad.paper.map((r, i) => [r.stage, r.unit, r.adders, ad.fine[i].adders, h('span', { class: 'small', text: r.note || ad.fine[i].note })]),
                { cells: [h('b', { text: 'total' }), '', h('b', { text: String(ad.paper.reduce((a, r) => a + r.adders, 0)) }), h('b', { text: String(ad.fine.reduce((a, r) => a + r.adders, 0)) }), ''], hl: true }] }, 'compact') }));
@@ -850,7 +866,7 @@ function renderPipeline() {
     },
     valFmt: (v) => fx(v, 1),
   }));
-  host.append(card({ title: 'Switching activity of the registers', sub: `cycle-accurate model, ${int(TG.samples)} samples, Hamming distance between the values of every register on consecutive clocks`,
+  host.append(card({ title: 'Switching activity of the registers', sub: `cycle-accurate model of the Fig. 5 pipeline, ${int(TG.samples)} samples, Hamming distance between the values of every register on consecutive clocks`,
     legend: inputs.map((inp, i) => legendKey(String(i + 1), inp, 'box')), fig: tfig,
     extra: h('div', { class: 'ctl' },
       seg('W', [8, 12, 16].map((w) => [w, String(w)]), tg.w, (v) => { tg.w = v; tfig.render(); }),
@@ -889,7 +905,7 @@ function renderConstants() {
   const paintFig6 = () => {
     const P = EV.constants.paper.rotations;
     fig6.replaceChildren(tableEl({
-      head: ['Rotation', 'RSU as drawn', 'RSD as drawn', 'RSD as an integer', 'Binary point', 'Gain U·|a + jb|·RSD', 'Gain needed', 'Error', 'This repository: RSD', 'Error', 'Page model'],
+      head: ['Rotation', 'RSU as drawn', 'RSD as drawn', 'RSD integer', 'Binary point', 'Gain U·|a + jb|·RSD', 'Needed', 'Error', 'RSD used here', 'Error', 'Page model'],
       num: [3, 5, 6, 7, 9],
       rows: EV.constants.fig6_note.map((f) => {
         const r = P.find((x) => x.k === f.k), lv = LIVE.consts && LIVE.consts.fig.find((x) => x.k === f.k);
@@ -909,37 +925,122 @@ function renderConstants() {
   return () => { paint(); paintFig6(); };
 }
 
-/* ---- FPGA -------------------------------------------------------------------------------- */
+/* ---- hardware ---------------------------------------------------------------------------- */
+const xrow = (rows, o) => rows.find((r) => Object.entries(o).every(([k, v]) => r[k] === v));
 function renderHardware() {
   const host = $('hardware-body');
   const cols = ['DSP', 'LUT', 'FF', 'Latency (clocks)', 'Throughput (Msps)', 'Clock (MHz)', 'Power (mW)', 'PDP'];
   const pend = (t) => h('span', { class: 'pending-ink', text: t || 'pending' });
+  const S = X.synthesis, P = X.place_route.filter((r) => r.device === 'xc7a50t-1');
+  const syn = (d, w, m = 'paper', p = 0) => xrow(S, { design: d, w, mode: m, pipe: p });
+  const pnr = (d, p = 0) => xrow(P, { design: d, w: 8, pipe: p });
+  const own = (label, d, p) => {
+    const a = syn(d, 8, 'paper', p), b = pnr(d, p);
+    return { cells: [h('span', {}, label, ' ', chip('tool')), a.dsp, a.lut, a.ff, 19 + p, fx(b.mhz_median, 0), fx(b.mhz_median, 0), pend(), pend()], hl: true };
+  };
   const tab = (key, n) => {
     const T = EV.paper[key];
     const rows = Object.entries(T).map(([m, v]) => ({ cells: [m === 'Proposed' ? 'Proposed (paper)' : m, ...v.map((x) => (Number.isInteger(x) ? int(x) : fx(x, 0)))], hl: m === 'Proposed' }));
     if (n === 8) {
-      rows.push({ cells: [h('span', {}, 'This repository\'s RTL ', chip(FPGA ? 'measured' : 'pending')),
-        ...(FPGA ? [FPGA.dsp, FPGA.lut, FPGA.ff] : [pend(), pend(), pend()]), h('span', {}, `${IMP.latency} (1-D)`, h('br'), `${IMP.latency_2d} (2-D)`),
+      rows.push(own('This RTL, compact', 'compact', 0), own('This RTL, compact, PIPE = 4', 'compact', 4), own('This RTL, as drawn in Fig. 5', 'fig5', 0));
+      rows.push({ cells: [h('span', {}, 'This RTL with Vivado ', chip(FPGA ? 'measured' : 'pending')),
+        ...(FPGA ? [FPGA.dsp, FPGA.lut, FPGA.ff] : [pend(), pend(), pend()]), '19 … 23',
         FPGA ? fx(FPGA.fmax_mhz, 0) : pend(), FPGA ? fx(FPGA.fmax_mhz, 0) : pend(), FPGA ? FPGA.power_mw : pend(), FPGA ? '' : pend()] });
     } else {
       rows.push({ cells: [h('span', { class: 'muted', text: 'This repository: no 16-point RTL (functional models and HLS only)' }), '', '', '', '', '', '', '', ''] });
     }
     return tableEl({ head: ['Design', ...cols], num: [1, 2, 3, 4, 5, 6, 7, 8], rows });
   };
-  host.append(card({ title: `8-point DCT on the ${EV.paper.device}, WL = ${EV.paper.wl_tables_3_4}`, sub: `Table 3 of the paper (quoted, ${EV.paper.tool}); bracketed rows are the paper's references`, fig: null, extra: tab('table3', 8) }),
+  const WX = [8, 10, 12, 16], c8 = syn('compact', 8), f8 = syn('fig5', 8), top = Math.ceil(syn('fig5', 16).lut / 400) * 400;
+  const conf = [['paper', WX], ['fine', [12, 16]]].flatMap(([m, ws]) => ws.map((w) => [m, w]));
+  const lutCard = card({ title: 'LUTs against word length', sub: `Yosys, 7-series cells, the paper's constants; the paper quotes ${EV.paper.table3.Proposed[1]} LUT at W = 8`,
+    legend: [legendKey('1', 'compact', 'box'), legendKey('g', 'as drawn in Fig. 5', 'box')],
+    fig: figure(groupedBars({ cats: WX.map((w) => `W = ${w}`), height: 280, yTitle: 'LUT', y: { min: 0, max: top, fmt: String },
+      series: [{ name: 'compact', cls: 'c1', values: WX.map((w) => syn('compact', w).lut) }, { name: 'as drawn in Fig. 5', cls: 'cg', values: WX.map((w) => syn('fig5', w).lut) }], valFmt: (v) => `${v} LUT` })),
+    table: { head: ['Constants', 'W', 'Compact: LUT', 'FF', 'Fig. 5: LUT', 'FF', 'Netlists against the vectors'], num: [1, 2, 3, 4, 5],
+      rows: conf.map(([m, w]) => [MODE_NAME[m], w, syn('compact', w, m).lut, syn('compact', w, m).ff, syn('fig5', w, m).lut, syn('fig5', w, m).ff,
+        syn('compact', w, m).netlist_simulation && syn('fig5', w, m).netlist_simulation ? 'both pass' : 'FAIL']) },
+    note: `W = 8: ${c8.lut} against ${f8.lut} LUT and ${c8.ff} against ${f8.ff} FF. The synthesised netlists ran through the test bench of the RTL and returned every word on the expected clock.` });
+  const D = [0, 1, 2, 3, 4];
+  const clkCard = card({ title: 'Clock against pipeline depth', sub: `Artix-7 XC7A50T-1, W = 8, placed and routed with nextpnr; median of ${pnr('compact').seeds} seeds`,
+    legend: [legendKey('1', 'compact'), legendKey('g', 'reference values', '', true)],
+    fig: figure(lineChart({ xs: D, xTitle: 'PIPE', yTitle: 'MHz', y: { min: 100, max: 350, fmt: String }, height: 280, rightPad: 16,
+      series: [{ name: 'compact', cls: 'c1', values: D.map((p) => pnr('compact', p).mhz_median), label: false }],
+      refs: [{ y: PAPER_F8, cls: 'cg', label: `the paper, XC7A25T, Vivado: ${PAPER_F8} MHz`, short: `paper ${PAPER_F8}` },
+             { y: pnr('fig5').mhz_median, cls: 'cg', side: 'r', label: `as drawn in Fig. 5: ${fx(pnr('fig5').mhz_median, 0)} MHz`, short: `Fig. 5: ${fx(pnr('fig5').mhz_median, 0)}` }],
+      tipRows: (i) => { const r = pnr('compact', D[i]); return [{ name: 'median', cls: 'c1', value: `${fx(r.mhz_median, 0)} MHz` }, { name: 'range', cls: 'cg', value: `${fx(r.mhz_min, 0)} … ${fx(r.mhz_max, 0)}` }, { name: 'flip-flops', cls: 'cg', value: syn('compact', 8, 'paper', D[i]).ff }]; } })),
+    table: { head: ['PIPE', 'Latency (clocks)', 'Median (MHz)', 'Range (MHz)', 'LUT', 'FF'], num: [0, 1, 2, 4, 5],
+      rows: D.map((p) => { const r = pnr('compact', p), a = syn('compact', 8, 'paper', p); return [p, 19 + p, fx(r.mhz_median, 0), `${fx(r.mhz_min, 0)} … ${fx(r.mhz_max, 0)}`, a.lut, a.ff]; }) },
+    note: 'PIPE adds register levels between the adders of the folded rotation unit; every level costs one clock of latency and no LUT.' });
+  const AN = { fig5: 'as drawn in Fig. 5', compact: 'compact', 'even-odd': 'even–odd, four multipliers' };
+  const asic = card({ title: 'Standard cells', sub: `${X.asic_library}; Yosys and OpenSTA, before placement; energy at ${fx(X.asic_clock_mhz, 0)} MHz from a gate-level simulation`, fig: null,
+    extra: tableEl({ head: ['Design', 'W', 'Constants', 'PIPE', 'Area (GE)', 'FF', 'pJ per sample, photograph', 'random', 'Fastest netlist (MHz)'], num: [1, 3, 4, 5, 6, 7, 8],
+      rows: X.asic.map((r) => ({ cells: [AN[r.design], r.w, r.mode ? MODE_NAME[r.mode] : '–', r.pipe, int(r.gate_equivalents), r.flip_flops, fx(r.pj_photo, 1), fx(r.pj_random, 1), fx(r.mhz_fast, 0)], hl: r.design === 'compact' })) }),
+    note: 'GE: area of a two-input NAND gate. The even–odd design is a conventional DCT with four general multipliers and the same interface (experiments/baseline).' });
+  host.append(h('div', { class: 'grid2' }, lutCard, clkCard),
+    card({ title: `8-point DCT, WL = ${EV.paper.wl_tables_3_4}: Table 3 of the paper and this repository`, sub: `${EV.paper.device} (quoted, ${EV.paper.tool}); bracketed rows are the paper's references; rows of this repository: Yosys and nextpnr on the XC7A50T-1`, fig: null, extra: tab('table3', 8) }),
+    asic,
     card({ title: '16-point DCT', sub: 'Table 4 of the paper (quoted)', fig: null, extra: tab('table4', 16),
-      note: FPGA ? 'The last row of the 8-point table is read from the Vivado reports of this repository\'s RTL.'
-        : `Pending: the repository's RTL has not been synthesised for these figures. scripts/vivado_synth.tcl runs synthesis, place and route and writes the utilisation, timing and power reports; filling artifact/data/fpga_measured.json (template: fpga_measured.template.json) and rebuilding turns the red cells into measured values. The RTL takes one sample per clock, so its throughput in Msps equals its clock in MHz. Its latency of ${IMP.latency} clocks is that of this repository's schedule (cycle model and RTL test bench); the paper reports ${EV.paper.table3.Proposed[3]} clocks for its implementation.` }));
+      note: FPGA ? `The Vivado row of the 8-point table is read from the reports of this repository's RTL (${FPGA.config}).`
+        : 'Pending: the figures of Vivado, which the paper uses. scripts/vivado_synth.tcl runs synthesis, place and route, writes the utilisation, timing and power reports and a file fpga_measured.json; copying that file to artifact/data/ and rebuilding turns the red cells into measured values. The RTL takes one sample per clock, so its throughput in Msps equals its clock in MHz.' }));
+}
+
+/* ---- evaluation --------------------------------------------------------------------------- */
+function renderEvaluation() {
+  const host = $('evaluation-body');
+  const st = X.stress, ex = X.exhaustive, ph = X.photos;
+  const share = (r, k) => `${fx(100 * r[k] / r.faults, 1)}\u00a0%`;
+  host.append(card({ title: 'Verification of the RTL', sub: 'beyond the vector sets', fig: null,
+    extra: tableEl({ head: ['Test', 'Size', 'Result'], rows: [
+      ['Exactness of the folded rotation unit (rational arithmetic)', '8 outputs, both constant sets', Object.values(CA.proof).every((m) => m.every((r) => r.equal)) ? status('pass', 'all coefficients equal') : status('fail', 'differs')],
+      [`Every operand pair, both rotation units, W = ${ex.widths.join(', ')}`, `${int(ex.outputs)} outputs`, status(ex.mismatches ? 'fail' : 'pass', `${ex.mismatches} mismatches`)],
+      ['Random frames, pauses and resets, both architectures side by side', `${int(st.clocks)} clocks, ${int(st.resets)} resets, ${int(st.words_compared)} words`, status(st.word_mismatches + st.valid_mismatches ? 'fail' : 'pass', `${st.word_mismatches + st.valid_mismatches} errors`)],
+      [`${ph.pictures} whole pictures through the 2-D processor, three configurations`, `${int(ph.coefficients)} coefficients`, status(ph.wrong ? 'fail' : 'pass', `${ph.wrong} wrong`)],
+      ...X.faults.map((r) => [`Stuck-at faults, ${r.arch === 'compact' ? 'compact' : 'Fig. 5'}, W = ${r.w}, ${MODE_NAME[r.mode]}${r.pipe ? `, PIPE = ${r.pipe}` : ''}`, `${int(r.faults)} faults`, `self-test finds ${share(r, 'found_by_selftest')}, the vector set ${share(r, 'found_by_vectors')}`]),
+    ] }) }));
+  const bs = (n) => {
+    const T = n === 8 ? 6 : 7, r = (m, w) => xrow(X.bsd100, { n, mode: m, w });
+    return card({ title: `BSD-100, ${n} × ${n} blocks`, sub: `mean SSIM over the 100 pictures; Table ${T} of the paper on the same data set (quoted)`,
+      legend: [legendKey('1', 'this repository, paper\'s constants'), legendKey('g', `paper, Table ${T} (quoted)`, '', true)],
+      fig: figure(lineChart({ xs: WSI, xTitle: 'W', yTitle: 'SSIM', y: { min: 0.5, max: 1, fmt: (v) => fx(v, 1) }, height: 280, rightPad: 16,
+        series: [{ name: 'this repository', cls: 'c1', values: WSI.map((w) => r('paper', w).ssim_mean), label: false },
+                 { name: `Table ${T} (paper)`, cls: 'cg', dash: true, values: WSI.map((w) => r('paper', w).paper_ssim), label: false }], valFmt: (v) => fx(v, 4) })),
+      table: { head: ['W', 'Paper (quoted)', 'Paper\'s constants: SSIM', 'PSNR (dB)', 'Fine constants: SSIM', 'PSNR (dB)'], num: [0, 1, 2, 3, 4, 5],
+        rows: WSI.map((w) => [w, fx(r('paper', w).paper_ssim, 3), ...MODES.flatMap((m) => [fx(r(m, w).ssim_mean, 4), r(m, w).psnr_of_mean_mse === null ? 'lossless' : fx(r(m, w).psnr_of_mean_mse, 2)])]) } });
+  };
+  host.append(h('div', { class: 'grid2' }, bs(8), bs(16)));
+  const J = X.jpeg.rows, jr = (t) => J.find((r) => r.transform === t);
+  const shown = [['double precision', 'g'], ['processor, paper, W = 12', '1'], ['RDCT', '2'], ['LO', '3']];
+  const label = { 'processor, paper, W = 12': 'processor, W = 12', RDCT: 'RDCT (Cintra and Bayer)', LO: 'LO (Lengwehasatit and Ortega)' };
+  const pts = shown.flatMap(([t, c]) => jr(t).bpp.map((b, i) => ({ x: b, y: jr(t).psnr[i], fill: `f${c}`, r: 4,
+    tip: { head: `${label[t] || t}, quality ${X.jpeg.quality[i]}`, rows: [{ name: 'bit/pixel', cls: `c${c}`, value: fx(b, 3) }, { name: 'PSNR', cls: `c${c}`, value: `${fx(jr(t).psnr[i], 2)} dB` }] } })));
+  const bd = (r) => (r.transform === 'double precision' ? 'reference' : r.bd_rate_percent === null ? 'no overlap' : `${sign(r.bd_rate_percent, 2)} %`);
+  const xmax = Math.ceil(Math.max(...pts.map((q) => q.x)) * 2) / 2;
+  host.append(card({ title: 'JPEG with the processor as its DCT', sub: '24 Kodak pictures (luma), ten quality factors, standard files read by a standard decoder; averages',
+    legend: shown.map(([t, c]) => legendKey(c, label[t] || t)),
+    fig: figure(scatter({ x: { min: 0, max: xmax, fmt: (v) => fx(v, 1) }, y: { min: 26, max: 44, fmt: String }, xTitle: 'bit per pixel', yTitle: 'PSNR (dB)', height: 340,
+      lines: shown.map(([t, c]) => ({ cls: `c${c}`, pts: jr(t).bpp.map((b, i) => [b, jr(t).psnr[i]]) })), points: pts })),
+    table: { head: ['Forward DCT', 'Bit rate at equal PSNR', 'PSNR at equal bit rate (dB)', 'Coding gain (dB)'], num: [1, 2, 3],
+      rows: J.map((r) => { const k = { 'double precision': 'DCT', HEVC: 'HEVC', LO: 'LO', RDCT: 'RDCT', 'BAS-2008': 'BAS-2008', SDCT: 'SDCT' }[r.transform] || (r.transform.includes('fine') ? 'processor, fine' : 'processor, paper');
+        return [r.transform, bd(r), r.transform === 'double precision' ? '' : sign(r.bd_psnr_db, 3), fx(X.transforms.find((t) => t.transform === k).cg, 3)]; }) },
+    note: `Bjøntegaard differences against the double-precision DCT: ${bd(jr('processor, paper, W = 12'))} for the 12-bit processor with the paper's constants, ${bd(jr('HEVC'))} for the core transform of HEVC, ${bd(jr('RDCT'))} for the rounded DCT. The table view lists every variant.` }));
+  const E = X.ecg, steps = [2, 4, 8, 16, 32], names = [...new Set(E.rows.map((r) => r.dct))];
+  host.append(card({ title: 'A sensor signal: five minutes of ECG', sub: `MIT-BIH record 208, 360 Hz, 8 bits, ${int(E.samples)} samples, ${E.beats} beats; compression / error (PRDN) / beats found in the decoded signal`, fig: null,
+    extra: tableEl({ head: ['Quantiser step', ...names.map((n) => n.replace('paper, ', ''))], num: [0], rows: steps.map((s) => [s, ...names.map((n) => { const r = xrow(E.rows, { dct: n, step: s }); return `${fx(r.compression, 1)} : 1 / ${fx(r.prdn_percent, 1)} % / ${r.beats_found}`; })]) }),
+    note: 'The 1-D processor codes frames of eight samples. At W = 12 the rate stays within 1 % and the error within 0.05 points of the double-precision DCT, and the same beats are found.' }));
 }
 
 /* ---- reproduce --------------------------------------------------------------------------- */
 function renderReproduce() {
   const host = $('reproduce-body');
   const cmds = [
-    ['bash scripts/smoke_test.sh', 'a two-minute end-to-end check: unit tests, generated files, vectors, RTL and HLS where the tools are installed'],
+    ['bash scripts/smoke_test.sh quick', 'a few seconds: models, RTL, stream wrapper, self-test, two demos'],
+    ['bash scripts/smoke_test.sh', 'everything the installed tools can run: unit tests, generated files, vectors, RTL, HLS, demos, short experiments'],
     ['pip install -e "python[test,figures]"', 'install the package with the test and figure dependencies'],
     ['pytest -q python/tests', 'unit tests: rounding, flow graphs, rotation units, ranges, cycle models, generated files up to date'],
-    ['python3 scripts/run_rtl.py', 'every streamed vector set through the Verilog test benches (Icarus Verilog)'],
+    ['python3 scripts/run_rtl.py', 'every streamed vector set through the Verilog test benches (Icarus Verilog), both architectures, every pipeline depth, the on-chip self-test'],
+    ['python3 demo/run_all.py', 'eight self-checking demos: one frame clock by clock, photograph, JPEG files, RTL to JPEG, word length, ECG, video, self-test'],
+    ['python3 experiments/run_all.py --quick', 'short versions of the experiments behind the evaluation (synthesis, stress runs, fault coverage, data sets); without --quick they rewrite the stored results'],
     ['python3 scripts/run_hls_csim.py', 'the HLS kernels in C simulation against the same vectors'],
     ['octave --eval "addpath(\'matlab\'); run_tests"', 'the MATLAB model against the same vectors (MATLAB or Octave)'],
     ['python3 scripts/make_figures.py', 'the figures of the README, from the models'],
@@ -1002,6 +1103,7 @@ async function init() {
   renderPipeline();
   const constUpdate = renderConstants();
   renderHardware();
+  renderEvaluation();
   const reproUpdate = renderReproduce();
   $('foot').append(`Built from source digest ${EV.meta.source.sha256.slice(0, 12)} · `,
     h('a', { href: EV.meta.repository, rel: 'noopener' }, EV.meta.repository.replace('https://', '')), ' · ',

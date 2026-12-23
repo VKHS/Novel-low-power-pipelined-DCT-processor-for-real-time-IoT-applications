@@ -1,0 +1,633 @@
+{
+ "experiment": "rtl_photos",
+ "command": "python3 experiments/rtl_photos.py",
+ "rtl_sha256": "0916472f40531b42583b670ea157eae634e13da8607205af771dbaa8f9dbde23",
+ "rows": [
+  {
+   "image": "camera",
+   "shape": [
+    512,
+    512
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 262144,
+   "wrong": 0,
+   "clocks": 262247,
+   "first_output_clock": 103,
+   "psnr": 43.676,
+   "ssim": 0.973071
+  },
+  {
+   "image": "cell",
+   "shape": [
+    660,
+    550
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 366528,
+   "wrong": 0,
+   "clocks": 366631,
+   "first_output_clock": 103,
+   "psnr": 42.501,
+   "ssim": 0.948188
+  },
+  {
+   "image": "coffee",
+   "shape": [
+    400,
+    600
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 240000,
+   "wrong": 0,
+   "clocks": 240103,
+   "first_output_clock": 103,
+   "psnr": 44.228,
+   "ssim": 0.981927
+  },
+  {
+   "image": "chelsea",
+   "shape": [
+    300,
+    451
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 138624,
+   "wrong": 0,
+   "clocks": 138727,
+   "first_output_clock": 103,
+   "psnr": 43.921,
+   "ssim": 0.983058
+  },
+  {
+   "image": "rocket",
+   "shape": [
+    427,
+    640
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 276480,
+   "wrong": 0,
+   "clocks": 276583,
+   "first_output_clock": 103,
+   "psnr": 43.509,
+   "ssim": 0.965131
+  },
+  {
+   "image": "motorcycle",
+   "shape": [
+    500,
+    741
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 374976,
+   "wrong": 0,
+   "clocks": 375079,
+   "first_output_clock": 103,
+   "psnr": 44.058,
+   "ssim": 0.985574
+  },
+  {
+   "image": "clock",
+   "shape": [
+    300,
+    400
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 121600,
+   "wrong": 0,
+   "clocks": 121703,
+   "first_output_clock": 103,
+   "psnr": 43.335,
+   "ssim": 0.956044
+  },
+  {
+   "image": "hubble_deep_field",
+   "shape": [
+    872,
+    1000
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 872000,
+   "wrong": 0,
+   "clocks": 872103,
+   "first_output_clock": 103,
+   "psnr": 44.841,
+   "ssim": 0.984679
+  },
+  {
+   "image": "retina",
+   "shape": [
+    1411,
+    1411
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 2005056,
+   "wrong": 0,
+   "clocks": 2005159,
+   "first_output_clock": 103,
+   "psnr": 43.778,
+   "ssim": 0.962815
+  },
+  {
+   "image": "immunohistochemistry",
+   "shape": [
+    512,
+    512
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 262144,
+   "wrong": 0,
+   "clocks": 262247,
+   "first_output_clock": 103,
+   "psnr": 44.844,
+   "ssim": 0.993625
+  },
+  {
+   "image": "coins",
+   "shape": [
+    303,
+    384
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 116736,
+   "wrong": 0,
+   "clocks": 116839,
+   "first_output_clock": 103,
+   "psnr": 43.211,
+   "ssim": 0.979672
+  },
+  {
+   "image": "page",
+   "shape": [
+    191,
+    384
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 73728,
+   "wrong": 0,
+   "clocks": 73831,
+   "first_output_clock": 103,
+   "psnr": 43.938,
+   "ssim": 0.988136
+  },
+  {
+   "image": "retina 1080p",
+   "shape": [
+    1080,
+    1920
+   ],
+   "w": 10,
+   "mode": "paper",
+   "pipe": 0,
+   "coefficients": 2073600,
+   "wrong": 0,
+   "clocks": 2073703,
+   "first_output_clock": 103,
+   "psnr": 43.06,
+   "ssim": 0.954605
+  },
+  {
+   "image": "camera",
+   "shape": [
+    512,
+    512
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 262144,
+   "wrong": 0,
+   "clocks": 262255,
+   "first_output_clock": 111,
+   "psnr": 52.992,
+   "ssim": 0.998493
+  },
+  {
+   "image": "cell",
+   "shape": [
+    660,
+    550
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 366528,
+   "wrong": 0,
+   "clocks": 366639,
+   "first_output_clock": 111,
+   "psnr": 55.67,
+   "ssim": 0.997441
+  },
+  {
+   "image": "coffee",
+   "shape": [
+    400,
+    600
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 240000,
+   "wrong": 0,
+   "clocks": 240111,
+   "first_output_clock": 111,
+   "psnr": 52.962,
+   "ssim": 0.998699
+  },
+  {
+   "image": "chelsea",
+   "shape": [
+    300,
+    451
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 138624,
+   "wrong": 0,
+   "clocks": 138735,
+   "first_output_clock": 111,
+   "psnr": 53.95,
+   "ssim": 0.998773
+  },
+  {
+   "image": "rocket",
+   "shape": [
+    427,
+    640
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 276480,
+   "wrong": 0,
+   "clocks": 276591,
+   "first_output_clock": 111,
+   "psnr": 54.833,
+   "ssim": 0.998134
+  },
+  {
+   "image": "motorcycle",
+   "shape": [
+    500,
+    741
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 374976,
+   "wrong": 0,
+   "clocks": 375087,
+   "first_output_clock": 111,
+   "psnr": 51.701,
+   "ssim": 0.998827
+  },
+  {
+   "image": "clock",
+   "shape": [
+    300,
+    400
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 121600,
+   "wrong": 0,
+   "clocks": 121711,
+   "first_output_clock": 111,
+   "psnr": 56.996,
+   "ssim": 0.998073
+  },
+  {
+   "image": "hubble_deep_field",
+   "shape": [
+    872,
+    1000
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 872000,
+   "wrong": 0,
+   "clocks": 872111,
+   "first_output_clock": 111,
+   "psnr": 53.598,
+   "ssim": 0.998604
+  },
+  {
+   "image": "retina",
+   "shape": [
+    1411,
+    1411
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 2005056,
+   "wrong": 0,
+   "clocks": 2005167,
+   "first_output_clock": 111,
+   "psnr": 56.124,
+   "ssim": 0.997887
+  },
+  {
+   "image": "immunohistochemistry",
+   "shape": [
+    512,
+    512
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 262144,
+   "wrong": 0,
+   "clocks": 262255,
+   "first_output_clock": 111,
+   "psnr": 53.272,
+   "ssim": 0.999308
+  },
+  {
+   "image": "coins",
+   "shape": [
+    303,
+    384
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 116736,
+   "wrong": 0,
+   "clocks": 116847,
+   "first_output_clock": 111,
+   "psnr": 51.163,
+   "ssim": 0.99833
+  },
+  {
+   "image": "page",
+   "shape": [
+    191,
+    384
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 73728,
+   "wrong": 0,
+   "clocks": 73839,
+   "first_output_clock": 111,
+   "psnr": 50.407,
+   "ssim": 0.998894
+  },
+  {
+   "image": "retina 1080p",
+   "shape": [
+    1080,
+    1920
+   ],
+   "w": 12,
+   "mode": "paper",
+   "pipe": 4,
+   "coefficients": 2073600,
+   "wrong": 0,
+   "clocks": 2073711,
+   "first_output_clock": 111,
+   "psnr": 56.254,
+   "ssim": 0.997791
+  },
+  {
+   "image": "camera",
+   "shape": [
+    512,
+    512
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 262144,
+   "wrong": 0,
+   "clocks": 262247,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "cell",
+   "shape": [
+    660,
+    550
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 366528,
+   "wrong": 0,
+   "clocks": 366631,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "coffee",
+   "shape": [
+    400,
+    600
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 240000,
+   "wrong": 0,
+   "clocks": 240103,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "chelsea",
+   "shape": [
+    300,
+    451
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 138624,
+   "wrong": 0,
+   "clocks": 138727,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "rocket",
+   "shape": [
+    427,
+    640
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 276480,
+   "wrong": 0,
+   "clocks": 276583,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "motorcycle",
+   "shape": [
+    500,
+    741
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 374976,
+   "wrong": 0,
+   "clocks": 375079,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "clock",
+   "shape": [
+    300,
+    400
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 121600,
+   "wrong": 0,
+   "clocks": 121703,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "hubble_deep_field",
+   "shape": [
+    872,
+    1000
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 872000,
+   "wrong": 0,
+   "clocks": 872103,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "retina",
+   "shape": [
+    1411,
+    1411
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 2005056,
+   "wrong": 0,
+   "clocks": 2005159,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "immunohistochemistry",
+   "shape": [
+    512,
+    512
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 262144,
+   "wrong": 0,
+   "clocks": 262247,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "coins",
+   "shape": [
+    303,
+    384
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 116736,
+   "wrong": 0,
+   "clocks": 116839,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "page",
+   "shape": [
+    191,
+    384
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 73728,
+   "wrong": 0,
+   "clocks": 73831,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  },
+  {
+   "image": "retina 1080p",
+   "shape": [
+    1080,
+    1920
+   ],
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "coefficients": 2073600,
+   "wrong": 0,
+   "clocks": 2073703,
+   "first_output_clock": 103,
+   "psnr": null,
+   "ssim": 1.0
+  }
+ ],
+ "total_coefficients": 21550848,
+ "total_wrong": 0
+}

@@ -1,0 +1,273 @@
+{
+ "experiment": "asic",
+ "command": "python3 experiments/asic.py",
+ "rtl_sha256": "0916472f40531b42583b670ea157eae634e13da8607205af771dbaa8f9dbde23",
+ "tools": {
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "sta": "3.2.0"
+ },
+ "library": "sky130_fd_sc_hd, tt, 25 C, 1.80 V",
+ "nand2_um2": 3.7536,
+ "power_clock_mhz": 100.0,
+ "gate_delay_ns": 0.15,
+ "samples": 4096,
+ "rows": [
+  {
+   "design": "fig5",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 0,
+   "area_um2": 33500.9,
+   "cells": 4420,
+   "flip_flops": 401,
+   "gate_equivalents": 8925,
+   "slack_at_100mhz_ns": 3.67,
+   "fast": {
+    "area_um2": 33724.8,
+    "cells": 4420,
+    "flip_flops": 401,
+    "gate_equivalents": 8985,
+    "mhz": 184.9
+   },
+   "power_photo": {
+    "total_mw": 6.6082,
+    "sequential_mw": 2.0769,
+    "combinational_mw": 4.5313,
+    "leakage_nw": 14.93,
+    "pj_per_sample": 66.082
+   },
+   "power_random": {
+    "total_mw": 7.0381,
+    "sequential_mw": 2.1215,
+    "combinational_mw": 4.9166,
+    "leakage_nw": 14.96,
+    "pj_per_sample": 70.381
+   }
+  },
+  {
+   "design": "compact",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 0,
+   "area_um2": 18397.6,
+   "cells": 2302,
+   "flip_flops": 335,
+   "gate_equivalents": 4901,
+   "slack_at_100mhz_ns": 0.28,
+   "fast": {
+    "area_um2": 18517.8,
+    "cells": 2302,
+    "flip_flops": 335,
+    "gate_equivalents": 4933,
+    "mhz": 117.0
+   },
+   "power_photo": {
+    "total_mw": 5.707,
+    "sequential_mw": 1.8482,
+    "combinational_mw": 3.8588,
+    "leakage_nw": 8.52,
+    "pj_per_sample": 57.07
+   },
+   "power_random": {
+    "total_mw": 6.0363,
+    "sequential_mw": 1.9218,
+    "combinational_mw": 4.1146,
+    "leakage_nw": 8.53,
+    "pj_per_sample": 60.363
+   }
+  },
+  {
+   "design": "compact",
+   "w": 8,
+   "mode": "paper",
+   "pipe": 4,
+   "area_um2": 22668.0,
+   "cells": 2792,
+   "flip_flops": 458,
+   "gate_equivalents": 6039,
+   "slack_at_100mhz_ns": 2.84,
+   "fast": {
+    "area_um2": 22766.8,
+    "cells": 2792,
+    "flip_flops": 458,
+    "gate_equivalents": 6065,
+    "mhz": 168.1
+   },
+   "power_photo": {
+    "total_mw": 5.4929,
+    "sequential_mw": 2.5367,
+    "combinational_mw": 2.9562,
+    "leakage_nw": 10.95,
+    "pj_per_sample": 54.929
+   },
+   "power_random": {
+    "total_mw": 5.7144,
+    "sequential_mw": 2.6168,
+    "combinational_mw": 3.0976,
+    "leakage_nw": 10.96,
+    "pj_per_sample": 57.144
+   }
+  },
+  {
+   "design": "even-odd",
+   "w": 8,
+   "mode": null,
+   "pipe": 0,
+   "area_um2": 19155.9,
+   "cells": 2494,
+   "flip_flops": 249,
+   "gate_equivalents": 5103,
+   "slack_at_100mhz_ns": 3.77,
+   "fast": {
+    "area_um2": 19251.0,
+    "cells": 2494,
+    "flip_flops": 249,
+    "gate_equivalents": 5129,
+    "mhz": 195.8
+   },
+   "power_photo": {
+    "total_mw": 6.7975,
+    "sequential_mw": 1.2905,
+    "combinational_mw": 5.507,
+    "leakage_nw": 7.62,
+    "pj_per_sample": 67.975
+   },
+   "power_random": {
+    "total_mw": 6.8428,
+    "sequential_mw": 1.2937,
+    "combinational_mw": 5.549,
+    "leakage_nw": 7.63,
+    "pj_per_sample": 68.428
+   }
+  },
+  {
+   "design": "fig5",
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "area_um2": 66297.3,
+   "cells": 8960,
+   "flip_flops": 696,
+   "gate_equivalents": 17662,
+   "slack_at_100mhz_ns": -0.38,
+   "fast": {
+    "area_um2": 66493.8,
+    "cells": 8960,
+    "flip_flops": 696,
+    "gate_equivalents": 17715,
+    "mhz": 104.2
+   },
+   "power_photo": {
+    "total_mw": 14.5095,
+    "sequential_mw": 3.5905,
+    "combinational_mw": 10.919,
+    "leakage_nw": 28.49,
+    "pj_per_sample": 145.095
+   },
+   "power_random": {
+    "total_mw": 14.6399,
+    "sequential_mw": 3.6273,
+    "combinational_mw": 11.0126,
+    "leakage_nw": 28.5,
+    "pj_per_sample": 146.399
+   }
+  },
+  {
+   "design": "compact",
+   "w": 16,
+   "mode": "fine",
+   "pipe": 0,
+   "area_um2": 35894.4,
+   "cells": 4662,
+   "flip_flops": 557,
+   "gate_equivalents": 9563,
+   "slack_at_100mhz_ns": -0.49,
+   "fast": {
+    "area_um2": 35657.9,
+    "cells": 4662,
+    "flip_flops": 557,
+    "gate_equivalents": 9500,
+    "mhz": 95.8
+   },
+   "power_photo": {
+    "total_mw": 14.2867,
+    "sequential_mw": 3.0936,
+    "combinational_mw": 11.1931,
+    "leakage_nw": 16.2,
+    "pj_per_sample": 142.867
+   },
+   "power_random": {
+    "total_mw": 14.4887,
+    "sequential_mw": 3.1542,
+    "combinational_mw": 11.3345,
+    "leakage_nw": 16.21,
+    "pj_per_sample": 144.887
+   }
+  },
+  {
+   "design": "compact",
+   "w": 16,
+   "mode": "fine",
+   "pipe": 4,
+   "area_um2": 43291.5,
+   "cells": 5521,
+   "flip_flops": 782,
+   "gate_equivalents": 11533,
+   "slack_at_100mhz_ns": 0.44,
+   "fast": {
+    "area_um2": 43471.7,
+    "cells": 5521,
+    "flip_flops": 782,
+    "gate_equivalents": 11581,
+    "mhz": 118.9
+   },
+   "power_photo": {
+    "total_mw": 11.9644,
+    "sequential_mw": 4.3716,
+    "combinational_mw": 7.5928,
+    "leakage_nw": 20.09,
+    "pj_per_sample": 119.644
+   },
+   "power_random": {
+    "total_mw": 12.041,
+    "sequential_mw": 4.4343,
+    "combinational_mw": 7.6067,
+    "leakage_nw": 20.1,
+    "pj_per_sample": 120.41
+   }
+  },
+  {
+   "design": "even-odd",
+   "w": 16,
+   "mode": null,
+   "pipe": 0,
+   "area_um2": 30366.6,
+   "cells": 4112,
+   "flip_flops": 297,
+   "gate_equivalents": 8090,
+   "slack_at_100mhz_ns": 1.04,
+   "fast": {
+    "area_um2": 30415.4,
+    "cells": 4112,
+    "flip_flops": 297,
+    "gate_equivalents": 8103,
+    "mhz": 129.6
+   },
+   "power_photo": {
+    "total_mw": 13.8515,
+    "sequential_mw": 1.6459,
+    "combinational_mw": 12.2056,
+    "leakage_nw": 12.14,
+    "pj_per_sample": 138.515
+   },
+   "power_random": {
+    "total_mw": 13.9635,
+    "sequential_mw": 1.6513,
+    "combinational_mw": 12.3122,
+    "leakage_nw": 12.15,
+    "pj_per_sample": 139.635
+   }
+  }
+ ]
+}

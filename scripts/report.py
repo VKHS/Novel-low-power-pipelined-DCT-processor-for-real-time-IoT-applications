@@ -194,19 +194,24 @@ def main() -> None:
     p("Second routes:\n")
     table(["check", "result", "detail"], [[x["check"], "pass" if x["ok"] else "FAIL", x["detail"]] for x in EV["cross_checks"]])
 
-    p("## FPGA figures\n")
+    p("## Hardware figures\n")
     cols = ["DSP", "LUT", "FF", "latency (clocks)", "throughput (Msps)", "clock (MHz)", "power (mW)", "PDP"]
     for key, n in (("table3", 8), ("table4", 16)):
         p(f"{n}-point, {EV['paper']['device']}, WL = {EV['paper']['wl_tables_3_4']}, {EV['paper']['tool']}: Table "
           f"{key[-1]} of the paper (quoted).\n")
         rows = [[k] + [f"{v:,}" if isinstance(v, int) else f"{v}" for v in vals] for k, vals in EV["paper"][key].items()]
         if n == 8:
-            rows.append(["this repository's RTL", RED, RED, RED, f"{imp['latency']} (1-D), {imp['latency_2d']} (2-D)", RED, RED, RED, RED])
+            X = EV["experiments"]
+            for label, d, pipe in (("compact", "compact", 0), ("compact, PIPE = 4", "compact", 4), ("as drawn in Fig. 5", "fig5", 0)):
+                a = next(r for r in X["synthesis"] if (r["design"], r["w"], r["mode"], r["pipe"]) == (d, 8, "paper", pipe))
+                b = next(r for r in X["place_route"] if (r["device"], r["design"], r["w"], r["pipe"]) == ("xc7a50t-1", d, 8, pipe))
+                rows.append([f"this repository's RTL, {label} (open tools)", a["dsp"], a["lut"], a["ff"], imp["latency"] + pipe] + [f"{b['mhz_median']:.0f}"] * 2 + [RED, RED])
+            rows.append(["this repository's RTL with Vivado", RED, RED, RED, "19 … 23", RED, RED, RED, RED])
         table(["design"] + cols, rows, ["---"] + ["---:"] * len(cols))
-    p("The RTL of this repository has not been synthesised for these figures; `scripts/vivado_synth.tcl` produces "
-      "the utilisation, timing and power reports, and `artifact/data/fpga_measured.json` carries them to the results "
+    p("Rows of this repository: LUT and FF from Yosys, clock from nextpnr on the XC7A50T-1 (median of five seeds), one sample per clock; "
+      "[docs/evaluation.md](evaluation.md) has every configuration, the smaller FPGA families, standard cells and the tests. "
+      "`scripts/vivado_synth.tcl` produces the utilisation, timing and power reports of Vivado and writes the file that carries them to the results "
       "page. This repository has no 16-point RTL.")
-
 
 if __name__ == "__main__":
     main()

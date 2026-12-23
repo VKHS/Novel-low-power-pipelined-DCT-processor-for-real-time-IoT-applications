@@ -12,8 +12,8 @@
   },
   "repository": "https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications",
   "source": {
-   "sha256": "9da16c65b0f3f0a45099e8f0287ae853900fb53d9b20269544ea80c22a5e1677",
-   "n_files": 54
+   "sha256": "f80e3ca4a644335daff285d065068c380a8d14a4b10bd7a9fc3684fdee9e5a83",
+   "n_files": 57
   },
   "environment": {
    "python": "3.13.18",
@@ -1590,6 +1590,3378 @@
   "manifest": {
    "sha256": "0807a51686af4b6d958e69d2af2f7d6e054545b2c555a209952706dc8f220db5",
    "bytes": 2054
+  }
+ },
+ "compact": {
+  "operands": [
+   {
+    "phase": 4,
+    "output": 0,
+    "k": 0,
+    "a": "LN3",
+    "b": null,
+    "a_node": 0,
+    "b_node": null,
+    "subtract_b": 0,
+    "negate": 0
+   },
+   {
+    "phase": 5,
+    "output": 1,
+    "k": 1,
+    "a": "LN3",
+    "b": "IN",
+    "a_node": 2,
+    "b_node": 5,
+    "subtract_b": 0,
+    "negate": 1
+   },
+   {
+    "phase": 6,
+    "output": 2,
+    "k": 2,
+    "a": "HA",
+    "b": "HB",
+    "a_node": 3,
+    "b_node": 6,
+    "subtract_b": 0,
+    "negate": 1
+   },
+   {
+    "phase": 7,
+    "output": 3,
+    "k": 3,
+    "a": "IN",
+    "b": "HB",
+    "a_node": 7,
+    "b_node": 4,
+    "subtract_b": 1,
+    "negate": 1
+   },
+   {
+    "phase": 0,
+    "output": 4,
+    "k": 0,
+    "a": "LN3",
+    "b": null,
+    "a_node": 1,
+    "b_node": null,
+    "subtract_b": 0,
+    "negate": 0
+   },
+   {
+    "phase": 1,
+    "output": 5,
+    "k": 3,
+    "a": "HA",
+    "b": "HB",
+    "a_node": 4,
+    "b_node": 7,
+    "subtract_b": 0,
+    "negate": 1
+   },
+   {
+    "phase": 2,
+    "output": 6,
+    "k": 2,
+    "a": "LN3",
+    "b": "HC",
+    "a_node": 6,
+    "b_node": 3,
+    "subtract_b": 1,
+    "negate": 0
+   },
+   {
+    "phase": 3,
+    "output": 7,
+    "k": 1,
+    "a": "LN3",
+    "b": "HD",
+    "a_node": 5,
+    "b_node": 2,
+    "subtract_b": 1,
+    "negate": 1
+   }
+  ],
+  "control": {
+   "n7": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "n0": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "n23": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "n14": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "q1w": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "fly": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "ax": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "bs1": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "bs0": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "k1": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "lnw": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "registers": {
+   "paper_w8": [
+    {
+     "stage": 1,
+     "name": "L7",
+     "role": "top line: x0 waits for x7",
+     "count": 7,
+     "bits": 8,
+     "total_bits": 56
+    },
+    {
+     "stage": 1,
+     "name": "R1",
+     "role": "differences",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 1,
+     "name": "R2",
+     "role": "x0 + x7",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 1,
+     "name": "O1",
+     "role": "stage output",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 2,
+     "name": "F4",
+     "role": "feedback line (pairs four apart)",
+     "count": 4,
+     "bits": 8,
+     "total_bits": 32
+    },
+    {
+     "stage": 2,
+     "name": "H",
+     "role": "addend r z / 2^S of the \u221a2/2 product",
+     "count": 1,
+     "bits": 6,
+     "total_bits": 6
+    },
+    {
+     "stage": 2,
+     "name": "O2",
+     "role": "stage output, scaled for stage 3",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 3,
+     "name": "L2",
+     "role": "feedback line (pairs two apart)",
+     "count": 2,
+     "bits": 8,
+     "total_bits": 16
+    },
+    {
+     "stage": 3,
+     "name": "Q1",
+     "role": "x'''1, x''5, x'''7",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 3,
+     "name": "Q2",
+     "role": "x'''4",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 3,
+     "name": "O3",
+     "role": "stage output",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 4,
+     "name": "LN",
+     "role": "input line, one tap",
+     "count": 4,
+     "bits": 8,
+     "total_bits": 32
+    },
+    {
+     "stage": 4,
+     "name": "HA HB HC HD",
+     "role": "operand hold registers",
+     "count": 4,
+     "bits": 8,
+     "total_bits": 32
+    },
+    {
+     "stage": 4,
+     "name": "unit level 1",
+     "role": "k v2 A B v1",
+     "count": 1,
+     "bits": 40,
+     "total_bits": 40
+    },
+    {
+     "stage": 4,
+     "name": "unit level 2",
+     "role": "k v5 A",
+     "count": 1,
+     "bits": 30,
+     "total_bits": 30
+    },
+    {
+     "stage": 4,
+     "name": "unit level 3",
+     "role": "k v7",
+     "count": 1,
+     "bits": 19,
+     "total_bits": 19
+    },
+    {
+     "stage": 4,
+     "name": "unit level 4",
+     "role": "y",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 0,
+     "name": "C",
+     "role": "phase counter of all stages",
+     "count": 1,
+     "bits": 3,
+     "total_bits": 3
+    },
+    {
+     "stage": 0,
+     "name": "control",
+     "role": "registered control signals",
+     "count": 1,
+     "bits": 18,
+     "total_bits": 18
+    },
+    {
+     "stage": 0,
+     "name": "V",
+     "role": "output valid",
+     "count": 1,
+     "bits": 2,
+     "total_bits": 2
+    }
+   ],
+   "paper_w12": [
+    {
+     "stage": 1,
+     "name": "L7",
+     "role": "top line: x0 waits for x7",
+     "count": 7,
+     "bits": 12,
+     "total_bits": 84
+    },
+    {
+     "stage": 1,
+     "name": "R1",
+     "role": "differences",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 1,
+     "name": "R2",
+     "role": "x0 + x7",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 1,
+     "name": "O1",
+     "role": "stage output",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 2,
+     "name": "F4",
+     "role": "feedback line (pairs four apart)",
+     "count": 4,
+     "bits": 12,
+     "total_bits": 48
+    },
+    {
+     "stage": 2,
+     "name": "H",
+     "role": "addend r z / 2^S of the \u221a2/2 product",
+     "count": 1,
+     "bits": 10,
+     "total_bits": 10
+    },
+    {
+     "stage": 2,
+     "name": "O2",
+     "role": "stage output, scaled for stage 3",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 3,
+     "name": "L2",
+     "role": "feedback line (pairs two apart)",
+     "count": 2,
+     "bits": 12,
+     "total_bits": 24
+    },
+    {
+     "stage": 3,
+     "name": "Q1",
+     "role": "x'''1, x''5, x'''7",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 3,
+     "name": "Q2",
+     "role": "x'''4",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 3,
+     "name": "O3",
+     "role": "stage output",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 4,
+     "name": "LN",
+     "role": "input line, one tap",
+     "count": 4,
+     "bits": 12,
+     "total_bits": 48
+    },
+    {
+     "stage": 4,
+     "name": "HA HB HC HD",
+     "role": "operand hold registers",
+     "count": 4,
+     "bits": 12,
+     "total_bits": 48
+    },
+    {
+     "stage": 4,
+     "name": "unit level 1",
+     "role": "k v2 A B v1",
+     "count": 1,
+     "bits": 56,
+     "total_bits": 56
+    },
+    {
+     "stage": 4,
+     "name": "unit level 2",
+     "role": "k v5 A",
+     "count": 1,
+     "bits": 38,
+     "total_bits": 38
+    },
+    {
+     "stage": 4,
+     "name": "unit level 3",
+     "role": "k v7",
+     "count": 1,
+     "bits": 23,
+     "total_bits": 23
+    },
+    {
+     "stage": 4,
+     "name": "unit level 4",
+     "role": "y",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 0,
+     "name": "C",
+     "role": "phase counter of all stages",
+     "count": 1,
+     "bits": 3,
+     "total_bits": 3
+    },
+    {
+     "stage": 0,
+     "name": "control",
+     "role": "registered control signals",
+     "count": 1,
+     "bits": 18,
+     "total_bits": 18
+    },
+    {
+     "stage": 0,
+     "name": "V",
+     "role": "output valid",
+     "count": 1,
+     "bits": 2,
+     "total_bits": 2
+    }
+   ],
+   "paper_w16": [
+    {
+     "stage": 1,
+     "name": "L7",
+     "role": "top line: x0 waits for x7",
+     "count": 7,
+     "bits": 16,
+     "total_bits": 112
+    },
+    {
+     "stage": 1,
+     "name": "R1",
+     "role": "differences",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 1,
+     "name": "R2",
+     "role": "x0 + x7",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 1,
+     "name": "O1",
+     "role": "stage output",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 2,
+     "name": "F4",
+     "role": "feedback line (pairs four apart)",
+     "count": 4,
+     "bits": 16,
+     "total_bits": 64
+    },
+    {
+     "stage": 2,
+     "name": "H",
+     "role": "addend r z / 2^S of the \u221a2/2 product",
+     "count": 1,
+     "bits": 14,
+     "total_bits": 14
+    },
+    {
+     "stage": 2,
+     "name": "O2",
+     "role": "stage output, scaled for stage 3",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 3,
+     "name": "L2",
+     "role": "feedback line (pairs two apart)",
+     "count": 2,
+     "bits": 16,
+     "total_bits": 32
+    },
+    {
+     "stage": 3,
+     "name": "Q1",
+     "role": "x'''1, x''5, x'''7",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 3,
+     "name": "Q2",
+     "role": "x'''4",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 3,
+     "name": "O3",
+     "role": "stage output",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 4,
+     "name": "LN",
+     "role": "input line, one tap",
+     "count": 4,
+     "bits": 16,
+     "total_bits": 64
+    },
+    {
+     "stage": 4,
+     "name": "HA HB HC HD",
+     "role": "operand hold registers",
+     "count": 4,
+     "bits": 16,
+     "total_bits": 64
+    },
+    {
+     "stage": 4,
+     "name": "unit level 1",
+     "role": "k v2 A B v1",
+     "count": 1,
+     "bits": 72,
+     "total_bits": 72
+    },
+    {
+     "stage": 4,
+     "name": "unit level 2",
+     "role": "k v5 A",
+     "count": 1,
+     "bits": 46,
+     "total_bits": 46
+    },
+    {
+     "stage": 4,
+     "name": "unit level 3",
+     "role": "k v7",
+     "count": 1,
+     "bits": 27,
+     "total_bits": 27
+    },
+    {
+     "stage": 4,
+     "name": "unit level 4",
+     "role": "y",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 0,
+     "name": "C",
+     "role": "phase counter of all stages",
+     "count": 1,
+     "bits": 3,
+     "total_bits": 3
+    },
+    {
+     "stage": 0,
+     "name": "control",
+     "role": "registered control signals",
+     "count": 1,
+     "bits": 18,
+     "total_bits": 18
+    },
+    {
+     "stage": 0,
+     "name": "V",
+     "role": "output valid",
+     "count": 1,
+     "bits": 2,
+     "total_bits": 2
+    }
+   ],
+   "fine_w8": [
+    {
+     "stage": 1,
+     "name": "L7",
+     "role": "top line: x0 waits for x7",
+     "count": 7,
+     "bits": 8,
+     "total_bits": 56
+    },
+    {
+     "stage": 1,
+     "name": "R1",
+     "role": "differences",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 1,
+     "name": "R2",
+     "role": "x0 + x7",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 1,
+     "name": "O1",
+     "role": "stage output",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 2,
+     "name": "F4",
+     "role": "feedback line (pairs four apart)",
+     "count": 4,
+     "bits": 8,
+     "total_bits": 32
+    },
+    {
+     "stage": 2,
+     "name": "H",
+     "role": "addend r z / 2^S of the \u221a2/2 product",
+     "count": 1,
+     "bits": 6,
+     "total_bits": 6
+    },
+    {
+     "stage": 2,
+     "name": "O2",
+     "role": "stage output, scaled for stage 3",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 3,
+     "name": "L2",
+     "role": "feedback line (pairs two apart)",
+     "count": 2,
+     "bits": 8,
+     "total_bits": 16
+    },
+    {
+     "stage": 3,
+     "name": "Q1",
+     "role": "x'''1, x''5, x'''7",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 3,
+     "name": "Q2",
+     "role": "x'''4",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 3,
+     "name": "O3",
+     "role": "stage output",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 4,
+     "name": "LN",
+     "role": "input line, one tap",
+     "count": 4,
+     "bits": 8,
+     "total_bits": 32
+    },
+    {
+     "stage": 4,
+     "name": "HA HB HC HD",
+     "role": "operand hold registers",
+     "count": 4,
+     "bits": 8,
+     "total_bits": 32
+    },
+    {
+     "stage": 4,
+     "name": "unit level 1",
+     "role": "k v3 A",
+     "count": 1,
+     "bits": 30,
+     "total_bits": 30
+    },
+    {
+     "stage": 4,
+     "name": "unit level 2",
+     "role": "k v6 v5",
+     "count": 1,
+     "bits": 49,
+     "total_bits": 49
+    },
+    {
+     "stage": 4,
+     "name": "unit level 3",
+     "role": "k v9",
+     "count": 1,
+     "bits": 19,
+     "total_bits": 19
+    },
+    {
+     "stage": 4,
+     "name": "unit level 4",
+     "role": "y",
+     "count": 1,
+     "bits": 8,
+     "total_bits": 8
+    },
+    {
+     "stage": 0,
+     "name": "C",
+     "role": "phase counter of all stages",
+     "count": 1,
+     "bits": 3,
+     "total_bits": 3
+    },
+    {
+     "stage": 0,
+     "name": "control",
+     "role": "registered control signals",
+     "count": 1,
+     "bits": 20,
+     "total_bits": 20
+    },
+    {
+     "stage": 0,
+     "name": "V",
+     "role": "output valid",
+     "count": 1,
+     "bits": 2,
+     "total_bits": 2
+    }
+   ],
+   "fine_w12": [
+    {
+     "stage": 1,
+     "name": "L7",
+     "role": "top line: x0 waits for x7",
+     "count": 7,
+     "bits": 12,
+     "total_bits": 84
+    },
+    {
+     "stage": 1,
+     "name": "R1",
+     "role": "differences",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 1,
+     "name": "R2",
+     "role": "x0 + x7",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 1,
+     "name": "O1",
+     "role": "stage output",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 2,
+     "name": "F4",
+     "role": "feedback line (pairs four apart)",
+     "count": 4,
+     "bits": 12,
+     "total_bits": 48
+    },
+    {
+     "stage": 2,
+     "name": "H",
+     "role": "addend r z / 2^S of the \u221a2/2 product",
+     "count": 1,
+     "bits": 10,
+     "total_bits": 10
+    },
+    {
+     "stage": 2,
+     "name": "O2",
+     "role": "stage output, scaled for stage 3",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 3,
+     "name": "L2",
+     "role": "feedback line (pairs two apart)",
+     "count": 2,
+     "bits": 12,
+     "total_bits": 24
+    },
+    {
+     "stage": 3,
+     "name": "Q1",
+     "role": "x'''1, x''5, x'''7",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 3,
+     "name": "Q2",
+     "role": "x'''4",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 3,
+     "name": "O3",
+     "role": "stage output",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 4,
+     "name": "LN",
+     "role": "input line, one tap",
+     "count": 4,
+     "bits": 12,
+     "total_bits": 48
+    },
+    {
+     "stage": 4,
+     "name": "HA HB HC HD",
+     "role": "operand hold registers",
+     "count": 4,
+     "bits": 12,
+     "total_bits": 48
+    },
+    {
+     "stage": 4,
+     "name": "unit level 1",
+     "role": "k v3 A",
+     "count": 1,
+     "bits": 38,
+     "total_bits": 38
+    },
+    {
+     "stage": 4,
+     "name": "unit level 2",
+     "role": "k v6 v5",
+     "count": 1,
+     "bits": 57,
+     "total_bits": 57
+    },
+    {
+     "stage": 4,
+     "name": "unit level 3",
+     "role": "k v9",
+     "count": 1,
+     "bits": 23,
+     "total_bits": 23
+    },
+    {
+     "stage": 4,
+     "name": "unit level 4",
+     "role": "y",
+     "count": 1,
+     "bits": 12,
+     "total_bits": 12
+    },
+    {
+     "stage": 0,
+     "name": "C",
+     "role": "phase counter of all stages",
+     "count": 1,
+     "bits": 3,
+     "total_bits": 3
+    },
+    {
+     "stage": 0,
+     "name": "control",
+     "role": "registered control signals",
+     "count": 1,
+     "bits": 20,
+     "total_bits": 20
+    },
+    {
+     "stage": 0,
+     "name": "V",
+     "role": "output valid",
+     "count": 1,
+     "bits": 2,
+     "total_bits": 2
+    }
+   ],
+   "fine_w16": [
+    {
+     "stage": 1,
+     "name": "L7",
+     "role": "top line: x0 waits for x7",
+     "count": 7,
+     "bits": 16,
+     "total_bits": 112
+    },
+    {
+     "stage": 1,
+     "name": "R1",
+     "role": "differences",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 1,
+     "name": "R2",
+     "role": "x0 + x7",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 1,
+     "name": "O1",
+     "role": "stage output",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 2,
+     "name": "F4",
+     "role": "feedback line (pairs four apart)",
+     "count": 4,
+     "bits": 16,
+     "total_bits": 64
+    },
+    {
+     "stage": 2,
+     "name": "H",
+     "role": "addend r z / 2^S of the \u221a2/2 product",
+     "count": 1,
+     "bits": 14,
+     "total_bits": 14
+    },
+    {
+     "stage": 2,
+     "name": "O2",
+     "role": "stage output, scaled for stage 3",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 3,
+     "name": "L2",
+     "role": "feedback line (pairs two apart)",
+     "count": 2,
+     "bits": 16,
+     "total_bits": 32
+    },
+    {
+     "stage": 3,
+     "name": "Q1",
+     "role": "x'''1, x''5, x'''7",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 3,
+     "name": "Q2",
+     "role": "x'''4",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 3,
+     "name": "O3",
+     "role": "stage output",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 4,
+     "name": "LN",
+     "role": "input line, one tap",
+     "count": 4,
+     "bits": 16,
+     "total_bits": 64
+    },
+    {
+     "stage": 4,
+     "name": "HA HB HC HD",
+     "role": "operand hold registers",
+     "count": 4,
+     "bits": 16,
+     "total_bits": 64
+    },
+    {
+     "stage": 4,
+     "name": "unit level 1",
+     "role": "k v3 A",
+     "count": 1,
+     "bits": 46,
+     "total_bits": 46
+    },
+    {
+     "stage": 4,
+     "name": "unit level 2",
+     "role": "k v6 v5",
+     "count": 1,
+     "bits": 65,
+     "total_bits": 65
+    },
+    {
+     "stage": 4,
+     "name": "unit level 3",
+     "role": "k v9",
+     "count": 1,
+     "bits": 27,
+     "total_bits": 27
+    },
+    {
+     "stage": 4,
+     "name": "unit level 4",
+     "role": "y",
+     "count": 1,
+     "bits": 16,
+     "total_bits": 16
+    },
+    {
+     "stage": 0,
+     "name": "C",
+     "role": "phase counter of all stages",
+     "count": 1,
+     "bits": 3,
+     "total_bits": 3
+    },
+    {
+     "stage": 0,
+     "name": "control",
+     "role": "registered control signals",
+     "count": 1,
+     "bits": 20,
+     "total_bits": 20
+    },
+    {
+     "stage": 0,
+     "name": "V",
+     "role": "output valid",
+     "count": 1,
+     "bits": 2,
+     "total_bits": 2
+    }
+   ]
+  },
+  "adder_bits_w8": {
+   "paper": [
+    10,
+    10,
+    13,
+    15,
+    13,
+    20,
+    27
+   ],
+   "fine": [
+    13,
+    15,
+    20,
+    16,
+    17,
+    27,
+    29,
+    32,
+    36
+   ]
+  },
+  "proof": {
+   "paper": [
+    {
+     "output": 0,
+     "k": 0,
+     "equal": true,
+     "coefficients": {
+      "0": "1"
+     }
+    },
+    {
+     "output": 1,
+     "k": 1,
+     "equal": true,
+     "coefficients": {
+      "2": "25/128",
+      "5": "125/128"
+     }
+    },
+    {
+     "output": 2,
+     "k": 2,
+     "equal": true,
+     "coefficients": {
+      "3": "-170775/131072",
+      "6": "143451/262144"
+     }
+    },
+    {
+     "output": 3,
+     "k": 3,
+     "equal": true,
+     "coefficients": {
+      "4": "-36135/65536",
+      "7": "27375/32768"
+     }
+    },
+    {
+     "output": 4,
+     "k": 0,
+     "equal": true,
+     "coefficients": {
+      "1": "1"
+     }
+    },
+    {
+     "output": 5,
+     "k": 3,
+     "equal": true,
+     "coefficients": {
+      "4": "27375/32768",
+      "7": "36135/65536"
+     }
+    },
+    {
+     "output": 6,
+     "k": 2,
+     "equal": true,
+     "coefficients": {
+      "3": "-143451/262144",
+      "6": "-170775/131072"
+     }
+    },
+    {
+     "output": 7,
+     "k": 1,
+     "equal": true,
+     "coefficients": {
+      "2": "-125/128",
+      "5": "25/128"
+     }
+    }
+   ],
+   "fine": [
+    {
+     "output": 0,
+     "k": 0,
+     "equal": true,
+     "coefficients": {
+      "0": "1"
+     }
+    },
+    {
+     "output": 1,
+     "k": 1,
+     "equal": true,
+     "coefficients": {
+      "2": "204611/1048576",
+      "5": "2056879/2097152"
+     }
+    },
+    {
+     "output": 2,
+     "k": 2,
+     "equal": true,
+     "coefficients": {
+      "3": "-2740099/2097152",
+      "6": "4539567/8388608"
+     }
+    },
+    {
+     "output": 3,
+     "k": 3,
+     "equal": true,
+     "coefficients": {
+      "4": "-145647/262144",
+      "7": "6974873/8388608"
+     }
+    },
+    {
+     "output": 4,
+     "k": 0,
+     "equal": true,
+     "coefficients": {
+      "1": "1"
+     }
+    },
+    {
+     "output": 5,
+     "k": 3,
+     "equal": true,
+     "coefficients": {
+      "4": "6974873/8388608",
+      "7": "145647/262144"
+     }
+    },
+    {
+     "output": 6,
+     "k": 2,
+     "equal": true,
+     "coefficients": {
+      "3": "-4539567/8388608",
+      "6": "-2740099/2097152"
+     }
+    },
+    {
+     "output": 7,
+     "k": 1,
+     "equal": true,
+     "coefficients": {
+      "2": "-2056879/2097152",
+      "5": "204611/1048576"
+     }
+    }
+   ]
+  }
+ },
+ "experiments": {
+  "tools": {
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "sta": "3.2.0",
+   "nextpnr-ice40": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.6-3build5)",
+   "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version 0.6-3build5)",
+   "nextpnr-himbaechel": "\"nextpnr-himbaechel\" -- Next Generation Place and Route (Version nextpnr-0.11.1-229-g08f929de) with experiments/fpga/nextpnr_carry_bypass.patch"
+  },
+  "synthesis": [
+   {
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 225,
+    "ff": 336,
+    "carry4": 49,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "fig5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 920,
+    "ff": 401,
+    "carry4": 123,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 10,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 255,
+    "ff": 400,
+    "carry4": 60,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "fig5",
+    "w": 10,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 1060,
+    "ff": 482,
+    "carry4": 138,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 285,
+    "ff": 454,
+    "carry4": 64,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "fig5",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 1200,
+    "ff": 556,
+    "carry4": 152,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 16,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 345,
+    "ff": 562,
+    "carry4": 77,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "fig5",
+    "w": 16,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 1477,
+    "ff": 704,
+    "carry4": 179,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 12,
+    "mode": "fine",
+    "pipe": 0,
+    "lut": 493,
+    "ff": 457,
+    "carry4": 94,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "fig5",
+    "w": 12,
+    "mode": "fine",
+    "pipe": 0,
+    "lut": 1728,
+    "ff": 548,
+    "carry4": 139,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 0,
+    "lut": 589,
+    "ff": 557,
+    "carry4": 109,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "fig5",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 0,
+    "lut": 2158,
+    "ff": 696,
+    "carry4": 161,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 1,
+    "lut": 228,
+    "ff": 364,
+    "carry4": 50,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 2,
+    "lut": 230,
+    "ff": 389,
+    "carry4": 49,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 3,
+    "lut": 228,
+    "ff": 429,
+    "carry4": 50,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 4,
+    "lut": 227,
+    "ff": 459,
+    "carry4": 49,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "compact",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 4,
+    "lut": 601,
+    "ff": 782,
+    "carry4": 109,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": true
+   },
+   {
+    "design": "2-D compact",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 588,
+    "ff": 964,
+    "carry4": 132,
+    "dsp": 0,
+    "lut_ram": 12,
+    "netlist_simulation": true
+   },
+   {
+    "design": "2-D fig5",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 2344,
+    "ff": 1153,
+    "carry4": 326,
+    "dsp": 0,
+    "lut_ram": 12,
+    "netlist_simulation": true
+   },
+   {
+    "design": "2-D compact",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 0,
+    "lut": 1213,
+    "ff": 1214,
+    "carry4": 224,
+    "dsp": 0,
+    "lut_ram": 16,
+    "netlist_simulation": true
+   },
+   {
+    "design": "2-D fig5",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 0,
+    "lut": 4230,
+    "ff": 1465,
+    "carry4": 352,
+    "dsp": 0,
+    "lut_ram": 16,
+    "netlist_simulation": true
+   },
+   {
+    "design": "2-D compact",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 4,
+    "lut": 594,
+    "ff": 1282,
+    "carry4": 132,
+    "dsp": 0,
+    "lut_ram": 12,
+    "netlist_simulation": true
+   },
+   {
+    "design": "8-point with AXI4-Stream ports",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 328,
+    "ff": 483,
+    "carry4": 67,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "2-D with AXI4-Stream ports",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 631,
+    "ff": 999,
+    "carry4": 136,
+    "dsp": 0,
+    "lut_ram": 12,
+    "netlist_simulation": null
+   },
+   {
+    "design": "even-odd, LUT multipliers",
+    "w": 8,
+    "mode": null,
+    "pipe": 0,
+    "lut": 742,
+    "ff": 256,
+    "carry4": 31,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "even-odd, DSP slices",
+    "w": 8,
+    "mode": null,
+    "pipe": 0,
+    "lut": 117,
+    "ff": 192,
+    "carry4": 15,
+    "dsp": 4,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "even-odd, LUT multipliers",
+    "w": 12,
+    "mode": null,
+    "pipe": 0,
+    "lut": 1234,
+    "ff": 280,
+    "carry4": 37,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "even-odd, DSP slices",
+    "w": 12,
+    "mode": null,
+    "pipe": 0,
+    "lut": 129,
+    "ff": 200,
+    "carry4": 17,
+    "dsp": 4,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "even-odd, LUT multipliers",
+    "w": 16,
+    "mode": null,
+    "pipe": 0,
+    "lut": 1623,
+    "ff": 304,
+    "carry4": 43,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "even-odd, DSP slices",
+    "w": 16,
+    "mode": null,
+    "pipe": 0,
+    "lut": 146,
+    "ff": 208,
+    "carry4": 19,
+    "dsp": 4,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: rotation, Fig. 5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 748,
+    "ff": 84,
+    "carry4": 99,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: rotation, folded",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 122,
+    "ff": 94,
+    "carry4": 33,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: control store",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 20,
+    "ff": 22,
+    "carry4": 1,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: stage 1, Fig. 5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 42,
+    "ff": 83,
+    "carry4": 5,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: stage 2, Fig. 5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 33,
+    "ff": 43,
+    "carry4": 5,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: stage 3, Fig. 5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 69,
+    "ff": 43,
+    "carry4": 10,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: stage 4, Fig. 5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 780,
+    "ff": 231,
+    "carry4": 100,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: stage 1, compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 25,
+    "ff": 80,
+    "carry4": 4,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: stage 2, compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 25,
+    "ff": 45,
+    "carry4": 7,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: stage 3, compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 26,
+    "ff": 40,
+    "carry4": 4,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "unit: stage 4, compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 143,
+    "ff": 158,
+    "carry4": 33,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   },
+   {
+    "design": "with on-chip self-test",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "lut": 337,
+    "ff": 413,
+    "carry4": 55,
+    "dsp": 0,
+    "lut_ram": 0,
+    "netlist_simulation": null
+   }
+  ],
+  "place_route": [
+   {
+    "device": "xc7a50t-1",
+    "design": "fig5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 136.0,
+    "mhz_min": 124.4,
+    "mhz_max": 143.1,
+    "lut": 975,
+    "ff": 428
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 180.1,
+    "mhz_min": 162.3,
+    "mhz_max": 196.3,
+    "lut": 288,
+    "ff": 363
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 1,
+    "seeds": 5,
+    "mhz_median": 225.5,
+    "mhz_min": 220.9,
+    "mhz_max": 234.9,
+    "lut": 295,
+    "ff": 391
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 2,
+    "seeds": 5,
+    "mhz_median": 230.3,
+    "mhz_min": 215.2,
+    "mhz_max": 251.8,
+    "lut": 290,
+    "ff": 416
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 3,
+    "seeds": 5,
+    "mhz_median": 252.4,
+    "mhz_min": 241.4,
+    "mhz_max": 271.3,
+    "lut": 292,
+    "ff": 456
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 4,
+    "seeds": 5,
+    "mhz_median": 284.3,
+    "mhz_min": 251.3,
+    "mhz_max": 300.4,
+    "lut": 291,
+    "ff": 486
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 167.7,
+    "mhz_min": 160.9,
+    "mhz_max": 172.3,
+    "lut": 368,
+    "ff": 485
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 4,
+    "seeds": 5,
+    "mhz_median": 271.7,
+    "mhz_min": 260.9,
+    "mhz_max": 279.5,
+    "lut": 374,
+    "ff": 644
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "fig5",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 95.8,
+    "mhz_min": 91.6,
+    "mhz_max": 100.0,
+    "lut": 2000,
+    "ff": 731
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 144.0,
+    "mhz_min": 134.8,
+    "mhz_max": 151.4,
+    "lut": 721,
+    "ff": 592
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "compact",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 4,
+    "seeds": 5,
+    "mhz_median": 202.5,
+    "mhz_min": 195.2,
+    "mhz_max": 206.4,
+    "lut": 705,
+    "ff": 817
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "even-odd",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 155.9,
+    "mhz_min": 141.3,
+    "mhz_max": 156.3,
+    "lut": 694,
+    "ff": 283
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "even-odd DSP",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 247.5,
+    "mhz_min": 244.1,
+    "mhz_max": 280.6,
+    "lut": 131,
+    "ff": 219
+   },
+   {
+    "device": "xc7a50t-1",
+    "design": "2-D compact",
+    "w": 12,
+    "mode": "paper",
+    "pipe": 4,
+    "seeds": 5,
+    "mhz_median": 252.3,
+    "mhz_min": 237.1,
+    "mhz_max": 267.1,
+    "lut": 799,
+    "ff": 1316
+   },
+   {
+    "device": "ice40up5k",
+    "design": "fig5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 31.9,
+    "mhz_min": 30.0,
+    "mhz_max": 33.4,
+    "lut": 1643
+   },
+   {
+    "device": "ice40up5k",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 32.7,
+    "mhz_min": 31.4,
+    "mhz_max": 33.3,
+    "lut": 767
+   },
+   {
+    "device": "ice40up5k",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 4,
+    "seeds": 5,
+    "mhz_median": 53.3,
+    "mhz_min": 51.5,
+    "mhz_max": 53.3,
+    "lut": 836
+   },
+   {
+    "device": "ice40hx8k",
+    "design": "fig5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 84.4,
+    "mhz_min": 83.2,
+    "mhz_max": 87.8,
+    "lut": 1630
+   },
+   {
+    "device": "ice40hx8k",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 87.5,
+    "mhz_min": 87.1,
+    "mhz_max": 92.1,
+    "lut": 766
+   },
+   {
+    "device": "ice40hx8k",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 4,
+    "seeds": 5,
+    "mhz_median": 140.6,
+    "mhz_min": 132.9,
+    "mhz_max": 143.0,
+    "lut": 836
+   },
+   {
+    "device": "ecp5-25f-6",
+    "design": "fig5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 85.9,
+    "mhz_min": 82.5,
+    "mhz_max": 91.0,
+    "lut": 1579,
+    "ff": 431
+   },
+   {
+    "device": "ecp5-25f-6",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "seeds": 5,
+    "mhz_median": 97.9,
+    "mhz_min": 90.3,
+    "mhz_max": 104.8,
+    "lut": 584,
+    "ff": 366
+   },
+   {
+    "device": "ecp5-25f-6",
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 4,
+    "seeds": 5,
+    "mhz_median": 163.0,
+    "mhz_min": 161.1,
+    "mhz_max": 168.2,
+    "lut": 608,
+    "ff": 489
+   }
+  ],
+  "asic": [
+   {
+    "design": "fig5",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "gate_equivalents": 8925,
+    "flip_flops": 401,
+    "pj_photo": 66.082,
+    "pj_random": 70.381,
+    "mhz_fast": 184.9
+   },
+   {
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 0,
+    "gate_equivalents": 4901,
+    "flip_flops": 335,
+    "pj_photo": 57.07,
+    "pj_random": 60.363,
+    "mhz_fast": 117.0
+   },
+   {
+    "design": "compact",
+    "w": 8,
+    "mode": "paper",
+    "pipe": 4,
+    "gate_equivalents": 6039,
+    "flip_flops": 458,
+    "pj_photo": 54.929,
+    "pj_random": 57.144,
+    "mhz_fast": 168.1
+   },
+   {
+    "design": "even-odd",
+    "w": 8,
+    "mode": null,
+    "pipe": 0,
+    "gate_equivalents": 5103,
+    "flip_flops": 249,
+    "pj_photo": 67.975,
+    "pj_random": 68.428,
+    "mhz_fast": 195.8
+   },
+   {
+    "design": "fig5",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 0,
+    "gate_equivalents": 17662,
+    "flip_flops": 696,
+    "pj_photo": 145.095,
+    "pj_random": 146.399,
+    "mhz_fast": 104.2
+   },
+   {
+    "design": "compact",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 0,
+    "gate_equivalents": 9563,
+    "flip_flops": 557,
+    "pj_photo": 142.867,
+    "pj_random": 144.887,
+    "mhz_fast": 95.8
+   },
+   {
+    "design": "compact",
+    "w": 16,
+    "mode": "fine",
+    "pipe": 4,
+    "gate_equivalents": 11533,
+    "flip_flops": 782,
+    "pj_photo": 119.644,
+    "pj_random": 120.41,
+    "mhz_fast": 118.9
+   },
+   {
+    "design": "even-odd",
+    "w": 16,
+    "mode": null,
+    "pipe": 0,
+    "gate_equivalents": 8090,
+    "flip_flops": 297,
+    "pj_photo": 138.515,
+    "pj_random": 139.635,
+    "mhz_fast": 129.6
+   }
+  ],
+  "asic_library": "sky130_fd_sc_hd, tt, 25 C, 1.80 V",
+  "asic_clock_mhz": 100.0,
+  "exhaustive": {
+   "outputs": 505151402,
+   "mismatches": 0,
+   "widths": [
+    8,
+    10,
+    12
+   ]
+  },
+  "stress": {
+   "frames": 9500000,
+   "clocks": 148600167,
+   "paused_clocks": 44496397,
+   "resets": 7498,
+   "words_compared": 207498822,
+   "word_mismatches": 0,
+   "valid_mismatches": 0
+  },
+  "photos": {
+   "coefficients": 21550848,
+   "wrong": 0,
+   "pictures": 13
+  },
+  "faults": [
+   {
+    "w": 8,
+    "mode": "paper",
+    "arch": "compact",
+    "pipe": 0,
+    "faults": 3674,
+    "found_by_vectors": 3545,
+    "found_by_selftest": 3579,
+    "found_by_any": 3592
+   },
+   {
+    "w": 8,
+    "mode": "paper",
+    "arch": "fig5",
+    "pipe": 0,
+    "faults": 9810,
+    "found_by_vectors": 8577,
+    "found_by_selftest": 8997,
+    "found_by_any": 9294
+   },
+   {
+    "w": 12,
+    "mode": "paper",
+    "arch": "compact",
+    "pipe": 0,
+    "faults": 4984,
+    "found_by_vectors": 4746,
+    "found_by_selftest": 4823,
+    "found_by_any": 4867
+   },
+   {
+    "w": 12,
+    "mode": "paper",
+    "arch": "compact",
+    "pipe": 4,
+    "faults": 5374,
+    "found_by_vectors": 5132,
+    "found_by_selftest": 5222,
+    "found_by_any": 5268
+   },
+   {
+    "w": 16,
+    "mode": "fine",
+    "arch": "compact",
+    "pipe": 0,
+    "faults": 8112,
+    "found_by_vectors": 6976,
+    "found_by_selftest": 7300,
+    "found_by_any": 7600
+   }
+  ],
+  "bsd100": [
+   {
+    "n": 8,
+    "mode": "paper",
+    "w": 8,
+    "ssim_mean": 0.83683,
+    "psnr_of_mean_mse": 31.79,
+    "paper_ssim": 0.746
+   },
+   {
+    "n": 8,
+    "mode": "paper",
+    "w": 10,
+    "ssim_mean": 0.9856,
+    "psnr_of_mean_mse": 44.047,
+    "paper_ssim": 0.808
+   },
+   {
+    "n": 8,
+    "mode": "paper",
+    "w": 12,
+    "ssim_mean": 0.99882,
+    "psnr_of_mean_mse": 51.926,
+    "paper_ssim": 0.865
+   },
+   {
+    "n": 8,
+    "mode": "paper",
+    "w": 14,
+    "ssim_mean": 0.99968,
+    "psnr_of_mean_mse": 53.822,
+    "paper_ssim": 0.911
+   },
+   {
+    "n": 8,
+    "mode": "paper",
+    "w": 16,
+    "ssim_mean": 0.99969,
+    "psnr_of_mean_mse": 53.878,
+    "paper_ssim": 0.994
+   },
+   {
+    "n": 8,
+    "mode": "fine",
+    "w": 8,
+    "ssim_mean": 0.83753,
+    "psnr_of_mean_mse": 31.818,
+    "paper_ssim": 0.746
+   },
+   {
+    "n": 8,
+    "mode": "fine",
+    "w": 10,
+    "ssim_mean": 0.98594,
+    "psnr_of_mean_mse": 44.508,
+    "paper_ssim": 0.808
+   },
+   {
+    "n": 8,
+    "mode": "fine",
+    "w": 12,
+    "ssim_mean": 0.9992,
+    "psnr_of_mean_mse": 56.689,
+    "paper_ssim": 0.865
+   },
+   {
+    "n": 8,
+    "mode": "fine",
+    "w": 14,
+    "ssim_mean": 1.0,
+    "psnr_of_mean_mse": null,
+    "paper_ssim": 0.911
+   },
+   {
+    "n": 8,
+    "mode": "fine",
+    "w": 16,
+    "ssim_mean": 1.0,
+    "psnr_of_mean_mse": null,
+    "paper_ssim": 0.994
+   },
+   {
+    "n": 16,
+    "mode": "paper",
+    "w": 8,
+    "ssim_mean": 0.64136,
+    "psnr_of_mean_mse": 25.309,
+    "paper_ssim": 0.755
+   },
+   {
+    "n": 16,
+    "mode": "paper",
+    "w": 10,
+    "ssim_mean": 0.94571,
+    "psnr_of_mean_mse": 37.871,
+    "paper_ssim": 0.82
+   },
+   {
+    "n": 16,
+    "mode": "paper",
+    "w": 12,
+    "ssim_mean": 0.9956,
+    "psnr_of_mean_mse": 46.628,
+    "paper_ssim": 0.876
+   },
+   {
+    "n": 16,
+    "mode": "paper",
+    "w": 14,
+    "ssim_mean": 0.99883,
+    "psnr_of_mean_mse": 48.651,
+    "paper_ssim": 0.928
+   },
+   {
+    "n": 16,
+    "mode": "paper",
+    "w": 16,
+    "ssim_mean": 0.99897,
+    "psnr_of_mean_mse": 48.799,
+    "paper_ssim": 0.995
+   },
+   {
+    "n": 16,
+    "mode": "fine",
+    "w": 8,
+    "ssim_mean": 0.64358,
+    "psnr_of_mean_mse": 25.318,
+    "paper_ssim": 0.755
+   },
+   {
+    "n": 16,
+    "mode": "fine",
+    "w": 10,
+    "ssim_mean": 0.94673,
+    "psnr_of_mean_mse": 38.194,
+    "paper_ssim": 0.82
+   },
+   {
+    "n": 16,
+    "mode": "fine",
+    "w": 12,
+    "ssim_mean": 0.99654,
+    "psnr_of_mean_mse": 50.295,
+    "paper_ssim": 0.876
+   },
+   {
+    "n": 16,
+    "mode": "fine",
+    "w": 14,
+    "ssim_mean": 0.99997,
+    "psnr_of_mean_mse": 71.496,
+    "paper_ssim": 0.928
+   },
+   {
+    "n": 16,
+    "mode": "fine",
+    "w": 16,
+    "ssim_mean": 1.0,
+    "psnr_of_mean_mse": null,
+    "paper_ssim": 0.995
+   }
+  ],
+  "jpeg": {
+   "quality": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    95
+   ],
+   "rows": [
+    {
+     "transform": "double precision",
+     "bpp": [
+      0.27422,
+      0.44577,
+      0.58669,
+      0.70275,
+      0.81229,
+      0.93104,
+      1.11459,
+      1.41023,
+      2.10016,
+      3.01176
+     ],
+     "psnr": [
+      28.0657,
+      30.3338,
+      31.6731,
+      32.6164,
+      33.4148,
+      34.2219,
+      35.345,
+      37.0361,
+      40.4373,
+      44.314
+     ],
+     "ssim": [
+      0.77623,
+      0.85423,
+      0.88747,
+      0.90592,
+      0.91898,
+      0.92995,
+      0.9427,
+      0.95712,
+      0.97586,
+      0.98741
+     ],
+     "bd_rate_percent": 0.0,
+     "bd_psnr_db": 0.0
+    },
+    {
+     "transform": "processor, paper, W = 8",
+     "bpp": [
+      0.26816,
+      0.47749,
+      0.66257,
+      0.85759,
+      0.99851,
+      1.17687,
+      1.46325,
+      2.05839,
+      3.20942,
+      4.56468
+     ],
+     "psnr": [
+      27.9317,
+      29.7294,
+      30.5756,
+      30.8526,
+      31.3802,
+      31.6176,
+      31.5966,
+      30.7421,
+      30.8324,
+      30.8425
+     ],
+     "ssim": [
+      0.7683,
+      0.81806,
+      0.83137,
+      0.82436,
+      0.83443,
+      0.8343,
+      0.82157,
+      0.77983,
+      0.77366,
+      0.77352
+     ],
+     "bd_rate_percent": 150.95,
+     "bd_psnr_db": -4.2591
+    },
+    {
+     "transform": "processor, paper, W = 10",
+     "bpp": [
+      0.27025,
+      0.43925,
+      0.57724,
+      0.68987,
+      0.79514,
+      0.92333,
+      1.10557,
+      1.41701,
+      2.13291,
+      3.21843
+     ],
+     "psnr": [
+      28.0441,
+      30.2936,
+      31.6097,
+      32.5359,
+      33.3072,
+      34.1011,
+      35.1545,
+      36.7043,
+      39.5757,
+      41.9023
+     ],
+     "ssim": [
+      0.77388,
+      0.85217,
+      0.885,
+      0.90343,
+      0.91618,
+      0.92748,
+      0.9391,
+      0.9526,
+      0.96952,
+      0.97656
+     ],
+     "bd_rate_percent": 5.115,
+     "bd_psnr_db": -0.3915
+    },
+    {
+     "transform": "processor, paper, W = 12",
+     "bpp": [
+      0.27093,
+      0.43971,
+      0.57947,
+      0.69192,
+      0.79938,
+      0.91748,
+      1.09446,
+      1.38155,
+      2.0502,
+      2.92521
+     ],
+     "psnr": [
+      28.0531,
+      30.3142,
+      31.648,
+      32.5835,
+      33.3763,
+      34.1754,
+      35.2838,
+      36.9444,
+      40.2249,
+      43.776
+     ],
+     "ssim": [
+      0.77458,
+      0.85281,
+      0.88629,
+      0.90471,
+      0.91786,
+      0.9289,
+      0.94167,
+      0.95612,
+      0.97487,
+      0.98636
+     ],
+     "bd_rate_percent": -0.552,
+     "bd_psnr_db": 0.0323
+    },
+    {
+     "transform": "processor, paper, W = 16",
+     "bpp": [
+      0.2718,
+      0.44172,
+      0.58151,
+      0.69658,
+      0.80516,
+      0.92305,
+      1.10474,
+      1.39752,
+      2.08183,
+      2.98564
+     ],
+     "psnr": [
+      28.0551,
+      30.3185,
+      31.6539,
+      32.5927,
+      33.3873,
+      34.1892,
+      35.304,
+      36.9771,
+      40.3114,
+      44.009
+     ],
+     "ssim": [
+      0.77498,
+      0.85327,
+      0.88663,
+      0.90518,
+      0.91832,
+      0.92931,
+      0.94214,
+      0.95662,
+      0.97547,
+      0.98706
+     ],
+     "bd_rate_percent": -0.004,
+     "bd_psnr_db": -0.0023
+    },
+    {
+     "transform": "processor, fine, W = 12",
+     "bpp": [
+      0.27325,
+      0.44358,
+      0.58447,
+      0.69778,
+      0.80604,
+      0.92516,
+      1.10366,
+      1.39318,
+      2.06847,
+      2.94906
+     ],
+     "psnr": [
+      28.0642,
+      30.3313,
+      31.6694,
+      32.6104,
+      33.4078,
+      34.2125,
+      35.3318,
+      37.0147,
+      40.3778,
+      44.1374
+     ],
+     "ssim": [
+      0.77579,
+      0.8538,
+      0.88715,
+      0.90548,
+      0.91855,
+      0.92955,
+      0.94227,
+      0.95667,
+      0.97536,
+      0.98682
+     ],
+     "bd_rate_percent": -0.745,
+     "bd_psnr_db": 0.0484
+    },
+    {
+     "transform": "processor, fine, W = 14",
+     "bpp": [
+      0.274,
+      0.44521,
+      0.58604,
+      0.70141,
+      0.81075,
+      0.92951,
+      1.11166,
+      1.40555,
+      2.09119,
+      2.99394
+     ],
+     "psnr": [
+      28.0655,
+      30.3335,
+      31.6727,
+      32.6158,
+      33.4142,
+      34.2211,
+      35.344,
+      37.0346,
+      40.4333,
+      44.3029
+     ],
+     "ssim": [
+      0.77612,
+      0.85413,
+      0.8874,
+      0.90582,
+      0.9189,
+      0.92988,
+      0.94263,
+      0.95705,
+      0.97581,
+      0.98736
+     ],
+     "bd_rate_percent": -0.293,
+     "bd_psnr_db": 0.0191
+    },
+    {
+     "transform": "processor, fine, W = 16",
+     "bpp": [
+      0.27417,
+      0.44563,
+      0.5865,
+      0.70241,
+      0.81184,
+      0.93057,
+      1.11388,
+      1.40885,
+      2.09758,
+      3.00662
+     ],
+     "psnr": [
+      28.0656,
+      30.3337,
+      31.673,
+      32.6162,
+      33.4147,
+      34.2217,
+      35.3448,
+      37.0358,
+      40.437,
+      44.3133
+     ],
+     "ssim": [
+      0.7762,
+      0.8542,
+      0.88745,
+      0.9059,
+      0.91896,
+      0.92993,
+      0.94268,
+      0.9571,
+      0.97585,
+      0.9874
+     ],
+     "bd_rate_percent": -0.087,
+     "bd_psnr_db": 0.0057
+    },
+    {
+     "transform": "HEVC",
+     "bpp": [
+      0.27425,
+      0.44589,
+      0.58681,
+      0.70288,
+      0.8124,
+      0.93117,
+      1.11469,
+      1.41031,
+      2.10034,
+      3.01195
+     ],
+     "psnr": [
+      28.0654,
+      30.3337,
+      31.6715,
+      32.6138,
+      33.4119,
+      34.2179,
+      35.339,
+      37.0259,
+      40.4112,
+      44.245
+     ],
+     "ssim": [
+      0.77625,
+      0.85421,
+      0.88745,
+      0.9059,
+      0.91896,
+      0.9299,
+      0.94266,
+      0.95708,
+      0.97581,
+      0.98736
+     ],
+     "bd_rate_percent": 0.174,
+     "bd_psnr_db": -0.0122
+    },
+    {
+     "transform": "LO",
+     "bpp": [
+      0.27261,
+      0.44602,
+      0.59046,
+      0.71187,
+      0.82597,
+      0.95137,
+      1.14664,
+      1.46226,
+      2.194,
+      3.14079
+     ],
+     "psnr": [
+      27.8113,
+      29.6905,
+      30.5598,
+      31.1154,
+      31.5471,
+      31.9562,
+      32.4733,
+      33.1292,
+      34.0739,
+      34.6808
+     ],
+     "ssim": [
+      0.77048,
+      0.84473,
+      0.87457,
+      0.8907,
+      0.9019,
+      0.91106,
+      0.92161,
+      0.93348,
+      0.94923,
+      0.95938
+     ],
+     "bd_rate_percent": 49.144,
+     "bd_psnr_db": -3.1243
+    },
+    {
+     "transform": "RDCT",
+     "bpp": [
+      0.26825,
+      0.44095,
+      0.58606,
+      0.70966,
+      0.82599,
+      0.95395,
+      1.15389,
+      1.47754,
+      2.227,
+      3.1908
+     ],
+     "psnr": [
+      27.6418,
+      29.2033,
+      29.8381,
+      30.2147,
+      30.5007,
+      30.7546,
+      31.0789,
+      31.4623,
+      32.012,
+      32.3606
+     ],
+     "ssim": [
+      0.76496,
+      0.83656,
+      0.86408,
+      0.87859,
+      0.88849,
+      0.89639,
+      0.90567,
+      0.91575,
+      0.92953,
+      0.9386
+     ],
+     "bd_rate_percent": 77.864,
+     "bd_psnr_db": -4.3089
+    },
+    {
+     "transform": "BAS-2008",
+     "bpp": [
+      0.27442,
+      0.45083,
+      0.59918,
+      0.72358,
+      0.84258,
+      0.97261,
+      1.17374,
+      1.49672,
+      2.23872,
+      3.19209
+     ],
+     "psnr": [
+      26.4024,
+      27.4028,
+      27.722,
+      27.8651,
+      27.9916,
+      28.0944,
+      28.2021,
+      28.3475,
+      28.5593,
+      28.6939
+     ],
+     "ssim": [
+      0.738,
+      0.7998,
+      0.82249,
+      0.83369,
+      0.84149,
+      0.84756,
+      0.8542,
+      0.86152,
+      0.87137,
+      0.87795
+     ],
+     "bd_rate_percent": 395.417,
+     "bd_psnr_db": -6.9104
+    },
+    {
+     "transform": "SDCT",
+     "bpp": [
+      0.27199,
+      0.4521,
+      0.60093,
+      0.72559,
+      0.84423,
+      0.97466,
+      1.17577,
+      1.50145,
+      2.2531,
+      3.21687
+     ],
+     "psnr": [
+      26.8202,
+      27.7615,
+      28.2761,
+      28.4911,
+      28.6438,
+      28.7453,
+      28.9276,
+      29.1116,
+      29.3638,
+      29.5323
+     ],
+     "ssim": [
+      0.75035,
+      0.81524,
+      0.84053,
+      0.85354,
+      0.86212,
+      0.86837,
+      0.87654,
+      0.88514,
+      0.89644,
+      0.9042
+     ],
+     "bd_rate_percent": 267.507,
+     "bd_psnr_db": -6.2872
+    }
+   ]
+  },
+  "transforms": [
+   {
+    "transform": "DCT",
+    "epsilon": 0.0,
+    "mse": 0.0,
+    "cg": 8.82591,
+    "eta": 93.9912
+   },
+   {
+    "transform": "processor, paper",
+    "epsilon": 0.00583161,
+    "mse": 4.40963e-05,
+    "cg": 8.82077,
+    "eta": 93.6624
+   },
+   {
+    "transform": "processor, fine",
+    "epsilon": 2.06569e-08,
+    "mse": 1.61696e-10,
+    "cg": 8.82591,
+    "eta": 93.9915
+   },
+   {
+    "transform": "HEVC",
+    "epsilon": 0.00196076,
+    "mse": 8.66548e-06,
+    "cg": 8.82478,
+    "eta": 93.8236
+   },
+   {
+    "transform": "LO",
+    "epsilon": 0.869526,
+    "mse": 0.00605816,
+    "cg": 8.39022,
+    "eta": 88.7023
+   },
+   {
+    "transform": "RDCT",
+    "epsilon": 1.79447,
+    "mse": 0.0098002,
+    "cg": 8.18266,
+    "eta": 87.4297
+   },
+   {
+    "transform": "MRDCT",
+    "epsilon": 8.65924,
+    "mse": 0.0593891,
+    "cg": 7.33261,
+    "eta": 80.8969
+   },
+   {
+    "transform": "BAS-2008",
+    "epsilon": 5.92936,
+    "mse": 0.0237826,
+    "cg": 8.11937,
+    "eta": 86.8626
+   },
+   {
+    "transform": "SDCT",
+    "epsilon": 3.31583,
+    "mse": 0.0207293,
+    "cg": 6.28188,
+    "eta": 82.619
+   }
+  ],
+  "ecg": {
+   "samples": 108000,
+   "beats": 502,
+   "rows": [
+    {
+     "dct": "double precision",
+     "step": 1,
+     "bits_per_sample": 2.8979,
+     "compression": 2.76,
+     "prdn_percent": 1.357,
+     "beats_found": 502
+    },
+    {
+     "dct": "double precision",
+     "step": 2,
+     "bits_per_sample": 1.9859,
+     "compression": 4.03,
+     "prdn_percent": 2.416,
+     "beats_found": 502
+    },
+    {
+     "dct": "double precision",
+     "step": 4,
+     "bits_per_sample": 1.3386,
+     "compression": 5.98,
+     "prdn_percent": 4.001,
+     "beats_found": 501
+    },
+    {
+     "dct": "double precision",
+     "step": 8,
+     "bits_per_sample": 0.9074,
+     "compression": 8.82,
+     "prdn_percent": 6.553,
+     "beats_found": 502
+    },
+    {
+     "dct": "double precision",
+     "step": 12,
+     "bits_per_sample": 0.7249,
+     "compression": 11.04,
+     "prdn_percent": 8.741,
+     "beats_found": 501
+    },
+    {
+     "dct": "double precision",
+     "step": 16,
+     "bits_per_sample": 0.6201,
+     "compression": 12.9,
+     "prdn_percent": 10.661,
+     "beats_found": 501
+    },
+    {
+     "dct": "double precision",
+     "step": 24,
+     "bits_per_sample": 0.5061,
+     "compression": 15.81,
+     "prdn_percent": 14.588,
+     "beats_found": 499
+    },
+    {
+     "dct": "double precision",
+     "step": 32,
+     "bits_per_sample": 0.4364,
+     "compression": 18.33,
+     "prdn_percent": 18.55,
+     "beats_found": 499
+    },
+    {
+     "dct": "paper, W = 8",
+     "step": 1,
+     "bits_per_sample": 2.3572,
+     "compression": 3.39,
+     "prdn_percent": 10.292,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 8",
+     "step": 2,
+     "bits_per_sample": 2.3572,
+     "compression": 3.39,
+     "prdn_percent": 8.655,
+     "beats_found": 501
+    },
+    {
+     "dct": "paper, W = 8",
+     "step": 4,
+     "bits_per_sample": 2.0328,
+     "compression": 3.94,
+     "prdn_percent": 11.832,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 8",
+     "step": 8,
+     "bits_per_sample": 1.226,
+     "compression": 6.53,
+     "prdn_percent": 10.793,
+     "beats_found": 501
+    },
+    {
+     "dct": "paper, W = 8",
+     "step": 12,
+     "bits_per_sample": 0.7128,
+     "compression": 11.22,
+     "prdn_percent": 10.093,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 8",
+     "step": 16,
+     "bits_per_sample": 0.6499,
+     "compression": 12.31,
+     "prdn_percent": 11.619,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 8",
+     "step": 24,
+     "bits_per_sample": 0.5002,
+     "compression": 15.99,
+     "prdn_percent": 15.025,
+     "beats_found": 500
+    },
+    {
+     "dct": "paper, W = 8",
+     "step": 32,
+     "bits_per_sample": 0.4389,
+     "compression": 18.23,
+     "prdn_percent": 19.005,
+     "beats_found": 498
+    },
+    {
+     "dct": "paper, W = 10",
+     "step": 1,
+     "bits_per_sample": 2.996,
+     "compression": 2.67,
+     "prdn_percent": 2.422,
+     "beats_found": 501
+    },
+    {
+     "dct": "paper, W = 10",
+     "step": 2,
+     "bits_per_sample": 2.0853,
+     "compression": 3.84,
+     "prdn_percent": 2.909,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 10",
+     "step": 4,
+     "bits_per_sample": 1.383,
+     "compression": 5.78,
+     "prdn_percent": 4.195,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 10",
+     "step": 8,
+     "bits_per_sample": 0.9089,
+     "compression": 8.8,
+     "prdn_percent": 6.612,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 10",
+     "step": 12,
+     "bits_per_sample": 0.7162,
+     "compression": 11.17,
+     "prdn_percent": 8.784,
+     "beats_found": 501
+    },
+    {
+     "dct": "paper, W = 10",
+     "step": 16,
+     "bits_per_sample": 0.6166,
+     "compression": 12.97,
+     "prdn_percent": 10.701,
+     "beats_found": 501
+    },
+    {
+     "dct": "paper, W = 10",
+     "step": 24,
+     "bits_per_sample": 0.5063,
+     "compression": 15.8,
+     "prdn_percent": 14.606,
+     "beats_found": 500
+    },
+    {
+     "dct": "paper, W = 10",
+     "step": 32,
+     "bits_per_sample": 0.4346,
+     "compression": 18.41,
+     "prdn_percent": 18.563,
+     "beats_found": 498
+    },
+    {
+     "dct": "paper, W = 12",
+     "step": 1,
+     "bits_per_sample": 2.9655,
+     "compression": 2.7,
+     "prdn_percent": 1.473,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 12",
+     "step": 2,
+     "bits_per_sample": 1.9851,
+     "compression": 4.03,
+     "prdn_percent": 2.465,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 12",
+     "step": 4,
+     "bits_per_sample": 1.3287,
+     "compression": 6.02,
+     "prdn_percent": 4.029,
+     "beats_found": 501
+    },
+    {
+     "dct": "paper, W = 12",
+     "step": 8,
+     "bits_per_sample": 0.9055,
+     "compression": 8.84,
+     "prdn_percent": 6.566,
+     "beats_found": 502
+    },
+    {
+     "dct": "paper, W = 12",
+     "step": 12,
+     "bits_per_sample": 0.725,
+     "compression": 11.04,
+     "prdn_percent": 8.75,
+     "beats_found": 501
+    },
+    {
+     "dct": "paper, W = 12",
+     "step": 16,
+     "bits_per_sample": 0.6186,
+     "compression": 12.93,
+     "prdn_percent": 10.667,
+     "beats_found": 501
+    },
+    {
+     "dct": "paper, W = 12",
+     "step": 24,
+     "bits_per_sample": 0.5051,
+     "compression": 15.84,
+     "prdn_percent": 14.591,
+     "beats_found": 499
+    },
+    {
+     "dct": "paper, W = 12",
+     "step": 32,
+     "bits_per_sample": 0.4352,
+     "compression": 18.38,
+     "prdn_percent": 18.553,
+     "beats_found": 499
+    }
+   ]
   }
  },
  "accuracy_1d": {
@@ -9849,8 +13221,20 @@
    "detail": "96 frames"
   },
   {
+   "id": "compact:p8_paper_w8",
+   "check": "p8_paper_w8: register-level model of the compact architecture reproduces the committed outputs",
+   "ok": true,
+   "detail": "96 frames"
+  },
+  {
    "id": "vec:p8_paper_w10",
    "check": "p8_paper_w10: bit-accurate model and cycle model reproduce the committed outputs",
+   "ok": true,
+   "detail": "96 frames"
+  },
+  {
+   "id": "compact:p8_paper_w10",
+   "check": "p8_paper_w10: register-level model of the compact architecture reproduces the committed outputs",
    "ok": true,
    "detail": "96 frames"
   },
@@ -9861,8 +13245,20 @@
    "detail": "96 frames"
   },
   {
+   "id": "compact:p8_paper_w12",
+   "check": "p8_paper_w12: register-level model of the compact architecture reproduces the committed outputs",
+   "ok": true,
+   "detail": "96 frames"
+  },
+  {
    "id": "vec:p8_paper_w16",
    "check": "p8_paper_w16: bit-accurate model and cycle model reproduce the committed outputs",
+   "ok": true,
+   "detail": "96 frames"
+  },
+  {
+   "id": "compact:p8_paper_w16",
+   "check": "p8_paper_w16: register-level model of the compact architecture reproduces the committed outputs",
    "ok": true,
    "detail": "96 frames"
   },
@@ -9873,8 +13269,20 @@
    "detail": "96 frames"
   },
   {
+   "id": "compact:p8_fine_w12",
+   "check": "p8_fine_w12: register-level model of the compact architecture reproduces the committed outputs",
+   "ok": true,
+   "detail": "96 frames"
+  },
+  {
    "id": "vec:p8_fine_w16",
    "check": "p8_fine_w16: bit-accurate model and cycle model reproduce the committed outputs",
+   "ok": true,
+   "detail": "96 frames"
+  },
+  {
+   "id": "compact:p8_fine_w16",
+   "check": "p8_fine_w16: register-level model of the compact architecture reproduces the committed outputs",
    "ok": true,
    "detail": "96 frames"
   },
@@ -9903,10 +13311,22 @@
    "detail": "96 frames"
   },
   {
+   "id": "folded:paper",
+   "check": "folded rotation unit, the constants of the paper: coefficients of all outputs equal those of Fig. 6 in rational arithmetic",
+   "ok": true,
+   "detail": "8 outputs"
+  },
+  {
+   "id": "folded:fine",
+   "check": "folded rotation unit, fine constants: coefficients of all outputs equal those of Fig. 6 in rational arithmetic",
+   "ok": true,
+   "detail": "8 outputs"
+  },
+  {
    "id": "emit",
    "check": "generated RTL, HLS and MATLAB constant files equal a fresh run",
    "ok": true,
-   "detail": "4 files"
+   "detail": "7 files"
   }
  ],
  "claims": [
@@ -9914,8 +13334,8 @@
    "id": "C1",
    "basis": "built",
    "claim": "The 8-point pipeline takes one sample per clock in natural order and returns X0 ... X7 in natural order, 19 enabled clocks after x0, frame after frame.",
-   "evidence": "cycle model = bit-accurate model on every 8-point vector set (6 sets, with and without paused input); register plan of 40 W-bit words plus the rotation unit's PA and PB",
-   "reproduce": "pytest python/tests/test_pipeline8.py"
+   "evidence": "cycle model = bit-accurate model on every 8-point vector set (6 sets, with and without paused input), for the register plan of Fig. 5 and for the compact architecture",
+   "reproduce": "pytest python/tests/test_pipeline8.py python/tests/test_compact8.py"
   },
   {
    "id": "C2",
@@ -9990,8 +13410,8 @@
   {
    "id": "C12",
    "basis": "ci",
-   "claim": "The RTL reproduces every streamed vector set (8 sets: 8-point and 8 \u00d7 8 2-D, paused input included) word for word, with the first output on the expected clock.",
-   "evidence": "CI job rtl: Icarus Verilog test benches sim/tb_pdct8_core.v, sim/tb_pdct8_2d.v; Verilator lint",
+   "claim": "The RTL reproduces every streamed vector set (8 sets: 8-point and 8 \u00d7 8 2-D, paused input included) word for word, with the first output on the expected clock, in both architectures and at every pipeline depth.",
+   "evidence": "CI job rtl: Icarus Verilog test benches sim/tb_pdct8_core.v and sim/tb_pdct8_2d.v; the on-chip self-test in sim/tb_pdct8_selftest.v; Verilator lint",
    "reproduce": "python3 scripts/run_rtl.py"
   },
   {
@@ -10010,9 +13430,86 @@
   },
   {
    "id": "C15",
+   "basis": "tool",
+   "claim": "The compact architecture takes 225 LUT and 336 FF at W = 8 with the paper's constants (Yosys, 7-series cells), the pipeline built register for register from Fig. 5 920 and 401; the paper quotes 352 and 440 (Vivado). Both give the same words on the same clocks.",
+   "evidence": "synthesis: 22 netlists simulated against the vector sets, all pass; the rotation unit shrinks from 748 to 122 LUT",
+   "reproduce": "python3 experiments/synthesis.py"
+  },
+  {
+   "id": "C16",
+   "basis": "tool",
+   "claim": "Placed and routed on an Artix-7 XC7A50T-1 the compact core reaches 180 MHz at 19 clocks latency and 284 MHz at 23 (PIPE = 4); the Fig. 5 pipeline 136 MHz. The paper quotes 256 MHz at 51 clocks on the XC7A25T.",
+   "evidence": "place_route: Yosys and nextpnr, median of 5 seeds; PIPE = 4 ranges from 251 to 300 MHz",
+   "reproduce": "python3 experiments/place_route.py"
+  },
+  {
+   "id": "C17",
+   "basis": "built",
+   "claim": "The folded rotation unit computes the same six linear combinations as RSU, rotation and RSD of Fig. 6, for both constant sets, and rounds once like them; so both units agree for every input and every word length.",
+   "evidence": "rational arithmetic on the shift-add chains (pdct.folded.prove): 8 outputs, 2 constant sets",
+   "reproduce": "pytest python/tests/test_compact8.py -k exact"
+  },
+  {
+   "id": "C18",
+   "basis": "tool",
+   "claim": "Every pair of W-bit operands through every output of both rotation units (W = 8, 10, 12): 505,151,402 outputs, 0 mismatches.",
+   "evidence": "rtl_exhaustive: Verilator, 64-bit integer reference written from Figs. 5 and 6",
+   "reproduce": "python3 experiments/rtl_exhaustive.py"
+  },
+  {
+   "id": "C19",
+   "basis": "tool",
+   "claim": "Random stress runs of both architectures side by side: 207,498,822 output words over 148,600,167 clocks with 44,496,397 paused clocks and 7,498 resets, 0 errors; 21,550,848 coefficients of whole photographs, 0 wrong.",
+   "evidence": "rtl_stress, rtl_photos: Verilator against an integer reference that shares no code with the design, and against the bit-accurate model",
+   "reproduce": "python3 experiments/rtl_stress.py; python3 experiments/rtl_photos.py"
+  },
+  {
+   "id": "C20",
+   "basis": "tool",
+   "claim": "The on-chip self-test finds 90.0 to 97.4 % of all stuck-at faults of the gate-level netlist.",
+   "evidence": "fault_coverage: 31,954 faults in 5 configurations, parallel fault simulation",
+   "reproduce": "python3 experiments/fault_coverage.py"
+  },
+  {
+   "id": "C21",
+   "basis": "tool",
+   "claim": "On BSD-100, the data set of Tables 6 and 7, the processor with the paper's constants gives a mean SSIM of 0.837, 0.986, 0.999, 1.000, 1.000 (8 \u00d7 8) and 0.641, 0.946, 0.996, 0.999, 0.999 (16 \u00d7 16) at W = 8, 10, 12, 14, 16; the paper reports 0.746, 0.808, 0.865, 0.911, 0.994 and 0.755, 0.820, 0.876, 0.928, 0.995.",
+   "evidence": "bsd100: 100 pictures, no compression, double-precision inverse DCT",
+   "reproduce": "python3 experiments/bsd100.py"
+  },
+  {
+   "id": "C22",
+   "basis": "tool",
+   "claim": "As the DCT of a standard JPEG encoder the 12-bit processor changes the bit rate at equal PSNR by \u22120.55 % against double precision (\u22120.09 % with the fine constants at W = 16; the HEVC core transform +0.17 %, the rounded DCT +78 %).",
+   "evidence": "jpeg_rd: 24 Kodak pictures, ten quality factors, Bjoentegaard difference, standard decoder",
+   "reproduce": "python3 experiments/jpeg_rd.py"
+  },
+  {
+   "id": "C23",
+   "basis": "tool",
+   "claim": "In SkyWater 130 nm standard cells the compact core takes 4,901 gate equivalents and 57.1 pJ per sample at W = 8, the Fig. 5 pipeline 8,925 and 66.1 pJ.",
+   "evidence": "asic: Yosys, gate-level simulation of a photograph, OpenSTA, 100 MHz, before placement",
+   "reproduce": "python3 experiments/asic.py"
+  },
+  {
+   "id": "C24",
+   "basis": "ci",
+   "claim": "The AXI4-Stream wrapper passes one beat per clock in and out, also from packet to packet, pushes the last coefficients of a packet out by itself and loses no word under back-pressure; it adds 43 LUT to the 8-point core at W = 12.",
+   "evidence": "CI job rtl: sim/tb_pdct_axis.v (golden vectors, random stalls on both sides, short packets, a reset inside a packet; protocol checks in every clock)",
+   "reproduce": "python3 scripts/run_rtl.py"
+  },
+  {
+   "id": "C25",
+   "basis": "ci",
+   "claim": "The bitstream of the iCEBreaker example (iCE40 UP5K, open tools) contains a working processor: its logic, decoded from the finished bitstream, returns the signature BF040433 of the bit-accurate model in simulation.",
+   "evidence": "CI job board: Yosys, nextpnr-ice40, icepack, icebox_vlog, Icarus Verilog; not run on a physical board yet",
+   "reproduce": "make -C examples/icebreaker all bitsim"
+  },
+  {
+   "id": "C26",
    "basis": "pending",
-   "claim": "LUT, FF, clock frequency and power of this repository's RTL on the same device.",
-   "evidence": "not synthesised here; scripts/vivado_synth.tcl and artifact/data/fpga_measured.template.json",
+   "claim": "LUT, FF, clock frequency and power of this repository's RTL with Vivado on the device of the paper.",
+   "evidence": "scripts/vivado_synth.tcl writes the reports and fpga_measured.json",
    "reproduce": "vivado -mode batch -source scripts/vivado_synth.tcl"
   }
  ]

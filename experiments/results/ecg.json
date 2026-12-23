@@ -1,0 +1,410 @@
+{
+ "experiment": "ecg",
+ "command": "python3 experiments/ecg.py",
+ "dataset": "MIT-BIH record 208, 5 min, 360 Hz, 8 bits",
+ "samples": 108000,
+ "beats": 502,
+ "lsb": 5.75,
+ "rows": [
+  {
+   "dct": "double precision",
+   "step": 1,
+   "bits_per_sample": 2.8979,
+   "compression": 2.76,
+   "prdn_percent": 1.357,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "double precision",
+   "step": 2,
+   "bits_per_sample": 1.9859,
+   "compression": 4.03,
+   "prdn_percent": 2.416,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "double precision",
+   "step": 4,
+   "bits_per_sample": 1.3386,
+   "compression": 5.98,
+   "prdn_percent": 4.001,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 0
+  },
+  {
+   "dct": "double precision",
+   "step": 8,
+   "bits_per_sample": 0.9074,
+   "compression": 8.82,
+   "prdn_percent": 6.553,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "double precision",
+   "step": 12,
+   "bits_per_sample": 0.7249,
+   "compression": 11.04,
+   "prdn_percent": 8.741,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 0
+  },
+  {
+   "dct": "double precision",
+   "step": 16,
+   "bits_per_sample": 0.6201,
+   "compression": 12.9,
+   "prdn_percent": 10.661,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 1
+  },
+  {
+   "dct": "double precision",
+   "step": 24,
+   "bits_per_sample": 0.5061,
+   "compression": 15.81,
+   "prdn_percent": 14.588,
+   "beats_found": 499,
+   "beats_missed": 3,
+   "beats_extra": 2
+  },
+  {
+   "dct": "double precision",
+   "step": 32,
+   "bits_per_sample": 0.4364,
+   "compression": 18.33,
+   "prdn_percent": 18.55,
+   "beats_found": 499,
+   "beats_missed": 3,
+   "beats_extra": 4
+  },
+  {
+   "dct": "paper, W = 8",
+   "step": 1,
+   "bits_per_sample": 2.3572,
+   "compression": 3.39,
+   "prdn_percent": 10.292,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 8",
+   "step": 2,
+   "bits_per_sample": 2.3572,
+   "compression": 3.39,
+   "prdn_percent": 8.655,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 1
+  },
+  {
+   "dct": "paper, W = 8",
+   "step": 4,
+   "bits_per_sample": 2.0328,
+   "compression": 3.94,
+   "prdn_percent": 11.832,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 8",
+   "step": 8,
+   "bits_per_sample": 1.226,
+   "compression": 6.53,
+   "prdn_percent": 10.793,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 1
+  },
+  {
+   "dct": "paper, W = 8",
+   "step": 12,
+   "bits_per_sample": 0.7128,
+   "compression": 11.22,
+   "prdn_percent": 10.093,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 8",
+   "step": 16,
+   "bits_per_sample": 0.6499,
+   "compression": 12.31,
+   "prdn_percent": 11.619,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 1
+  },
+  {
+   "dct": "paper, W = 8",
+   "step": 24,
+   "bits_per_sample": 0.5002,
+   "compression": 15.99,
+   "prdn_percent": 15.025,
+   "beats_found": 500,
+   "beats_missed": 2,
+   "beats_extra": 2
+  },
+  {
+   "dct": "paper, W = 8",
+   "step": 32,
+   "bits_per_sample": 0.4389,
+   "compression": 18.23,
+   "prdn_percent": 19.005,
+   "beats_found": 498,
+   "beats_missed": 4,
+   "beats_extra": 6
+  },
+  {
+   "dct": "paper, W = 10",
+   "step": 1,
+   "bits_per_sample": 2.996,
+   "compression": 2.67,
+   "prdn_percent": 2.422,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 1
+  },
+  {
+   "dct": "paper, W = 10",
+   "step": 2,
+   "bits_per_sample": 2.0853,
+   "compression": 3.84,
+   "prdn_percent": 2.909,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 10",
+   "step": 4,
+   "bits_per_sample": 1.383,
+   "compression": 5.78,
+   "prdn_percent": 4.195,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 10",
+   "step": 8,
+   "bits_per_sample": 0.9089,
+   "compression": 8.8,
+   "prdn_percent": 6.612,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 10",
+   "step": 12,
+   "bits_per_sample": 0.7162,
+   "compression": 11.17,
+   "prdn_percent": 8.784,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 10",
+   "step": 16,
+   "bits_per_sample": 0.6166,
+   "compression": 12.97,
+   "prdn_percent": 10.701,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 1
+  },
+  {
+   "dct": "paper, W = 10",
+   "step": 24,
+   "bits_per_sample": 0.5063,
+   "compression": 15.8,
+   "prdn_percent": 14.606,
+   "beats_found": 500,
+   "beats_missed": 2,
+   "beats_extra": 2
+  },
+  {
+   "dct": "paper, W = 10",
+   "step": 32,
+   "bits_per_sample": 0.4346,
+   "compression": 18.41,
+   "prdn_percent": 18.563,
+   "beats_found": 498,
+   "beats_missed": 4,
+   "beats_extra": 3
+  },
+  {
+   "dct": "paper, W = 12",
+   "step": 1,
+   "bits_per_sample": 2.9655,
+   "compression": 2.7,
+   "prdn_percent": 1.473,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 12",
+   "step": 2,
+   "bits_per_sample": 1.9851,
+   "compression": 4.03,
+   "prdn_percent": 2.465,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 12",
+   "step": 4,
+   "bits_per_sample": 1.3287,
+   "compression": 6.02,
+   "prdn_percent": 4.029,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 12",
+   "step": 8,
+   "bits_per_sample": 0.9055,
+   "compression": 8.84,
+   "prdn_percent": 6.566,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 12",
+   "step": 12,
+   "bits_per_sample": 0.725,
+   "compression": 11.04,
+   "prdn_percent": 8.75,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 0
+  },
+  {
+   "dct": "paper, W = 12",
+   "step": 16,
+   "bits_per_sample": 0.6186,
+   "compression": 12.93,
+   "prdn_percent": 10.667,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 1
+  },
+  {
+   "dct": "paper, W = 12",
+   "step": 24,
+   "bits_per_sample": 0.5051,
+   "compression": 15.84,
+   "prdn_percent": 14.591,
+   "beats_found": 499,
+   "beats_missed": 3,
+   "beats_extra": 2
+  },
+  {
+   "dct": "paper, W = 12",
+   "step": 32,
+   "bits_per_sample": 0.4352,
+   "compression": 18.38,
+   "prdn_percent": 18.553,
+   "beats_found": 499,
+   "beats_missed": 3,
+   "beats_extra": 4
+  },
+  {
+   "dct": "fine, W = 12",
+   "step": 1,
+   "bits_per_sample": 2.9748,
+   "compression": 2.69,
+   "prdn_percent": 1.392,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "fine, W = 12",
+   "step": 2,
+   "bits_per_sample": 2.0054,
+   "compression": 3.99,
+   "prdn_percent": 2.424,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "fine, W = 12",
+   "step": 4,
+   "bits_per_sample": 1.3377,
+   "compression": 5.98,
+   "prdn_percent": 4.003,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 0
+  },
+  {
+   "dct": "fine, W = 12",
+   "step": 8,
+   "bits_per_sample": 0.9096,
+   "compression": 8.8,
+   "prdn_percent": 6.554,
+   "beats_found": 502,
+   "beats_missed": 0,
+   "beats_extra": 0
+  },
+  {
+   "dct": "fine, W = 12",
+   "step": 12,
+   "bits_per_sample": 0.7269,
+   "compression": 11.01,
+   "prdn_percent": 8.742,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 0
+  },
+  {
+   "dct": "fine, W = 12",
+   "step": 16,
+   "bits_per_sample": 0.6199,
+   "compression": 12.91,
+   "prdn_percent": 10.661,
+   "beats_found": 501,
+   "beats_missed": 1,
+   "beats_extra": 1
+  },
+  {
+   "dct": "fine, W = 12",
+   "step": 24,
+   "bits_per_sample": 0.5064,
+   "compression": 15.8,
+   "prdn_percent": 14.588,
+   "beats_found": 499,
+   "beats_missed": 3,
+   "beats_extra": 2
+  },
+  {
+   "dct": "fine, W = 12",
+   "step": 32,
+   "bits_per_sample": 0.4362,
+   "compression": 18.34,
+   "prdn_percent": 18.55,
+   "beats_found": 499,
+   "beats_missed": 3,
+   "beats_extra": 4
+  }
+ ]
+}

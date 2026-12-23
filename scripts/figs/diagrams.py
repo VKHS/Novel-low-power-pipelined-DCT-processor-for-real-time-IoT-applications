@@ -501,48 +501,59 @@ def dct16(out, ev) -> None:
 
 # ------------------------------------------------------------------ verification flow
 def verification(out, ev) -> None:
-    fig, ax = S.canvas(17.0, 7.2, scale=0.84)
-    vec = ev["vectors"]["sets"]
+    fig, ax = S.canvas(17.0, 7.4, scale=0.84)
+    vec, X = ev["vectors"]["sets"], ev["experiments"]
     n_stream = sum(1 for e in vec.values() if e["kind"] in ("dct8", "dct2d8"))
     words = sum(e.get("outputs", e["frames"] * e["n"]) for e in vec.values())
     # centre: vectors
-    S.box(ax, 6.6, 2.7, 3.8, 1.9, "", fill=S.MEM_FILL, edge=S.MEM_EDGE, lw=1.3, radius=0.1)
-    S.label(ax, 8.5, 4.2, "golden vectors", fs=10, color=S.INK, bold=True)
-    S.label(ax, 8.5, 3.78, f"{len(vec)} sets, {words:,} output words", fs=7.8, color=S.INK)
-    S.label(ax, 8.5, 3.45, f"{n_stream} streamed with input pauses", fs=7.4, color=S.INK2)
-    S.label(ax, 8.5, 3.12, "in.txt, out.txt, stim.hex, expect.hex", fs=7.2, color=S.INK2)
-    S.label(ax, 8.5, 2.85, "manifest.json: first output clock", fs=7.2, color=S.INK2)
+    S.box(ax, 6.6, 3.2, 3.8, 1.9, "", fill=S.MEM_FILL, edge=S.MEM_EDGE, lw=1.3, radius=0.1)
+    S.label(ax, 8.5, 4.7, "golden vectors", fs=10, color=S.INK, bold=True)
+    S.label(ax, 8.5, 4.28, f"{len(vec)} sets, {words:,} output words", fs=7.8, color=S.INK)
+    S.label(ax, 8.5, 3.95, f"{n_stream} streamed with input pauses", fs=7.4, color=S.INK2)
+    S.label(ax, 8.5, 3.62, "in.txt, out.txt, stim.hex, expect.hex", fs=7.2, color=S.INK2)
+    S.label(ax, 8.5, 3.35, "manifest.json: first output clock", fs=7.2, color=S.INK2)
+    S.label(ax, 8.5, 5.62, "faults injected into the models\nmust make vector sets fail", fs=7.4, color=S.INK2)
     # generators
-    S.box(ax, 0.3, 4.9, 4.4, 1.5, "", fill=S.BF_FILL, edge=S.BF_EDGE, lw=1.1, radius=0.08)
-    S.label(ax, 2.5, 6.05, "Python bit-accurate models", fs=8.6, color=S.INK, bold=True)
-    S.label(ax, 2.5, 5.65, "core8, core16, dct2d", fs=7.4, color=S.INK2)
-    S.label(ax, 2.5, 5.3, "write the vectors (pdct.vectors)", fs=7.4, color=S.INK2)
-    S.box(ax, 0.3, 0.9, 4.4, 1.5, "", fill=S.BF_FILL, edge=S.BF_EDGE, lw=1.1, radius=0.08)
-    S.label(ax, 2.5, 2.05, "Python cycle-accurate models", fs=8.6, color=S.INK, bold=True)
-    S.label(ax, 2.5, 1.65, "pipeline8, pipeline2d: every register", fs=7.4, color=S.INK2)
-    S.label(ax, 2.5, 1.3, "equal to the bit-accurate models", fs=7.4, color=S.INK2)
-    wire(ax, [(4.7, 5.65), (5.6, 5.65), (5.6, 4.2), (6.6, 4.2)], color=S.BF_EDGE, lw=1.3)
-    wire(ax, [(4.7, 1.65), (5.6, 1.65), (5.6, 3.1), (6.6, 3.1)], color=S.BF_EDGE, lw=1.3, ls=(0, (4, 2)))
-    S.box(ax, 0.3, 3.0, 4.4, 1.3, "", fill=S.HL_FILL, edge=S.HL_EDGE, lw=1.1, radius=0.08)
-    S.label(ax, 2.5, 3.95, "generated constants (pdct.emit)", fs=8.2, color=S.INK, bold=True)
-    S.label(ax, 2.5, 3.55, "pdct_rot.v, pdct_ss2.v, pdct_consts.h,", fs=7.2, color=S.INK2)
-    S.label(ax, 2.5, 3.25, "pdct_consts.m: one source of every constant", fs=7.2, color=S.INK2)
+    S.box(ax, 0.3, 5.3, 4.4, 1.5, "", fill=S.BF_FILL, edge=S.BF_EDGE, lw=1.1, radius=0.08)
+    S.label(ax, 2.5, 6.45, "Python bit-accurate models", fs=8.6, color=S.INK, bold=True)
+    S.label(ax, 2.5, 6.05, "core8, core16, dct2d", fs=7.4, color=S.INK2)
+    S.label(ax, 2.5, 5.7, "write the vectors (pdct.vectors)", fs=7.4, color=S.INK2)
+    S.box(ax, 0.3, 0.9, 4.4, 1.65, "", fill=S.BF_FILL, edge=S.BF_EDGE, lw=1.1, radius=0.08)
+    S.label(ax, 2.5, 2.22, "Python cycle-accurate models", fs=8.6, color=S.INK, bold=True)
+    S.label(ax, 2.5, 1.85, "pipeline8 (Fig. 5), compact8, pipeline2d:", fs=7.4, color=S.INK2)
+    S.label(ax, 2.5, 1.55, "every register, clock by clock;", fs=7.4, color=S.INK2)
+    S.label(ax, 2.5, 1.25, "equal to the bit-accurate models", fs=7.4, color=S.INK2)
+    wire(ax, [(4.7, 6.05), (5.6, 6.05), (5.6, 4.7), (6.6, 4.7)], color=S.BF_EDGE, lw=1.3)
+    wire(ax, [(4.7, 1.9), (5.6, 1.9), (5.6, 3.6), (6.6, 3.6)], color=S.BF_EDGE, lw=1.3, ls=(0, (4, 2)))
+    S.box(ax, 0.3, 3.2, 4.4, 1.45, "", fill=S.HL_FILL, edge=S.HL_EDGE, lw=1.1, radius=0.08)
+    S.label(ax, 2.5, 4.3, "generated files (pdct.emit)", fs=8.2, color=S.INK, bold=True)
+    S.label(ax, 2.5, 3.92, "rotation units, control store and self-test in Verilog,", fs=7.0, color=S.INK2)
+    S.label(ax, 2.5, 3.65, "constants for HLS and MATLAB:", fs=7.0, color=S.INK2)
+    S.label(ax, 2.5, 3.38, "one source of every constant", fs=7.0, color=S.INK2)
+    # tests that go past the vectors
+    st, ex, ph = X["stress"], X["exhaustive"], X["photos"]
+    S.box(ax, 6.6, 0.45, 3.8, 1.75, "", fill=S.MR_FILL, edge=S.MR_EDGE, lw=1.1, radius=0.08)
+    S.label(ax, 8.5, 1.92, "beyond the vectors", fs=8.6, color=S.INK, bold=True)
+    for i, t in enumerate((f"every operand pair: {ex['outputs'] / 1e6:.0f} million outputs", f"random frames, resets: {st['words_compared'] / 1e6:.0f} million words",
+                           f"whole photographs: {ph['coefficients'] / 1e6:.1f} million coefficients", "stuck-at faults, synthesised netlists, bitstream")):
+        S.label(ax, 8.5, 1.58 - 0.29 * i, t, fs=7.0, color=S.INK2)
     # consumers
-    cons = [(6.15, "RTL (Verilog)", "Icarus Verilog test benches,\nword by word and clock by clock;\nVerilator lint", "CI: rtl"),
-            (4.45, "HLS (C++)", "C simulation with the stand-in\nand the official ap_int headers", "CI: hls-csim"),
-            (2.75, "MATLAB", "bit-accurate functions;\nrun_tests.m under Octave", "CI: octave"),
-            (1.05, "results page (JavaScript)", "own model of the pipeline,\nreplays the vectors in the browser", "CI: artifact")]
+    cons = [(6.15, "results page (JavaScript)", "own model of the pipeline,\nreplays the vectors in the browser", "CI: artifact"),
+            (4.6, "HLS (C++)", "C simulation with the stand-in\nand the official ap_int headers", "CI: hls-csim"),
+            (3.05, "MATLAB", "bit-accurate functions;\nrun_tests.m under Octave", "CI: octave"),
+            (1.25, "RTL (Verilog)", "both architectures, every pipeline depth,\nstream wrapper, self-test: word by word and\nclock by clock in Icarus Verilog; Verilator lint", "CI: rtl, board, integration")]
     for y, title, sub, job in cons:
-        S.box(ax, 12.3, y - 0.65, 4.4, 1.3, "", fill=S.IO_FILL, edge=S.INK2, lw=1.0, radius=0.08)
-        S.label(ax, 12.5, y + 0.38, title, fs=8.4, color=S.INK, bold=True, ha="left")
-        S.label(ax, 12.5, y - 0.12, sub, fs=7.0, color=S.INK2, ha="left")
-        S.label(ax, 16.55, y + 0.38, job, fs=6.8, color=S.MEM_EDGE, ha="right")
-        wire(ax, [(10.4, 3.65), (11.3, 3.65), (11.3, y), (12.3, y)], color=S.MEM_EDGE, lw=1.2)
-    S.label(ax, 8.5, 1.75, "faults injected into the models\nmust make vector sets fail", fs=7.4, color=S.INK2)
-    wire(ax, [(4.7, 3.3), (5.3, 3.3), (5.3, 2.35), (11.75, 2.35), (11.75, 5.8), (12.3, 5.8)], color=S.HL_EDGE, lw=1.1)
-    wire(ax, [(11.75, 4.1), (12.3, 4.1)], color=S.HL_EDGE, lw=1.1)
-    wire(ax, [(11.75, 2.4), (12.3, 2.4)], color=S.HL_EDGE, lw=1.1)
-    S.label(ax, 9.6, 2.48, "constants", fs=6.8, color=S.HL_EDGE)
-    S.label(ax, 8.5, 0.55, "python3 scripts/make_artifact.py --check recomputes every number of the results page", fs=7.4, color=S.INK)
-    ax.set_ylim(0.2, 6.9)
+        h = 1.6 if y < 2 else 1.3
+        S.box(ax, 12.3, y - h / 2, 4.4, h, "", fill=S.IO_FILL, edge=S.INK2, lw=1.0, radius=0.08)
+        S.label(ax, 12.5, y + h / 2 - 0.27, title, fs=8.4, color=S.INK, bold=True, ha="left")
+        S.label(ax, 12.5, y - (0.2 if h > 1.3 else 0.12), sub, fs=7.0, color=S.INK2, ha="left")
+        S.label(ax, 16.55, y + h / 2 - 0.27, job, fs=6.8, color=S.MEM_EDGE, ha="right")
+        ye = 1.65 if y < 2 else y
+        wire(ax, [(10.4, 4.15), (11.3, 4.15), (11.3, ye), (12.3, ye)], color=S.MEM_EDGE, lw=1.2)
+    wire(ax, [(10.4, 0.85), (12.3, 0.85)], color=S.MR_EDGE, lw=1.2)
+    wire(ax, [(4.7, 3.45), (5.2, 3.45), (5.2, 2.7), (11.75, 2.7), (11.75, 4.25), (12.3, 4.25)], color=S.HL_EDGE, lw=1.1)
+    wire(ax, [(11.75, 2.7), (12.3, 2.7)], color=S.HL_EDGE, lw=1.1)
+    wire(ax, [(11.75, 2.7), (11.75, 1.3), (12.3, 1.3)], color=S.HL_EDGE, lw=1.1)
+    S.label(ax, 8.5, 2.84, "generated files", fs=6.8, color=S.HL_EDGE)
+    ax.set_ylim(0.3, 7.0)
     S.save(fig, out)
