@@ -1,0 +1,27 @@
+name: It ran on my board
+description: Result of the on-chip self-test, or synthesis numbers from another tool or device
+title: "Board: "
+labels: [hardware]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board and device
+      placeholder: "iCEBreaker 1.0e, iCE40UP5K"
+    validations: {required: true}
+  - type: dropdown
+    id: led
+    attributes:
+      label: Self-test
+      options: ["green LED: passed", "red LED: failed", "no LED, no text", "not run, only synthesis"]
+    validations: {required: true}
+  - type: textarea
+    id: uart
+    attributes:
+      label: Text on the UART, or the reports of the tool
+      placeholder: "PDCT BF040433 PASS"
+      render: text
+  - type: input
+    id: tools
+    attributes:
+      label: Tools and versions, clock frequency

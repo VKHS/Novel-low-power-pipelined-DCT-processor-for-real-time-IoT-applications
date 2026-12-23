@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   python:
     runs-on: ubuntu-24.04
@@ -15,7 +19,7 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -e "python[test]"
-      - name: Unit tests, ranges, cycle models, generated files and vectors up to date, build record fresh
+      - name: Unit tests, ranges, cycle models of both architectures, generated files, vectors, reports and build record up to date
         run: pytest -q python/tests
       - name: Command line
         run: python -m pdct info
@@ -52,8 +56,10 @@ jobs:
           pip install -e python
       - name: Results page - every number equals a fresh run
         run: python scripts/make_artifact.py --check
-      - name: Results report - docs/results.md equals the build record
-        run: python scripts/report.py | diff - docs/results.md
+      - name: Reports - docs/results.md and docs/evaluation.md equal the stored data
+        run: |
+          python scripts/report.py | diff - docs/results.md
+          python scripts/report_evaluation.py | diff - docs/evaluation.md
       - name: Results page - JavaScript checks against the vectors
         run: node artifact/tests/selfcheck.js artifact/index.html
       - name: Results page - every in-browser check passes (headless Chrome)
@@ -69,12 +75,62 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Icarus Verilog and Verilator
         run: sudo apt-get update && sudo apt-get install -y iverilog verilator
-      - name: Lint (Verilator)
-        run: |
-          verilator --lint-only -Wall -Wno-fatal -Irtl rtl/*.v --top-module pdct8_core
-          verilator --lint-only -Wall -Wno-fatal -Irtl rtl/*.v --top-module pdct8_2d
-      - name: Simulate every streamed vector set
+      - name: Lint every top module and parameter set, warnings are errors (Verilator)
+        run: python3 scripts/lint_rtl.py
+      - name: Every streamed vector set through both architectures, stream wrapper, on-chip self-test (Icarus Verilog)
         run: python3 scripts/run_rtl.py
+
+  demos:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y iverilog verilator yosys nextpnr-ice40
+          pip install -e "python[test,figures]"
+      - name: Quick smoke test
+        run: bash scripts/smoke_test.sh quick
+      - name: Eight self-checking demos
+        run: python demo/run_all.py
+      - name: Short versions of the experiments
+        run: python experiments/run_all.py --quick -v
+
+  board:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Yosys, nextpnr, icestorm and Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y yosys nextpnr-ice40 fpga-icestorm iverilog
+      - name: iCEBreaker example - bitstream, simulation of the design and of the finished bitstream
+        run: make -C examples/icebreaker all sim bitsim
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icebreaker-bitstream
+          path: build/icebreaker/pdct.bin
+
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y iverilog verilator
+          pip install -e "python[test,figures]" cocotb fusesoc nbclient nbformat ipykernel
+      - name: cocotb - the Verilog against the Python model
+        run: pytest -q examples/cocotb
+      - name: FuseSoC - the core description
+        run: |
+          mkdir /tmp/fs && cd /tmp/fs
+          fusesoc --cores-root "$GITHUB_WORKSPACE" run --target=sim vkhs:dsp:pdct | tee sim.log && grep -q "^PASS" sim.log
+          fusesoc --cores-root "$GITHUB_WORKSPACE" run --target=lint vkhs:dsp:pdct --TWOD 1 --W 16 --MODE 1
+      - name: Notebook - every cell runs
+        run: python scripts/run_notebook.py notebooks/quick_tour.ipynb
 
   hls-csim:
     runs-on: ubuntu-24.04

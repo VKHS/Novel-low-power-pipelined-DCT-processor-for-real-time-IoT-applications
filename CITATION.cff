@@ -7,6 +7,15 @@ authors:
     orcid: "https://orcid.org/0000-0003-4870-2768"
 repository-code: "https://github.com/VKHS/Novel-low-power-pipelined-DCT-processor-for-real-time-IoT-applications"
 license: MIT
+version: 2.0.0
+date-released: "2026-12-23"
+keywords:
+  - discrete cosine transform
+  - FPGA
+  - Verilog
+  - low power
+  - image compression
+  - Internet of Things
 preferred-citation:
   type: article
   title: "Novel low-power pipelined DCT processor for real-time IoT applications"

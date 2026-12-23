@@ -1,0 +1,13 @@
+name: Question or idea
+description: How something works, how to use it in your design, what is missing
+labels: [question]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Your question or idea
+    validations: {required: true}
+  - type: input
+    id: use
+    attributes:
+      label: What do you want to build with it?

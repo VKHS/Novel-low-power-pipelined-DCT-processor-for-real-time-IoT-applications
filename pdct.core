@@ -1,0 +1,75 @@
+CAPI=2:
+name: vkhs:dsp:pdct:2.0.0
+description: Multiplier-free pipelined DCT processor (8-point and 8x8), one sample per clock
+
+filesets:
+  rtl:
+    files:
+      - rtl/pdct_add.v
+      - rtl/pdct_rot.v
+      - rtl/pdct_rotf.v
+      - rtl/pdct_ss2.v
+      - rtl/pdct8_stage1.v
+      - rtl/pdct8_stage2.v
+      - rtl/pdct8_stage3.v
+      - rtl/pdct8_stage4.v
+      - rtl/pdct8c_ctrl.v
+      - rtl/pdct8_compact.v
+      - rtl/pdct8_core.v
+      - rtl/pdct8_2d.v
+      - rtl/pdct8_selftest.v
+      - rtl/axis/pdct_axis.v
+    file_type: verilogSource-2005
+  tb_selftest:
+    files: [sim/tb_pdct8_selftest.v]
+    file_type: verilogSource-2005
+  icebreaker:
+    files:
+      - examples/icebreaker/top.v: {file_type: verilogSource-2005}
+      - examples/icebreaker/icebreaker.pcf: {file_type: PCF}
+
+parameters:
+  W:        {datatype: int, default: 12, paramtype: vlogparam, description: word length (8 ... 16)}
+  MODE:     {datatype: int, default: 0, paramtype: vlogparam, description: "constants: 0 of the paper, 1 fine"}
+  ARCH:     {datatype: int, default: 1, paramtype: vlogparam, description: "1 compact architecture, 0 pipeline of Fig. 5"}
+  PIPE:     {datatype: int, default: 0, paramtype: vlogparam, description: "extra register levels (0 ... 4)"}
+  TWOD:     {datatype: int, default: 0, paramtype: vlogparam, description: "0: 8-point, 1: 8x8 blocks"}
+  UNSIGNED: {datatype: int, default: 0, paramtype: vlogparam, description: "1: samples 0 ... 255, 128 is subtracted"}
+
+targets:
+  default:
+    description: Files and parameters for a design that depends on this core
+    filesets: [rtl]
+    toplevel: pdct_axis
+    parameters: [TWOD, W, MODE, ARCH, PIPE, UNSIGNED]
+
+  sim:
+    description: On-chip self-test in Icarus Verilog
+    flow: sim
+    flow_options:
+      tool: icarus
+      iverilog_options: [-g2005]
+    filesets: [rtl, tb_selftest]
+    toplevel: tb_pdct8_selftest
+    parameters: [W=8, MODE, ARCH, PIPE]
+
+  lint:
+    description: Verilator lint of the AXI4-Stream top
+    flow: lint
+    flow_options:
+      tool: verilator
+      verilator_options: [-Wall, -Wno-DECLFILENAME, -Wno-WIDTHEXPAND, -Wno-UNUSEDSIGNAL]
+    filesets: [rtl]
+    toplevel: pdct_axis
+    parameters: [TWOD, W, MODE, ARCH, PIPE, UNSIGNED]
+
+  icebreaker:
+    description: Self-test on the iCEBreaker board, bitstream with Yosys, nextpnr and icestorm
+    flow: icestorm
+    flow_options:
+      arch: ice40
+      nextpnr_options: [--up5k, --package, sg48, --freq, 12]
+      icepack_options: []
+    filesets: [rtl, icebreaker]
+    toplevel: top
+    parameters: [W=8, MODE, ARCH, PIPE]

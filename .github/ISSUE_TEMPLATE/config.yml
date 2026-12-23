@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The paper
+    url: https://doi.org/10.1007/s11554-023-01304-9
+    about: Novel low-power pipelined DCT processor for real-time IoT applications, Journal of Real-Time Image Processing, 2023

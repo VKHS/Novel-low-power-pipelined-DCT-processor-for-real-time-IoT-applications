@@ -1,0 +1,21 @@
+name: Something is wrong
+description: A wrong word, a failing check, a tool that does not accept the code, a mistake in the text
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The command you ran and its output help most.
+      render: text
+    validations: {required: true}
+  - type: input
+    id: config
+    attributes:
+      label: Configuration
+      placeholder: "W = 12, MODE = 0, ARCH = 1, PIPE = 4; Vivado 2024.1; commit abc1234"
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Samples or files that show it
+      description: Eight input samples are often enough.

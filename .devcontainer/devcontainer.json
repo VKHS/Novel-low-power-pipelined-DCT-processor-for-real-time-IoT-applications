@@ -1,0 +1,12 @@
+{
+  "name": "Pipelined DCT processor",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" },
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends g++ make iverilog verilator yosys nextpnr-ice40 fpga-icestorm libhdf5-dev && pip install -e 'python[test,figures,models]' cocotb",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python", "ms-toolsai.jupyter", "mshr-h.veriloghdl"] }
+  }
+}
