@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the figures in figures/ from the models in python/pdct and the results in
-artifact/data/evidence.json and experiments/results (the moving picture: scripts/make_hero.py).
+artifact/data/evidence.json and experiments/results (the moving pictures: scripts/make_hero.py and
+scripts/make_animations.py).
 
     python3 scripts/make_figures.py              # all figures
     python3 scripts/make_figures.py sfg timing   # selected figures
@@ -161,6 +162,31 @@ def _effective(path):
 def _ver(path):
     from figs import diagrams
     diagrams.verification(path, evidence())
+
+
+@register("words", "word_map.svg")
+def _words(path):
+    from figs import flow8
+    from make_animations import FRAMES
+    flow8.word_map(FRAMES[0], path)
+
+
+@register("fpga_floorplan", "fpga_floorplan.svg")
+def _fpga_floorplan(path):
+    from figs import fpga
+    fpga.floorplan(path)
+
+
+@register("fpga_budget", "fpga_budget.png")
+def _fpga_budget(path):
+    from figs import fpga
+    fpga.budget(path)
+
+
+@register("fpga_adder_bit", "fpga_adder_bit.png")
+def _fpga_adder(path):
+    from figs import fpga
+    fpga.adder_bit(path)
 
 
 def main(argv) -> int:
