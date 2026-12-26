@@ -1,0 +1,12 @@
+## Arty A7-35T and A7-100T; pin names of Digilent's master constraint file
+set_property LOC E3 [get_ports CLK100MHZ]
+set_property IOSTANDARD LVCMOS33 [get_ports CLK100MHZ]
+set_property LOC C2 [get_ports ck_rst]
+set_property IOSTANDARD LVCMOS33 [get_ports ck_rst]
+set_property LOC F6 [get_ports led0_g]
+set_property IOSTANDARD LVCMOS33 [get_ports led0_g]
+set_property LOC G6 [get_ports led0_r]
+set_property IOSTANDARD LVCMOS33 [get_ports led0_r]
+set_property LOC D10 [get_ports uart_rxd_out]
+set_property IOSTANDARD LVCMOS33 [get_ports uart_rxd_out]
+create_clock -name sys_clk -period 10.000 [get_ports CLK100MHZ]

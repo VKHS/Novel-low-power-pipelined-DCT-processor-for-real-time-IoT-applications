@@ -6,11 +6,12 @@
     "2. Copy build/vivado_pdct8_core_w8_m0_a1_p<PIPE>/fpga_measured.json to artifact/data/fpga_measured.json.  The script takes the values from the reports next to it:",
     "     lut       utilization.rpt, row 'Slice LUTs', column Used",
     "     ff        utilization.rpt, row 'Slice Registers', column Used",
+    "     slices    utilization.rpt, row 'Slice', column Used (for docs/fpga.md)",
     "     dsp       utilization.rpt, row 'DSPs', column Used",
     "     fmax_mhz  1000 / (clock period in ns - worst negative slack in ns)",
     "     power_mw  power.rpt, 'Total On-Chip Power (W)' times 1000 (default switching activity)",
     "   If a value is null, fill it in by hand from the report.",
-    "3. Rebuild the page:  python3 scripts/make_artifact.py --assemble",
+    "3. Rebuild the page:  python3 scripts/make_artifact.py --assemble, and the chapters:  make report",
     "   The build stops with a message if a field is missing, empty or of the wrong kind; the red 'pending' cells of the FPGA table become the measured row.",
     "   The keys that start with an underscore are ignored."
   ],
@@ -20,6 +21,7 @@
   "wl": null,
   "lut": null,
   "ff": null,
+  "slices": null,
   "dsp": null,
   "fmax_mhz": null,
   "power_mw": null

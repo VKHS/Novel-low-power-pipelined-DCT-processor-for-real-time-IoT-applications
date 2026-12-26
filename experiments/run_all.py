@@ -12,8 +12,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ALL = ("rtl_exhaustive", "rtl_stress", "rtl_photos", "fault_coverage", "synthesis", "place_route", "asic",
-       "bsd100", "jpeg_rd", "transforms", "ecg")
+ALL = ("rtl_exhaustive", "rtl_stress", "rtl_photos", "fault_coverage", "synthesis", "place_route", "floorplan",
+       "asic", "bsd100", "jpeg_rd", "transforms", "ecg")
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("names", nargs="*", choices=[*ALL, []], default=[])

@@ -47,6 +47,7 @@ proc field {file pattern} {
 set wns   [get_property SLACK [lindex [get_timing_paths -setup -max_paths 1] 0]]
 set lut   [field $out/utilization.rpt {\|\s*Slice LUTs\*?\s*\|\s*([0-9]+)}]
 set ff    [field $out/utilization.rpt {\|\s*Slice Registers\s*\|\s*([0-9]+)}]
+set slice [field $out/utilization.rpt {\|\s*Slice\s*\|\s*([0-9]+)}]
 set dsp   [field $out/utilization.rpt {\|\s*DSPs\s*\|\s*([0-9]+)}]
 set watts [field $out/power.rpt {Total On-Chip Power \(W\)\s*\|\s*([0-9.]+)}]
 set mw    [expr {$watts eq "null" ? "null" : 1000.0 * $watts}]
@@ -58,6 +59,7 @@ puts $f "  \"config\": \"$top W=$w MODE=$mode ARCH=$arch PIPE=$pipe, $period ns 
 puts $f "  \"wl\": $w,"
 puts $f "  \"lut\": $lut,"
 puts $f "  \"ff\": $ff,"
+puts $f "  \"slices\": $slice,"
 puts $f "  \"dsp\": $dsp,"
 puts $f "  \"fmax_mhz\": [format %.1f [expr {1000.0 / ($period - $wns)}]],"
 puts $f "  \"power_mw\": $mw"

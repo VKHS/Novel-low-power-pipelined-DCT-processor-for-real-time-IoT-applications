@@ -4,7 +4,8 @@
 |---|---|
 | a block with AXI4-Stream ports (Vivado, LiteX, any SoC) | [`rtl/axis/pdct_axis.v`](../rtl/axis/pdct_axis.v), see below |
 | the bare core with a clock enable | [`rtl/pdct8_core.v`](../rtl/pdct8_core.v) (8 points), [`rtl/pdct8_2d.v`](../rtl/pdct8_2d.v) (8 × 8 blocks) |
-| to see it run on a board | [`icebreaker/`](icebreaker): self-test with LEDs and UART, open tools only |
+| to see it run on a board | [`icebreaker/`](icebreaker): self-test with LEDs and UART, open tools only; [`arty_a7/`](arty_a7): the same on an Artix-7, the FPGA family of the paper |
+| constraints, clock limits and the area on an Artix-7 | [`docs/fpga.md`](../docs/fpga.md#8-build-it) |
 | tests written in Python | [`cocotb/`](cocotb): the Verilog against the bit-accurate model, with random stalls |
 | a dependency of a FuseSoC project | `vkhs:dsp:pdct`, see below |
 | C++ for Vitis HLS | [`hls/`](../hls) |
@@ -54,6 +55,6 @@ In your own `.core` file: `depend: ["vkhs:dsp:pdct"]`.
 | word length, constants, architecture, pipeline depth | parameters `W`, `MODE`, `ARCH`, `PIPE` |
 | your own rotation constants | `MODES` in `python/pdct/rotator.py` and a chain in `python/pdct/folded.py`; `prove` tells whether both agree, `python -m pdct emit` writes the Verilog, HLS and MATLAB files, `python -m pdct vectors` new golden vectors |
 | another input width | `B_IN`, `F_IN` of `pdct8_core` |
-| another board | `icebreaker/top.v` needs a clock, two LEDs and a UART pin |
+| another board | `icebreaker/top.v` needs a clock, two LEDs and a UART pin; `arty_a7/top_arty.v` shows how small the wrapper for a new board is |
 
 `bash scripts/smoke_test.sh` tells whether everything still fits together.
