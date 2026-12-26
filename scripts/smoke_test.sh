@@ -4,7 +4,7 @@
 #   bash scripts/smoke_test.sh          the whole chain:
 #       Python tests -> generated files, vectors, reports -> model files (ONNX, HDF5) -> HLS C simulation (g++)
 #       -> RTL simulation (Icarus Verilog) -> lint (Verilator) -> MATLAB/Octave -> results page (Node)
-#       -> demos -> short experiments -> board example (Yosys, nextpnr) -> cocotb
+#       -> demos -> short experiments -> board examples (Yosys, nextpnr) -> cocotb
 # Missing tools are reported and skipped; any failing check makes the script fail.
 set -u
 cd "$(dirname "$0")/.."
@@ -82,6 +82,11 @@ if have yosys && have nextpnr-ice40 && have icepack && have iverilog; then
     run "board example: bitstream, simulation of the design and of the bitstream" make -s -C examples/icebreaker all sim bitsim
 else
     skip+=("board example (Yosys, nextpnr-ice40, icestorm)")
+fi
+if have yosys && have iverilog; then
+    run "board example, Artix-7: simulation of the design and of its netlist" make -s -C examples/arty_a7 sim netsim
+else
+    skip+=("board example, Artix-7 (Yosys, Icarus Verilog)")
 fi
 if have iverilog && "$PY" -c "import cocotb" 2>/dev/null; then
     run "cocotb example" "$PY" -m pytest -q examples/cocotb

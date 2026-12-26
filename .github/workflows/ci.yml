@@ -59,10 +59,15 @@ jobs:
           pip install -e python
       - name: Results page - every number equals a fresh run
         run: python scripts/make_artifact.py --check
-      - name: Reports - docs/results.md and docs/evaluation.md equal the stored data
+      - name: Generated chapters equal the stored data and the models
         run: |
           python scripts/report.py | diff - docs/results.md
           python scripts/report_evaluation.py | diff - docs/evaluation.md
+          python scripts/report_fpga.py | diff - docs/fpga.md
+          python scripts/report_clock.py | diff - docs/clock_by_clock.md
+          python scripts/report_clock.py --csv | diff - docs/clock_by_clock.csv
+      - name: Animations equal a fresh drawing from the cycle-accurate models
+        run: python scripts/make_animations.py --check
       - name: Results page - JavaScript checks against the vectors
         run: node artifact/tests/selfcheck.js artifact/index.html
       - name: Results page - every in-browser check passes (headless Chrome)
@@ -109,6 +114,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y yosys nextpnr-ice40 fpga-icestorm iverilog
       - name: iCEBreaker example - bitstream, simulation of the design and of the finished bitstream
         run: make -C examples/icebreaker all sim bitsim
+      - name: Arty A7 example - simulation of the design and of its netlist of Artix-7 cells
+        run: make -C examples/arty_a7 sim netsim
       - uses: actions/upload-artifact@v7
         with:
           name: icebreaker-bitstream

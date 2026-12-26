@@ -6,7 +6,9 @@ rotation unit and its constants, the 2-D processor, the 16-point processor, and 
 architecture that the RTL uses by default. The Python models in `python/pdct` are the reference; the
 RTL, HLS and MATLAB code reproduce them bit for bit and (RTL, HLS) clock for clock.
 [`docs/results.md`](results.md) lists the accuracy, [`docs/evaluation.md`](evaluation.md) area, clock,
-energy and the tests on public data.
+energy and the tests on public data. Two chapters show the design at work:
+[`docs/clock_by_clock.md`](clock_by_clock.md) follows one frame through every register, and
+[`docs/fpga.md`](fpga.md) shows the processor on the Artix-7.
 
 The RTL holds two architectures with the same words on the same clocks: `ARCH = 0` is the pipeline
 as drawn in Fig. 5 of the paper (sections 4 to 6), `ARCH = 1` the compact architecture (section 11).
@@ -304,7 +306,7 @@ sends it 512 frames of the PRBS-23 sequence of ITU-T O.150 with pauses, every ei
 of the input range; a CRC-32 register takes every output word with its index. After about 4,720 clocks
 `done` rises, and `pass` says whether the signature equals the one of the bit-accurate model
 (`python/pdct/bist.py`). Then the ports work as before. The stuck-at faults it finds are counted in
-[`docs/evaluation.md`](evaluation.md#5-verification-of-the-rtl); `examples/icebreaker` puts it on a board.
+[`docs/evaluation.md`](evaluation.md#5-verification-of-the-rtl); `examples/icebreaker` and `examples/arty_a7` put it on a board.
 
 ## 13. AXI4-Stream wrapper
 

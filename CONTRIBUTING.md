@@ -22,8 +22,10 @@ this is installed (`.devcontainer/`).
 | Contribution | Size | Where |
 |---|---|---|
 | Run the self-test on an iCEBreaker and report what the LED says | 10 minutes | [`examples/icebreaker`](examples/icebreaker) |
-| Pin file for another board: ULX3S, Arty A7, PYNQ-Z2, Tang Nano, … | an hour | `examples/icebreaker/top.v` needs a clock, two LEDs and a UART pin |
-| Vivado, Quartus or Radiant numbers for a device you have | an hour | [`scripts/vivado_synth.tcl`](scripts/vivado_synth.tcl) writes the file for the results page |
+| Run the self-test on an Arty A7-35T with Vivado and report what the LED says | 20 minutes | [`examples/arty_a7`](examples/arty_a7) |
+| Vivado numbers for the XC7A25T of the paper: the red cells of [`docs/fpga.md`](docs/fpga.md) | an hour | [`scripts/vivado_synth.tcl`](scripts/vivado_synth.tcl) writes the file for the results page |
+| Quartus or Radiant numbers for a device you have | an hour | `rtl/*.v` needs no change |
+| Pin file for another board: ULX3S, PYNQ-Z2, Tang Nano, … | an hour | `examples/icebreaker/top.v` needs a clock, two LEDs and a UART pin; [`examples/arty_a7/top_arty.v`](examples/arty_a7/top_arty.v) is a wrapper to copy |
 | A quantiser and a zig-zag buffer behind `pdct8_2d` | a few days | the JPEG tables and the bit-exact reference are in [`python/pdct_apps/jpeg.py`](python/pdct_apps/jpeg.py) |
 | The inverse DCT in the same style (one shift-add chain, one output per clock) | a few days | [`python/pdct/folded.py`](python/pdct/folded.py) describes the forward chain and proves it exact |
 | Placement and routing of the sky130 netlist with OpenROAD | a few days | [`experiments/asic.py`](experiments/asic.py) stops after synthesis |

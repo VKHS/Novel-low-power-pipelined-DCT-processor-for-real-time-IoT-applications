@@ -1,5 +1,5 @@
 CAPI=2:
-name: vkhs:dsp:pdct:2.0.0
+name: vkhs:dsp:pdct:2.1.0
 description: Multiplier-free pipelined DCT processor (8-point and 8x8), one sample per clock
 
 filesets:

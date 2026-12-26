@@ -2,7 +2,7 @@
 PY ?= python3
 export PYTHONPATH := $(CURDIR)/python
 
-.PHONY: all test smoke quick emit vectors rtl lint hls matlab demos experiments experiments-quick board cocotb figures hero models models-check report artifact check selfcheck clean
+.PHONY: all test smoke quick emit vectors rtl lint hls matlab demos experiments experiments-quick board arty cocotb figures animations hero models models-check report artifact check selfcheck clean
 
 all: test
 
@@ -39,18 +39,25 @@ demos:                    ## the eight self-checking demos, output in demo/out/
 experiments-quick:        ## short versions of the experiments, nothing is written
 	$(PY) experiments/run_all.py --quick
 
-experiments:              ## all experiments; rewrites experiments/results and docs/evaluation.md
+experiments:              ## all experiments; rewrites experiments/results, docs/evaluation.md and docs/fpga.md
 	$(PY) experiments/run_all.py
 	$(PY) scripts/report_evaluation.py > docs/evaluation.md
+	$(PY) scripts/report_fpga.py > docs/fpga.md
 
 board:                    ## bitstream of the iCEBreaker example, and its simulation
 	$(MAKE) -C examples/icebreaker all sim bitsim
 
+arty:                     ## Arty A7 (Artix-7) example: simulation of the design and of its netlist
+	$(MAKE) -C examples/arty_a7 sim netsim
+
 cocotb:                   ## the Verilog driven from Python
 	$(PY) -m pytest -q examples/cocotb
 
-figures:                  ## figures/*.png from the models and the build record
+figures:                  ## the still figures from the models, the build record and the stored experiments
 	$(PY) scripts/make_figures.py
+
+animations:               ## the pipeline, an 8 x 8 block and the silicon, clock by clock (animated SVG)
+	$(PY) scripts/make_animations.py
 
 hero:                     ## the moving picture of the README and the preview card
 	$(PY) scripts/make_hero.py
@@ -61,9 +68,12 @@ models:                   ## ONNX graphs and HDF5 files of every processor (mode
 models-check:             ## the model files equal a rebuild; every vector set through the ONNX graphs
 	$(PY) scripts/make_models.py --check
 
-report:                   ## docs/results.md from the build record, docs/evaluation.md from the experiments
+report:                   ## the generated chapters in docs/: results, evaluation, fpga, clock_by_clock
 	$(PY) scripts/report.py > docs/results.md
 	$(PY) scripts/report_evaluation.py > docs/evaluation.md
+	$(PY) scripts/report_fpga.py > docs/fpga.md
+	$(PY) scripts/report_clock.py > docs/clock_by_clock.md
+	$(PY) scripts/report_clock.py --csv > docs/clock_by_clock.csv
 
 artifact:                 ## recompute the build record and the results page
 	$(PY) scripts/make_artifact.py
@@ -72,6 +82,10 @@ check:                    ## recompute everything and compare with what is commi
 	$(PY) scripts/make_artifact.py --check
 	$(PY) scripts/report.py | diff -q - docs/results.md
 	$(PY) scripts/report_evaluation.py | diff -q - docs/evaluation.md
+	$(PY) scripts/report_fpga.py | diff -q - docs/fpga.md
+	$(PY) scripts/report_clock.py | diff -q - docs/clock_by_clock.md
+	$(PY) scripts/report_clock.py --csv | diff -q - docs/clock_by_clock.csv
+	$(PY) scripts/make_animations.py --check
 
 selfcheck:                ## the results page without a browser
 	node artifact/tests/selfcheck.js

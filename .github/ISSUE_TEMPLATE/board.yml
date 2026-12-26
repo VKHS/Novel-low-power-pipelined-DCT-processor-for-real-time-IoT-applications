@@ -7,7 +7,7 @@ body:
     id: board
     attributes:
       label: Board and device
-      placeholder: "iCEBreaker 1.0e, iCE40UP5K"
+      placeholder: "iCEBreaker 1.0e, iCE40UP5K, or Arty A7-35T, XC7A35T"
     validations: {required: true}
   - type: dropdown
     id: led

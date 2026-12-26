@@ -2,6 +2,7 @@
 number is ``python3 scripts/make_artifact.py --check``; these tests are the fast part of it."""
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -43,6 +44,11 @@ def test_stored_experiments_belong_to_this_rtl():
             assert d["rtl_sha256"] == digest, f"rtl/*.v has changed since the last run; run: {d['command']}"
 
 
+def test_stored_experiments_hold_no_path_of_a_machine():
+    for p in sorted((ROOT / "experiments" / "results").glob("*.json")):
+        assert not re.search(r"/(home|root|Users|tmp)/", p.read_text()), p.name
+
+
 def test_stored_experiments_found_no_error():
     R = {p.stem: json.loads(p.read_text()) for p in (ROOT / "experiments" / "results").glob("*.json")}
     assert sum(r["mismatches"] for r in R["rtl_exhaustive"]["rows"]) == 0
@@ -56,8 +62,10 @@ def test_page_shows_the_stored_experiments():
 
 
 def test_reports_equal_a_fresh_run():
-    for script, doc in (("report.py", "results.md"), ("report_evaluation.py", "evaluation.md")):
-        r = subprocess.run([sys.executable, str(ROOT / "scripts" / script)], capture_output=True, text=True, encoding="utf-8", check=True)
+    for script, doc in (("report.py", "results.md"), ("report_evaluation.py", "evaluation.md"), ("report_fpga.py", "fpga.md"),
+                        ("report_clock.py", "clock_by_clock.md"), ("report_clock.py --csv", "clock_by_clock.csv")):
+        name, *options = script.split()
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / name), *options], capture_output=True, text=True, encoding="utf-8", check=True)
         assert r.stdout == (ROOT / "docs" / doc).read_text(encoding="utf-8"), f"run: python3 scripts/{script} > docs/{doc}"
 
 

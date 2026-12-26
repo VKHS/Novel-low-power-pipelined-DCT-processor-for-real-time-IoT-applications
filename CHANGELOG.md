@@ -1,5 +1,23 @@
 # Changes
 
+## 2.1.0 (2026-12-26)
+
+**The processor at work, clock by clock**
+
+* Three animations, drawn from the cycle-accurate models: every word of three frames in the pipeline, an 8 × 8 block between rows and
+  columns, and the same frames on the silicon of an Artix-7. Animated SVG, no script; `scripts/make_animations.py --film` also writes MP4 and GIF.
+* `docs/clock_by_clock.md`: one frame through every register, with a table of every clock, all registers as CSV, the reason for the
+  latency of 19 clocks, and the way from eight samples to a cosine.
+* `pdct_apps.trace`: name, value, weights, parents and registers of every word of your own samples.
+* The results page has the animation as an instrument: play, single steps, sliders for the samples, the content of all 44 registers.
+
+**The FPGA of the paper**
+
+* `docs/fpga.md`: the design on the Artix-7 with device share, mapping to slices, placement of every cell, the longest path step by step,
+  control sets, activity by stage, a power recipe for Vivado and constraints.
+* `experiments/floorplan.py`: placement, paths, control sets and activity, and the cells that carry each frame in each clock.
+* `examples/arty_a7`: the self-test for the Arty A7-35T, for Vivado and for open tools, with a simulation of the Artix-7 netlist.
+
 ## 2.0.0 (2026-12-23)
 
 **Smaller and faster RTL**

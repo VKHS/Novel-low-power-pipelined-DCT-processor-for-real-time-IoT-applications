@@ -11,3 +11,6 @@
 artifact/** linguist-detectable=false
 artifact/index.html linguist-generated=true
 vectors/** linguist-generated=true
+figures/*.svg linguist-generated=true
+docs/clock_by_clock.csv linguist-generated=true
+experiments/results/*.json linguist-generated=true

@@ -13,10 +13,16 @@ the same words bit for bit. It builds on the processor of
 [the paper of the same name](https://doi.org/10.1007/s11554-023-01304-9) by A. Khalili Sadaghiani and
 B. Forouzandeh (*Journal of Real-Time Image Processing*, 2023).
 
-![A photograph goes through the Verilog, pixel by pixel, and comes back from its coefficients](figures/hero.gif)
+![An 8-point DCT, clock by clock: samples enter on the left, meet in one adder pair per stage, turn in one rotation unit and leave as coefficients](figures/clock_by_clock.svg)
 
-[Quick start](#quick-start) · [Use it in your design](examples/README.md) · [Demos](demo/README.md) ·
-[Architecture](#architecture) · [Evaluation](docs/evaluation.md) · [Paper](#citation) · [Contribute](CONTRIBUTING.md)
+Three frames of eight pixels inside the processor. Each card is a word in a register: its bars show how the eight samples enter
+it, its number is its value. After the last stage the bars are the cosines of the DCT.
+[Follow one frame through every register](docs/clock_by_clock.md), or send your own samples through it on the
+[results page](#quick-start).
+
+[Quick start](#quick-start) · [Use it in your design](examples/README.md) · [Clock by clock](docs/clock_by_clock.md) ·
+[On the FPGA](#on-the-fpga) · [Demos](demo/README.md) · [Architecture](#architecture) · [Evaluation](docs/evaluation.md) ·
+[Paper](#citation) · [Contribute](CONTRIBUTING.md)
 
 ## Why this core
 
@@ -47,9 +53,11 @@ core needs 589 against 1,623 LUTs; in standard cells the conventional design is 
 bit rate at equal quality by −0.55 % against double precision (24 Kodak pictures). On BSD-100 its reconstruction has
 an SSIM of 0.999.
 
+![A photograph goes through the Verilog, pixel by pixel, and comes back from its coefficients](figures/hero.gif)
+
 **Ready to drop in.** Verilog-2005 without vendor primitives, [AXI4-Stream ports](examples/README.md#axi4-stream), a
-[FuseSoC](pdct.core) description, a [cocotb](examples/cocotb) test bench, an on-chip self-test, and a
-[board example](examples/icebreaker) that builds with open tools.
+[FuseSoC](pdct.core) description, a [cocotb](examples/cocotb) test bench, an on-chip self-test, and examples for two boards:
+[iCEBreaker](examples/icebreaker) with open tools and [Arty A7](examples/arty_a7) with the FPGA family of the paper.
 
 ## Quick start
 
@@ -92,13 +100,16 @@ pdct_axis #(.TWOD(1), .W(12), .UNSIGNED(1), .PIPE(4)) u_dct (          // 8 x 8 
 |---|---|
 | `make quick` / `make smoke` | a few seconds / everything the installed tools can run |
 | `make rtl` / `make lint` | every vector set, the stream wrapper and the self-test in Icarus Verilog / Verilator, warnings are errors |
-| `make demos` / `make cocotb` / `make board` | eight demos / the Verilog driven from Python / bitstream for the iCEBreaker and its simulation |
+| `make demos` / `make cocotb` | eight demos / the Verilog driven from Python |
+| `make board` / `make arty` | iCEBreaker: bitstream and its simulation / Arty A7: simulation of the design and of its netlist |
+| `make animations` | the moving pictures of this page, drawn from the cycle-accurate models |
 | `make experiments-quick` / `make experiments` | short versions / everything behind [`docs/evaluation.md`](docs/evaluation.md) |
 | `make test` / `make hls` / `make matlab` / `make models-check` | Python tests / HLS C simulation / Octave / ONNX and HDF5 files |
 | `vivado -mode batch -source scripts/vivado_synth.tcl` | resources, timing and power with the tool of the paper |
 
-**Results page:** [`artifact/index.html`](artifact/index.html) is one file with every number of this repository, the
-evidence behind it, the pipeline clock by clock, and checks that re-run in your browser. Download it and open it.
+**Results page:** [`artifact/index.html`](artifact/index.html) is one file: every number of this repository with the evidence
+behind it, checks that re-run in your browser, and the picture at the top of this page as an instrument. Play it, step through the
+clocks, set the eight samples with sliders, and read all 44 registers. Download the file and open it.
 
 ## Architecture
 
@@ -135,7 +146,12 @@ seven-word line until x7 arrives; stages 2 and 3 are feedback butterflies; stage
 rotation unit for all three rotations.
 
 <details>
-<summary>Timing of the four stages, and the shared rotation unit with its constants</summary>
+<summary>All forty words of a frame on one page, timing of the four stages, and the shared rotation unit with its constants</summary>
+
+![One frame, all forty words](figures/word_map.svg)
+
+Every word of one frame with its value, the samples it holds and the clocks in which it waits.
+[`docs/clock_by_clock.md`](docs/clock_by_clock.md) has the same as a table, clock for clock, and every register as a file.
 
 ![Pipeline timing](figures/pipeline_timing.png)
 
@@ -156,6 +172,11 @@ for this repository to show where the accuracy of the datapath ends.
 
 ### 8 × 8 and 16 points
 
+![An 8 × 8 block, clock by clock: rows, one memory of 64 words, columns](figures/block_journey.svg)
+
+Three 8 × 8 blocks of a photograph in the 2-D processor. One 8-point processor transforms the rows, a second one the columns. One
+memory of 64 words between them is enough, because each new word takes the place of the word that is read in the same clock.
+
 ![8 × 8 2-D processor](figures/processor_2d.png)
 
 `rtl/pdct8_2d.v` feeds the row pipeline into a 64-word memory with one port: each clock it reads the old word and writes the
@@ -174,6 +195,47 @@ the unit of stage 5. There is no 16-point RTL in this repository.
 
 </details>
 
+## On the FPGA
+
+![Three frames on the silicon of an Artix-7, clock by clock](figures/silicon.svg)
+
+The paper implements the processor on an **Artix-7 XC7A25T**. The picture shows this repository's design placed on that family while
+three frames of eight pixels pass through it. A cell is lit while it holds or computes a bit of a frame: the samples enter on the
+left, and the coefficients leave on the right.
+
+| Artix-7, W = 8 | LUT | FF | Slices | DSP | Clock (MHz) | Latency (clocks) | Power (mW) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 8 points, the paper, XC7A25T with Vivado (Table 3, quoted) | 352 | 440 | – | 0 | 256 | 51 | 80 |
+| 16 points, the paper, XC7A25T with Vivado (Table 4, quoted) | 468 | 621 | – | 0 | 198 | 89 | 112 |
+| 8 points, `PIPE = 0`, placed on an XC7A50T-1 | 288 | 363 | 147 | 0 | 180 | 19 | – |
+| 8 points, `PIPE = 4`, placed on an XC7A50T-1 | 291 | 486 | 161 | 0 | 284 | 23 | – |
+| 8 points, `PIPE = 0`, XC7A25T with Vivado | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | 19 | ${\color{red}\textsf{pending}}$ |
+| 8 points, `PIPE = 4`, XC7A25T with Vivado | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | 23 | ${\color{red}\textsf{pending}}$ |
+
+LUT and FF after placement, with the registers around the design. `vivado -mode batch -source scripts/vivado_synth.tcl` measures the red
+rows: it synthesises, places and routes the core on the device of the paper and writes the reports.
+
+* **4.4 % of the device.** 161 of the 3,650 slices of an XC7A25T, no DSP slice, no block RAM. The 8 × 8 processor with its memory takes 11.0 %.
+* **One LUT per adder bit.** Multiplexer, sign and adder of the rotation unit share one 6-input LUT, because the other operand enters
+  the carry chain through the bypass pin of the slice.
+* **A balanced pipeline.** With `PIPE = 4` the longest path takes 3.52 ns, and in three of five placements it lies in stage 3 instead of the rotation unit.
+
+[`docs/fpga.md`](docs/fpga.md) is the chapter on the device: placement, the longest path step by step, control sets, activity, a power
+recipe for Vivado, and constraints for your own design. [`examples/arty_a7`](examples/arty_a7) runs the self-test on an Arty A7-35T.
+
+<details>
+<summary>Floorplan, one adder bit in a slice, time budget and area by stage</summary>
+
+![The placed processor](figures/fpga_floorplan.svg)
+
+Every LUT, carry chain and flip-flop at its place, coloured by stage, for `PIPE = 0` and `PIPE = 4`. White: the longest path.
+
+![One adder bit of the rotation unit in a slice](figures/fpga_adder_bit.png)
+
+![Time budget, LUTs by stage and share of the device](figures/fpga_budget.png)
+
+</details>
+
 ## Evaluation
 
 ![Area, clock, energy and fault coverage](figures/evaluation_hardware.png)
@@ -189,17 +251,6 @@ the processor as its DCT, beside published multiplier-free transforms, read by a
 
 [`docs/evaluation.md`](docs/evaluation.md) has the tables: every word length and pipeline depth, iCE40 and ECP5 devices (53 MHz on an
 iCE40 UP5K), standard cells, the tests, and the commands that produce them.
-
-### FPGA figures of the paper
-
-| Design (Artix-7 XC7A25T, WL = 8, Vivado) | DSP | LUT | FF | Latency (clocks) | Clock (MHz) | Power (mW) |
-|---|---:|---:|---:|---:|---:|---:|
-| 8-point, the paper (Table 3, quoted) | 0 | 352 | 440 | 51 | 256 | 80 |
-| 16-point, the paper (Table 4, quoted) | 0 | 468 | 621 | 89 | 198 | 112 |
-| 8-point, this repository's RTL | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ | 19 … 23 | ${\color{red}\textsf{pending}}$ | ${\color{red}\textsf{pending}}$ |
-
-`vivado -mode batch -source scripts/vivado_synth.tcl` fills the last row: it synthesises, places and routes the core, and writes the
-reports and the file that carries the numbers to the results page.
 
 ## Accuracy
 
@@ -274,6 +325,8 @@ first output as well as every word.
 | AXI4-Stream wrapper | packets, stalls on both sides, short packets, a reset inside a packet, protocol rules in every clock | CI jobs `rtl`, `integration` |
 | On-chip self-test | signature equals the model; a forced fault is found; 90 to 97 % of all stuck-at faults | CI jobs `rtl`, `board`, `experiments/fault_coverage.py` |
 | iCEBreaker bitstream | the logic decoded from the finished bitstream returns the signature in simulation | CI job `board` |
+| Arty A7 design | the netlist of Artix-7 cells reports `PASS` over its serial port in simulation | CI job `board` |
+| Animations and the page's player | drawn from a trace that is compared with every register of the cycle-accurate models at every clock | `pytest python/tests`, CI job `artifact` |
 | HLS | C simulation of every set with the stand-in and the official `ap_int` headers | CI job `hls-csim` |
 | MATLAB | `run_tests` under Octave | CI job `octave` |
 | ONNX graphs | every set word for word in ONNX Runtime | CI job `models` |
@@ -324,12 +377,12 @@ W = 24 within 0.02 dB.
 
 ```
 rtl/              Verilog: pdct8_core (8 points), pdct8_2d (8 x 8), pdct8_selftest, axis/pdct_axis (AXI4-Stream)
-examples/         how to use the core: AXI4-Stream, FuseSoC, cocotb, iCEBreaker board
+examples/         how to use the core: AXI4-Stream, FuseSoC, cocotb, iCEBreaker and Arty A7 boards
 demo/             eight self-checking demos
 notebooks/        quick tour for Colab
 experiments/      area, clock, energy, exhaustive and random tests, BSD-100, JPEG, ECG, with their results
 python/pdct/      bit-accurate and cycle-accurate models, constants, code generation, vectors, evidence
-python/pdct_apps/ JPEG encoder, published transforms, rate-distortion and sensor tools
+python/pdct_apps/ trace of every word, JPEG encoder, published transforms, rate-distortion and sensor tools
 python/tests/     unit tests
 sim/              self-checking test benches (Icarus Verilog, Verilator)
 hls/              Vitis HLS kernels, C test benches, run_hls.tcl
@@ -337,8 +390,8 @@ matlab/           bit-accurate MATLAB / Octave functions and run_tests
 vectors/          golden vectors and manifest
 models/           ONNX graphs and HDF5 files of every processor
 artifact/         results page (index.html), its sources, data and self-check
-figures/          figures of this README
-docs/             evaluation.md, results.md, implementation.md, models.md
+figures/          figures and animations of this README and of the chapters
+docs/             clock_by_clock.md, fpga.md, implementation.md, evaluation.md, results.md, models.md
 scripts/          builders, runners, smoke test, Vivado flow
 ```
 
