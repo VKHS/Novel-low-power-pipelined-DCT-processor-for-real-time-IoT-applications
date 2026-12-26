@@ -14,7 +14,7 @@
 <div class="top"><div class="top-in">
   <span class="brand">Pipelined DCT evidence</span>
   <nav class="nav" aria-label="Sections">
-    <a href="#claims">Claims</a><a href="#verify">Re-run here</a><a href="#accuracy">Accuracy</a>
+    <a href="#clock">Clock by clock</a><a href="#claims">Claims</a><a href="#verify">Re-run here</a><a href="#accuracy">Accuracy</a>
     <a href="#photos">Photos and sizes</a><a href="#pipeline">Pipeline</a><a href="#constants">Constants</a>
     <a href="#hardware">Hardware</a><a href="#evaluation">Evaluation</a><a href="#reproduce">Reproduce</a>
   </nav>
@@ -27,6 +27,12 @@
     <p class="cite" id="cite"></p>
     <div class="hero-stat" id="hero"></div>
     <p class="lede" id="hero-lede"></p>
+  </section>
+
+  <section id="clock">
+    <h2>Clock by clock</h2>
+    <p class="lede">Every card is a word in a register. Its bars show how the eight samples enter it, its number is its value. Play it, step through the clocks, or give it samples of your own; the values come from the page's own model of the processor.</p>
+    <div class="card" id="clock-body"></div>
   </section>
 
   <section id="claims">
@@ -86,6 +92,7 @@
 <script type="application/json" id="evidence">{{EVIDENCE_JSON}}</script>
 <script type="application/json" id="vectors">{{VECTORS_JSON}}</script>
 <script type="application/json" id="fpga">{{FPGA_JSON}}</script>
+<script type="application/json" id="flow">{{FLOW_JSON}}</script>
 <script>
 /*{{JS}}*/
 </script>

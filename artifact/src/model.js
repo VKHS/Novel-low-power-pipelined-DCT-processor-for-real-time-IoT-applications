@@ -169,8 +169,9 @@ const Model = (() => {
     }
   }
 
-  /* ---------------------------------------------------------------- frame-level graphs */
-  function graph8(v, c) {
+  /* ---------------------------------------------------------------- frame-level graphs
+     nodes8: the forty words of a frame, [aligned samples, after stage 1, 2, 3, coefficients] */
+  function nodes8(v, c) {
     const p = [v[0] + v[7], v[1] + v[2], v[1] - v[2], v[3] + v[4], v[3] - v[4], v[5] + v[6], v[5] - v[6], v[0] - v[7]];
     const q = p.map((z) => R.vn(z));
     const s = [q[3] + q[0], q[1] + q[5], q[2] + q[6], q[3] - q[0], q[4], q[1] - q[5], q[2] - q[6], q[7]];
@@ -182,7 +183,13 @@ const Model = (() => {
     [[1, 5, 2, 1, 7], [2, 3, 6, 2, 6], [3, 7, 4, 3, 5]].forEach(([k, ire, iim, ore, oim]) => {
       [X[ore], X[oim]] = rotate(t[ire], t[iim], c.u8.rot[k], c.u8);
     });
-    return X;
+    return [v, p, s, t, X];
+  }
+  const graph8 = (v, c) => nodes8(v, c)[4];
+  /* recipes[stage][word][n]: weight of sample n in a word, from unit samples of 2^18, where rounding is below 2^-18 */
+  function recipes8(c) {
+    const u = P2(18), r = [0, 1, 2, 3, 4, 5, 6, 7].map((n) => nodes8([0, 1, 2, 3, 4, 5, 6, 7].map((i) => (i === n ? u : 0)), c));
+    return r[0].map((_, s) => r[0][s].map((__, i) => r.map((q) => q[s][i] / u)));
   }
   function dct16(x, w, c) {
     const v = x.map((z) => align(z, w - 9));
@@ -263,6 +270,6 @@ const Model = (() => {
     return w.slice(0, last + 1).filter((x) => !((x >> 8) & 1)).length;
   }
 
-  return { CONST, TABLES, ANGLE, GAIN, constants, Pipe8, Pipe2D, graph8, dct16, replay, pauses, analyse, vn, rho, rne, terms };
+  return { CONST, TABLES, ANGLE, GAIN, constants, align, Pipe8, Pipe2D, nodes8, graph8, recipes8, dct16, replay, pauses, analyse, vn, rho, rne, terms };
 })();
 if (typeof module !== 'undefined') module.exports = Model;

@@ -747,6 +747,12 @@ function renderPhotos() {
     note: `In brackets: processor minus double precision, in dB. The highlighted row holds the largest difference (${fx(worst, 3)} dB); at every ratio shown the compression error is far larger than the processor's own rounding error.` }));
 }
 
+/* ---- clock by clock ---------------------------------------------------------------------- */
+function renderClock() {
+  $('clock-body').append(Player.mount(JSON.parse($('flow').textContent), { h, sv, seg, tipShow, tipHide }),
+    h('p', { class: 'note' }, 'Fig. 5 pipeline. Colours are the three frames in the pipeline; a grey word has done its work and leaves with the delay line. The boxes below show register contents: F4 and L2 take their words behind the scaling in front of the adder, PA and PB hold the scaled words of the rotation unit. Point at a card for its value and its weights.'));
+}
+
 /* ---- pipeline ---------------------------------------------------------------------------- */
 function timingDiagram() {
   const S = IMP.stages, T = Model.TABLES, NF = 4, LAT = IMP.latency;
@@ -1096,6 +1102,7 @@ function setupTheme() {
 async function init() {
   setupTheme();
   const heroUpdate = renderHero();
+  renderClock();
   const paintClaims = renderClaims();
   const verify = renderVerify();
   renderAccuracy();

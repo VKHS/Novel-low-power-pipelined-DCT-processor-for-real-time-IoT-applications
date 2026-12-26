@@ -8,6 +8,8 @@
  * - the page model (artifact/src/model.js) against all golden vector sets, clock by clock for the
  *   streamed sets, and deliberate faults that the vectors must catch
  * - the rotation constants of the page model against the build record
+ * - the "clock by clock" player: its words against the Python trace, its register tags against the
+ *   page's own pipeline model, at every clock
  * - freshness of evidence.json (source digest recomputed here), and, if present, that index.html
  *   embeds exactly these data and requests nothing from the network
  */
@@ -20,6 +22,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const ART = path.join(ROOT, 'artifact');
 const Sha256 = require(path.join(ART, 'src', 'sha256.js'));
 const Model = require(path.join(ART, 'src', 'model.js'));
+const Player = require(path.join(ART, 'src', 'player.js'));
 
 let failures = 0, total = 0;
 function check(name, fn) {
@@ -179,6 +182,50 @@ if (fs.existsSync(pagePath)) {
     const v = blob('vectors');
     eq(v['manifest.json'], read('vectors', 'manifest.json'));
     for (const name of SETS) for (const k of Object.keys(files[name])) eq(v.sets[name][k], files[name][k], `${name}.${k}`);
+  });
+  const flow = blob('flow');
+  check('player: the forty words of three frames equal the Python trace', () => {
+    const g = flow.golden, c = Model.constants(g.mode);
+    eq(flow.words.length, 40, 'words of a frame');
+    g.frames.forEach((f, k) => Player.values(flow, f, g.w, c).forEach((v, i) => eq(v, g.raw[k][i], `frame ${k}, ${Player.nameOf(flow.words[i])}`)));
+    return `${40 * g.frames.length} words`;
+  });
+  check('player: at every clock every tagged register of the pipeline model holds its word', () => {
+    let seed = 7, n = 0;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16 & 255) - 128; };
+    const tags = Player.tags(flow);
+    /* F4 and L2 (and Q1 once per frame) take a word behind the scaling in front of the adder: half, or sqrt(2)/2 for x''4 and x''7 */
+    const held = (r, d, v, c) => (r.startsWith('F4') && d.stage === 1 ? Model.vn(v)
+      : /^(L2|Q1)/.test(r) && d.stage === 2 ? (d.index === 4 || d.index === 7 ? Model.rho(Model.terms(v, c.ss2, c.S2), c.S2) : Model.vn(v)) : v);
+    for (const mode of ['paper', 'fine']) {
+      for (const w of [8, 12, 16]) {
+        const c = Model.constants(mode), frames = Array.from({ length: Player.NF }, () => Array.from({ length: 8 }, rnd));
+        const V = frames.map((f) => Player.values(flow, f, w, c)), C = Player.contents(flow, frames, w, c);
+        tags.forEach((at, t) => {
+          for (const [r, [i, f]] of Object.entries(at)) {
+            if (/^P[AB]/.test(r)) continue;                 // scaled words inside the rotation unit
+            eq(C[t][r], held(r, flow.words[i], V[f][i], c), `W = ${w}, ${mode}, clock ${t}, ${r} (${Player.nameOf(flow.words[i])} of frame ${f})`);
+            n++;
+          }
+        });
+      }
+    }
+    return `${n} register contents`;
+  });
+  check('player: every word is made once, waits at its register and leaves; one sample in and one coefficient out per clock', () => {
+    const LAST = Player.clocks(flow);
+    let made = 0, input = 0, output = 0;
+    for (let t = 0; t <= LAST; t++) {
+      const a = Player.actions(flow, t);
+      input += a.input.length; output += a.output.length; made += a[1].concat(a[2], a[3]).reduce((s, e) => s + e[2].length, 0);
+      ok(a.input.length <= 1 && a.output.length <= 1 && [1, 2, 3, 4].every((s) => a[s].length <= 1), `two actions of one unit in clock ${t}`);
+    }
+    eq(input, 8 * Player.NF, 'samples'); eq(output, 8 * Player.NF, 'coefficients'); eq(made, 24 * Player.NF, 'words after stages 1 to 3');
+    for (const d of flow.words.filter((q) => q.stage < 4)) {
+      const y = flow.row0 + flow.pitch * d.index;
+      for (let u = d.born; u <= d.used; u++) { const p = Player.place(flow, d, u); ok(Math.abs(p[0] - d.at[u - d.born]) < 1e-6 && Math.abs(p[1] - y) < 1e-6, `${Player.nameOf(d)} at clock ${u}`); }
+    }
+    return `${made} words made`;
   });
   check('the page requests nothing from the network', () => {
     const code = html.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, '');

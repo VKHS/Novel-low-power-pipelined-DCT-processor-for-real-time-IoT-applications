@@ -23,14 +23,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "python"))
+sys.path[:0] = [str(ROOT / "python"), str(ROOT / "scripts")]
 
+from figs import flow8  # noqa: E402
+from make_animations import FRAMES  # noqa: E402
 from pdct import evidence  # noqa: E402
 
 ART = ROOT / "artifact"
 SRC = ART / "src"
 DATA = ART / "data"
-JS_FILES = ("sha256.js", "model.js", "app.js")
+JS_FILES = ("sha256.js", "model.js", "player.js", "app.js")
 ABS_TOL, REL_TOL = 2e-4, 1e-6
 
 
@@ -92,6 +94,7 @@ def assemble(ev: dict) -> str:
         "{{EVIDENCE_JSON}}": js_json(ev),
         "{{VECTORS_JSON}}": js_json(vector_files()),
         "{{FPGA_JSON}}": js_json(fpga_measured()),
+        "{{FLOW_JSON}}": js_json(flow8.page_data(FRAMES)),
         "{{BUILD_ID}}": ev["meta"]["source"]["sha256"][:12],
     }
     for key, val in parts.items():
