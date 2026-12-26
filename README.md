@@ -13,16 +13,16 @@ the same words bit for bit. It builds on the processor of
 [the paper of the same name](https://doi.org/10.1007/s11554-023-01304-9) by A. Khalili Sadaghiani and
 B. Forouzandeh (*Journal of Real-Time Image Processing*, 2023).
 
-![An 8-point DCT, clock by clock: samples enter on the left, meet in one adder pair per stage, turn in one rotation unit and leave as coefficients](figures/clock_by_clock.svg)
+![An 8-point DCT, clock by clock: samples enter on the left, meet in one adder pair per stage, turn in one rotation unit and leave as coefficients](animations/01_pipeline.svg)
 
 Three frames of eight pixels inside the processor. Each card is a word in a register: its bars show how the eight samples enter
 it, its number is its value. After the last stage the bars are the cosines of the DCT.
 [Follow one frame through every register](docs/clock_by_clock.md), or send your own samples through it on the
-[results page](#quick-start).
+[results page](#quick-start). All animations as SVG, MP4 and GIF: [`animations/`](animations/README.md).
 
 [Quick start](#quick-start) · [Use it in your design](examples/README.md) · [Clock by clock](docs/clock_by_clock.md) ·
 [On the FPGA](#on-the-fpga) · [Demos](demo/README.md) · [Architecture](#architecture) · [Evaluation](docs/evaluation.md) ·
-[Paper](#citation) · [Contribute](CONTRIBUTING.md)
+[All chapters](docs/README.md) · [Paper](#citation) · [Contribute](CONTRIBUTING.md)
 
 ## Why this core
 
@@ -53,7 +53,7 @@ core needs 589 against 1,623 LUTs; in standard cells the conventional design is 
 bit rate at equal quality by −0.55 % against double precision (24 Kodak pictures). On BSD-100 its reconstruction has
 an SSIM of 0.999.
 
-![A photograph goes through the Verilog, pixel by pixel, and comes back from its coefficients](figures/hero.gif)
+![A photograph goes through the Verilog, pixel by pixel, and comes back from its coefficients](animations/04_photograph.gif)
 
 **Ready to drop in.** Verilog-2005 without vendor primitives, [AXI4-Stream ports](examples/README.md#axi4-stream), a
 [FuseSoC](pdct.core) description, a [cocotb](examples/cocotb) test bench, an on-chip self-test, and examples for two boards:
@@ -102,7 +102,7 @@ pdct_axis #(.TWOD(1), .W(12), .UNSIGNED(1), .PIPE(4)) u_dct (          // 8 x 8 
 | `make rtl` / `make lint` | every vector set, the stream wrapper and the self-test in Icarus Verilog / Verilator, warnings are errors |
 | `make demos` / `make cocotb` | eight demos / the Verilog driven from Python |
 | `make board` / `make arty` | iCEBreaker: bitstream and its simulation / Arty A7: simulation of the design and of its netlist |
-| `make animations` | the moving pictures of this page, drawn from the cycle-accurate models |
+| `make animations` / `make films` | the animations as SVG / also as MP4 and GIF, drawn from the cycle-accurate models |
 | `make experiments-quick` / `make experiments` | short versions / everything behind [`docs/evaluation.md`](docs/evaluation.md) |
 | `make test` / `make hls` / `make matlab` / `make models-check` | Python tests / HLS C simulation / Octave / ONNX and HDF5 files |
 | `vivado -mode batch -source scripts/vivado_synth.tcl` | resources, timing and power with the tool of the paper |
@@ -172,7 +172,7 @@ for this repository to show where the accuracy of the datapath ends.
 
 ### 8 × 8 and 16 points
 
-![An 8 × 8 block, clock by clock: rows, one memory of 64 words, columns](figures/block_journey.svg)
+![An 8 × 8 block, clock by clock: rows, one memory of 64 words, columns](animations/02_block_8x8.svg)
 
 Three 8 × 8 blocks of a photograph in the 2-D processor. One 8-point processor transforms the rows, a second one the columns. One
 memory of 64 words between them is enough, because each new word takes the place of the word that is read in the same clock.
@@ -197,7 +197,7 @@ the unit of stage 5. There is no 16-point RTL in this repository.
 
 ## On the FPGA
 
-![Three frames on the silicon of an Artix-7, clock by clock](figures/silicon.svg)
+![Three frames on the silicon of an Artix-7, clock by clock](animations/03_artix7.svg)
 
 The paper implements the processor on an **Artix-7 XC7A25T**. The picture shows this repository's design placed on that family while
 three frames of eight pixels pass through it. A cell is lit while it holds or computes a bit of a frame: the samples enter on the
@@ -228,7 +228,7 @@ recipe for Vivado, and constraints for your own design. [`examples/arty_a7`](exa
 
 ![The placed processor](figures/fpga_floorplan.svg)
 
-Every LUT, carry chain and flip-flop at its place, coloured by stage, for `PIPE = 0` and `PIPE = 4`. White: the longest path.
+Every LUT, carry chain and flip-flop at its place, coloured by stage, for `PIPE = 0` and `PIPE = 4`. Black line: the longest path.
 
 ![One adder bit of the rotation unit in a slice](figures/fpga_adder_bit.png)
 
@@ -390,8 +390,9 @@ matlab/           bit-accurate MATLAB / Octave functions and run_tests
 vectors/          golden vectors and manifest
 models/           ONNX graphs and HDF5 files of every processor
 artifact/         results page (index.html), its sources, data and self-check
-figures/          figures and animations of this README and of the chapters
-docs/             clock_by_clock.md, fpga.md, implementation.md, evaluation.md, results.md, models.md
+animations/       the processor at work: four animations as SVG, MP4 and GIF, with an index
+figures/          the still figures, with an index
+docs/             the chapters, with an index: clock by clock, implementation, FPGA, evaluation, results, model files
 scripts/          builders, runners, smoke test, Vivado flow
 ```
 

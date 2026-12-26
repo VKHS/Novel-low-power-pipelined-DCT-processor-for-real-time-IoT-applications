@@ -104,13 +104,15 @@ def test_fpga_statements():
 
 
 DOCS = ["README.md", "examples/README.md", "experiments/README.md", "demo/README.md", "CONTRIBUTING.md", "rtl/README.md", "examples/icebreaker/README.md",
-        "examples/arty_a7/README.md", "docs/implementation.md", "docs/evaluation.md", "docs/fpga.md", "docs/clock_by_clock.md"]
+        "examples/arty_a7/README.md", "docs/README.md", "docs/implementation.md", "docs/evaluation.md", "docs/fpga.md", "docs/clock_by_clock.md",
+        "animations/README.md", "figures/README.md"]
 
 
 @pytest.mark.parametrize("doc", DOCS)
 def test_local_links_exist(doc):
     base = (ROOT / doc).parent
-    for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", (ROOT / doc).read_text(encoding="utf-8")):
+    text = (ROOT / doc).read_text(encoding="utf-8")
+    for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", text) + re.findall(r'(?:src|href)="([^"#]+)"', text):
         if "://" not in target:
             assert (base / target).exists(), f"{doc}: {target}"
 

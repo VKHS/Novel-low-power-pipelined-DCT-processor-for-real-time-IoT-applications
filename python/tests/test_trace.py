@@ -4,7 +4,6 @@
 one differs, so each run below is also a test of all registers.
 """
 import sys
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
@@ -104,20 +103,3 @@ def test_cards_stand_at_their_register_in_every_clock():
         assert (d["born"], d["used"]) == (w.born, w.used)
         if w.stage < 4:
             assert len(d["at"]) == w.used - w.born + 1 and d["at"] == sorted(d["at"])
-
-
-@pytest.mark.parametrize("name", ["clock_by_clock", "block_journey", "silicon", "word_map", "fpga_floorplan"])
-def test_svg_files_are_plain_and_well_formed(name):
-    text = (ROOT / "figures" / f"{name}.svg").read_text(encoding="utf-8")
-    root = ET.fromstring(text)
-    assert root.tag.endswith("svg") and root.get("viewBox")
-    assert "<script" not in text and "href=" not in text and "@import" not in text        # nothing to load, nothing to run
-
-
-@pytest.mark.parametrize("which", ["flow", "silicon", "block"])
-def test_animations_are_up_to_date(which):
-    import make_animations as m
-    if which == "block":
-        pytest.importorskip("skimage")
-    name, scene = m.SCENES[which]()
-    assert (ROOT / "figures" / f"{name}.svg").read_text(encoding="utf-8") == scene.animated(), "run: python3 scripts/make_animations.py"

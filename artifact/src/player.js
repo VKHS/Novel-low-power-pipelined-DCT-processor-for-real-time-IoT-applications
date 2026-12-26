@@ -123,7 +123,7 @@ const Player = ((Model) => {
     /* the static plan and the layers above it */
     const svg = sv('svg', { viewBox: D.view.join(' '), role: 'img', 'aria-label': 'Eight-point DCT pipeline with the words of three frames at the current clock' });
     svg.append(sv('defs', {}, D.color.map((c, f) => sv('radialGradient', { id: `pl-g${f}` },
-      sv('stop', { offset: 0, 'stop-color': c, 'stop-opacity': 0.75 }), sv('stop', { offset: 1, 'stop-color': c, 'stop-opacity': 0 })))));
+      sv('stop', { offset: 0, 'stop-color': c, 'stop-opacity': 0.5 }), sv('stop', { offset: 1, 'stop-color': c, 'stop-opacity': 0 })))));
     const plan = sv('g'), layer = sv('g');
     plan.innerHTML = D.plan;                              // drawing of this repository, embedded at build time
     svg.append(plan, layer);
@@ -140,7 +140,7 @@ const Player = ((Model) => {
       for (const [t, , label, deg] of D.turns) {
         const bar = sv('g', {}, sv('circle', { r: 26, fill: `url(#pl-g${f})` }), sv('path', { d: 'M0 -15V15', stroke: D.color[f], 'stroke-width': 3.5 }),
           sv('circle', { cy: -15, r: 7, fill: D.color[f] }), sv('circle', { cy: 15, r: 7, fill: D.color[f] }));
-        const txt = sv('text', { x: D.rot[1], y: D.mid + 50, 'text-anchor': 'middle', class: 'pl-t', 'font-size': 16, 'font-weight': 700, fill: D.color[f], text: label });
+        const txt = sv('text', { x: D.rot[1], y: D.mid + 50, 'text-anchor': 'middle', class: 'pl-t', 'font-size': 16, 'font-weight': 700, fill: D.text[f], text: label });
         layer.append(hidden(bar), hidden(txt));
         turns.push({ t: t + 8 * f, deg, bar, txt });
       }
@@ -150,7 +150,7 @@ const Player = ((Model) => {
       const g = sv('g'), zero = number ? -8 : 0;
       const up = sv('path', { fill: color }), down = sv('path', { fill: color, 'fill-opacity': 0.62 });
       const txt = number ? sv('text', { y: CH / 2 - 6, 'text-anchor': 'middle', class: 'pl-n', 'font-size': 14, 'font-weight': 600, fill: D.ink }) : null;
-      g.append(sv('rect', { x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 9, fill: '#0e1930', stroke: color, 'stroke-width': 1.6 }),
+      g.append(sv('rect', { x: -CW / 2, y: -CH / 2, width: CW, height: CH, rx: 9, fill: D.paper, stroke: color, 'stroke-width': 1.6 }),
         sv('path', { d: `M${-(CW - 12) / 2} ${zero}h${CW - 12}`, stroke: color, 'stroke-opacity': 0.45 }), up, down);
       if (txt) g.append(txt);
       g.set = (rec, v) => {
@@ -172,9 +172,9 @@ const Player = ((Model) => {
           o.dot = dot(f); o.card = card(D.color[f], true); o.g = hidden(sv('g', { class: 'pl-w' }, o.dot, o.card));
         } else {
           o.glow = hidden(sv('circle', { cx: D.dock, cy: y, r: 58, fill: `url(#pl-g${f})` }));
-          o.dot = hidden(dot(f)); o.wait = hidden(card(D.dim[f], false)); o.card = hidden(card(D.color[f], false));
+          o.dot = hidden(dot(f)); o.wait = hidden(card(D.pale[f], false)); o.card = hidden(card(D.color[f], false));
           o.wait.setAttribute('transform', `translate(${D.dock} ${y})`);
-          o.txt = hidden(sv('text', { x: D.dock + CW / 2 + 10, y: y + 15, class: 'pl-n', 'font-size': 19, 'font-weight': 700, fill: D.color[f] }));
+          o.txt = hidden(sv('text', { x: D.dock + CW / 2 + 10, y: y + 15, class: 'pl-n', 'font-size': 19, 'font-weight': 700, fill: D.text[f] }));
           o.g = sv('g', { class: 'pl-w' }, o.glow, o.dot, o.wait, o.card, o.txt);
         }
         const over = (ev) => tipShow(ev.clientX, ev.clientY, `${nameOf(d)}, frame ${f + 1}`, describe(i, f));
@@ -208,7 +208,7 @@ const Player = ((Model) => {
         if (t !== null) {                                 // ready when the clock begins, bright when the words meet
           const k = c - t, level = k < 0.5 ? 0.5 * ramp(k, -0.1, 0) : k < 0.68 ? mix(0.5, 1, ramp(k, 0.5, 0.68, 'o')) : 1 - ramp(k, 0.72, 0.9);
           u.glow.setAttribute('fill', `url(#pl-g${f})`); u.glow.setAttribute('opacity', level);
-          u.disc.setAttribute('fill', D.dim[f]); u.disc.setAttribute('stroke', D.color[f]); u.disc.setAttribute('opacity', Math.min(1, 2 * level));
+          u.disc.setAttribute('fill', D.soft[f]); u.disc.setAttribute('stroke', D.color[f]); u.disc.setAttribute('opacity', Math.min(1, 2 * level));
         }
         const n = Math.floor(c + 0.2), a = ((n - 1 + ramp(c, n - 0.2, n, 'o') - D.offset[u.s]) * 45 - 67.5) * Math.PI / 180;
         u.hand.setAttribute('cx', u.x + 46 * Math.cos(a)); u.hand.setAttribute('cy', D.mid + 46 * Math.sin(a));

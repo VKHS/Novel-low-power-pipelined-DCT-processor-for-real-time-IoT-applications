@@ -4,11 +4,12 @@
 
 **The processor at work, clock by clock**
 
-* Three animations, drawn from the cycle-accurate models: every word of three frames in the pipeline, an 8 × 8 block between rows and
-  columns, and the same frames on the silicon of an Artix-7. Animated SVG, no script; `scripts/make_animations.py --film` also writes MP4 and GIF.
+* `animations/`: every word of three frames in the pipeline, an 8 × 8 block between rows and columns, the same frames on the silicon of an
+  Artix-7, and a photograph through the Verilog. Drawn from the models and the netlist, on a light ground, as SVG, MP4 and GIF, with an index.
 * `docs/clock_by_clock.md`: one frame through every register, with a table of every clock, all registers as CSV, the reason for the
   latency of 19 clocks, and the way from eight samples to a cosine.
 * `pdct_apps.trace`: name, value, weights, parents and registers of every word of your own samples.
+* Indexes for the chapters (`docs/README.md`) and for the figures (`figures/README.md`).
 * The results page has the animation as an instrument: play, single steps, sliders for the samples, the content of all 44 registers.
 
 **The FPGA of the paper**

@@ -11,13 +11,12 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from .flow8 import BG0, BG1, DOT, FRAME, INK, INK2, LINE, MONO, PANEL, SANS, pace, text
+from .colors import (AROUND, CARD, CLOCK, CLOCK_TEXT, DOT, FRAME, FREE_EDGE, GROUND, IDLE, INK, INK2, KIND, LINE, SLICE, SLICE_EDGE, TEXT, ground)
+from .flow8 import MONO, SANS, pace, text
 from .motion import Scene, n
 
 ROOT = Path(__file__).resolve().parents[2]
 W, H = 1400, 790
-IDLE = "#2b3d69"                                         # a cell that carries no frame
-KIND = {"M": "#22345e", "L": "#1b2a4d", "B": "#54408f", "D": "#1f6b5e", "I": "#46557d", "K": "#6b5a35", "G": "#5a3a5e", "P": "#5a3a5e", "C": "#2e3a5c", "H": "#6b5a35"}
 
 
 def load() -> dict:
@@ -86,7 +85,7 @@ def die_map(d: dict, x0, y0, w, h) -> tuple[str, callable]:
     die = d["die"]
     fx = lambda x: x0 + (x + .5) / die["columns"] * w                                                          # noqa: E731
     fy = lambda y: y0 + y / die["rows"] * h                                                                     # noqa: E731
-    s = f'<rect x="{x0 - 8}" y="{y0 - 8}" width="{w + 16}" height="{h + 16}" rx="10" fill="#0a1022" stroke="{LINE}" stroke-width="2"/>'
+    s = f'<rect x="{x0 - 8}" y="{y0 - 8}" width="{w + 16}" height="{h + 16}" rx="10" fill="{CARD}" stroke="{LINE}" stroke-width="2"/>'
     paths = defaultdict(str)
     for x, k, a, b in die["runs"]:
         cw = w / die["columns"] * (.92 if k in "LM" else 1.7)
@@ -109,42 +108,41 @@ def scene(frames, slow: float = 1.0, hold: float = 3.0, name: str = "compact, PI
         return T[i] + (k - i) * (T[i + 1] - T[i]) if k >= 0 else T[0] + k * (T[1] - T[0])
     sc = Scene(W, H, dur, "Three frames inside the FPGA, clock by clock",
                "Placed cells of the 8-point processor on an Artix-7. A cell is lit while it holds or computes a bit of a frame.", poster=at(17.6))
-    sc.defs(f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset="1" stop-color="{BG0}"/></linearGradient>')
     for i, col in enumerate(FRAME):
-        sc.defs(f'<radialGradient id="h{i}"><stop offset="0" stop-color="{col}" stop-opacity=".55"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient>')
-    sc.static(f'<rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>')
+        sc.defs(f'<radialGradient id="h{i}"><stop offset="0" stop-color="{col}" stop-opacity=".42"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></radialGradient>')
+    sc.static(ground(W, H))
     # ---------------------------------------------------------------- die on the left
     dx, dy, dw, dh = 48, 142, 236, 470
     s, where = die_map(d, dx, dy, dw, dh)
     z = Zoom(d, c, 372, 176, 990, 446)
     tile = "".join(f"M{n(where(q[1], q[2])[0] - 1.2 + 1.3 * q[3])} {n(where(q[1], q[2])[1])}h1.3v2.8h-1.3z" for q in c["cells"] if q[6] < 6)
-    s += f'<path d="{tile}" fill="#ffe3b8"/>'
+    s += f'<path d="{tile}" fill="{INK}"/>'
     a, b = where(z.cols[0], z.r0), where(z.cols[-1], z.r1 + 1)
     bx = (a[0] - 5, a[1] - 4, b[0] - a[0] + 10, b[1] - a[1] + 8)
     s += rect(bx, f' fill="none" stroke="{INK}" stroke-width="1.8" rx="3"')
     zx, zy, zw, zh = 352, 134, 1026, 506
     s += (f'<path d="M{n(bx[0] + bx[2])} {n(bx[1])}L{zx} {zy}V{zy + zh}L{n(bx[0] + bx[2])} {n(bx[1] + bx[3])}z" fill="{INK}" fill-opacity=".05"/>'
           f'<path d="M{n(bx[0] + bx[2])} {n(bx[1])}L{zx} {zy}M{n(bx[0] + bx[2])} {n(bx[1] + bx[3])}L{zx} {zy + zh}" stroke="{INK}" stroke-opacity=".35" stroke-width="1.3"/>')
-    s += f'<rect x="{zx}" y="{zy}" width="{zw}" height="{zh}" rx="14" fill="{PANEL}" fill-opacity=".5" stroke="{LINE}" stroke-width="1.5"/>'
+    s += f'<rect x="{zx}" y="{zy}" width="{zw}" height="{zh}" rx="14" fill="{CARD}" stroke="{LINE}" stroke-width="1.5"/>'
     s += text(dx - 6, dy - 20, "Artix-7 XC7A50T, whole die", 17, INK2)
     s += text(dx - 6, dy + dh + 34, f"{c['slices']} of 8,150 slices", 19, INK, 650)
     s += text(dx - 6, dy + dh + 58, "0 DSP, 0 block RAM", 17, INK2)
     # ---------------------------------------------------------------- slices of the zoom
     used = sorted({(q[1], q[2], q[3]) for q in c["cells"] if q[1] in z.pos and z.r0 <= q[2] <= z.r1})
     grid = "".join(rect(z.slice(x, y, k), ' rx="3"') for x in z.cols for y in range(z.r0, z.r1 + 1) if y != z.spine for k in (0, 1))
-    s += f'<g fill="#0c1630" stroke="#1a2747" stroke-width="1">{grid}</g>'
-    s += f'<g fill="#121e3c" stroke="#33476f" stroke-width="1.2">{"".join(rect(z.slice(*u), " rx=" + chr(34) + "3" + chr(34)) for u in used)}</g>'
+    s += f'<g fill="{GROUND}" stroke="{FREE_EDGE}" stroke-width="1">{grid}</g>'
+    s += f'<g fill="{SLICE}" stroke="{SLICE_EDGE}" stroke-width="1.2">{"".join(rect(z.slice(*u), " rx=" + chr(34) + "3" + chr(34)) for u in used)}</g>'
     for mx, k in z.marks:
-        s += f'<path d="M{n(mx)} {n(z.y0)}V{n(z.y0 + z.rh * (z.r1 - z.r0 + 1) - 4)}" stroke="{KIND[k]}" stroke-width="9" stroke-opacity=".8"/>'
+        s += f'<path d="M{n(mx)} {n(z.y0)}V{n(z.y0 + z.rh * (z.r1 - z.r0 + 1) - 4)}" stroke="{KIND[k]}" stroke-width="13"/>'
         s += (f'<text transform="translate({n(mx + 4.5)} {n(z.y0 + z.rh * (z.r1 - z.r0 + 1) / 2)}) rotate(-90)" font-family="{SANS}" font-size="12.5" fill="{INK}" '
               f'fill-opacity=".85" text-anchor="middle">{"block RAM" if k == "B" else "DSP"} column, not used</text>')
     if z.spine:
         y = z.y0 + (z.spine - z.r0 + .5) * z.rh - 2
-        s += f'<path d="M{z.pos[z.cols[0]]} {n(y)}H{n(z.pos[z.cols[-1]] + z.cw)}" stroke="#8a744a" stroke-width="3"/>'
-        s += text(z.pos[z.cols[0]] + 2, y - 7, "clock row", 13, "#c9ab72")
+        s += f'<path d="M{z.pos[z.cols[0]]} {n(y)}H{n(z.pos[z.cols[-1]] + z.cw)}" stroke="{CLOCK}" stroke-width="3"/>'
+        s += text(z.pos[z.cols[0]] + 2, y - 7, "clock row", 13, CLOCK_TEXT)
     inside = [i for i, q in enumerate(c["cells"]) if q[1] in z.pos and q[6] < 6 and z.r0 <= q[2] <= z.r1]
     around = [q for q in c["cells"] if q[1] in z.pos and q[6] == 6 and z.r0 <= q[2] <= z.r1]
-    s += f'<g fill="{IDLE}">' + "".join(rect(z.cell(c["cells"][i])) for i in inside) + '</g><g fill="#1d2a4c">' + "".join(rect(z.cell(q)) for q in around) + "</g>"
+    s += f'<g fill="{IDLE}">' + "".join(rect(z.cell(c["cells"][i])) for i in inside) + f'</g><g fill="{AROUND}">' + "".join(rect(z.cell(q)) for q in around) + "</g>"
     # stage names above the centre of their cells
     mid = defaultdict(list)
     for i in inside:
@@ -210,7 +208,7 @@ def _frame_text(sc: Scene, at, last: int, dur: float, c: dict, d: dict) -> None:
            (lat + 8, 99, "Every register is ready for the next frame as soon as a word has left it.")]
     for a, b, s in cap:
         t0, t1 = (at(a) if a else 0.0), (at(b) if b < last else dur)
-        sc.actor(text(40, 82, s, 20, "#c9d6f2"), life=(t0, t1), opacity=[(t0, 0 if a else 1), (min(t0 + .3, t1), 1)])
+        sc.actor(text(40, 82, s, 20, TEXT), life=(t0, t1), opacity=[(t0, 0 if a else 1), (min(t0 + .3, t1), 1)])
     sc.static(text(1262, 58, "clock", 20, INK2, 500, "end"))
     for t in range(last):
         t0, t1 = (at(t) if t else 0.0), (at(t + 1) if t + 1 < last else dur)

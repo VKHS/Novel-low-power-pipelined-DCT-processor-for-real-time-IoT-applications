@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The moving picture at the top of the README and the card for links to the repository.
+"""A photograph on its way through the Verilog, and the card for links to the repository.
 
-    python3 scripts/make_hero.py        # -> figures/hero.gif, figures/social_preview.png
+    python3 scripts/make_hero.py        # -> animations/04_photograph.gif and .mp4, figures/social_preview.png
 
 A photograph goes through the Verilog of the 2-D processor (Verilator).  Left: the pixels, which
 fade once they have been sent; middle: the coefficients of the block that is leaving; right: the
@@ -15,6 +15,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import matplotlib
@@ -23,7 +24,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "python"), str(ROOT / "scripts"), str(ROOT / "experiments")]
-from figs import style as S  # noqa: E402
+from figs.film import encode  # noqa: E402
+from make_animations import OUT, index, note_film  # noqa: E402
 
 W = 12
 FONTS = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
@@ -109,7 +111,7 @@ def main() -> int:
     layer = aa((CW, CH), shapes)
     base.paste(layer, (0, 0), layer)
     d = ImageDraw.Draw(base)
-    f22, f20b, f17, f16 = font(19), font(22, bold=True), font(17), font(16)
+    f20b, f17, f16 = font(22, bold=True), font(17), font(16)
     text(d, (X1, 24), "8-bit pixels in", f20b)
     text(d, (mid, 24), "the Verilog of this repository", f20b, anchor="ma")
     text(d, (X2, 24), "rebuilt from its coefficients", f20b)
@@ -177,11 +179,21 @@ def main() -> int:
     pal = Image.new("P", (1, 1))
     pal.putpalette([v for c in colours for v in c] + [0] * (768 - 3 * len(colours)))
     q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
-    out = ROOT / "figures" / "hero.gif"
+    out = OUT / "04_photograph.gif"
     q[0].save(out, save_all=True, append_images=q[1:], duration=dur, loop=0, optimize=False)
     if shutil.which("gifsicle"):
         subprocess.run(["gifsicle", "-b", "-O3", "--no-warnings", str(out)], check=True)
-    print(f"figures/hero.gif: {len(frames)} frames, {CW} x {CH}, {out.stat().st_size / 1e6:.2f} MB; {clocks:,} clocks, {psnr:.1f} dB, {wrong} wrong words")
+    with tempfile.TemporaryDirectory() as tmp:                         # the same pictures as a film, one step = 70 ms
+        k = 0
+        for fr, ms in zip(frames, dur):
+            for _ in range(max(1, round(ms / 70))):
+                fr.save(Path(tmp) / f"{k:05d}.png", compress_level=1)
+                k += 1
+        encode(Path(tmp) / "%05d.png", "100/7", out.with_suffix(""))
+    note_film("04_photograph", sum(dur) / 1000)
+    (OUT / "README.md").write_text(index(), encoding="utf-8")
+    print(f"animations/04_photograph.gif, .mp4: {len(frames)} pictures, {CW} x {CH}, {out.stat().st_size / 1e6:.2f} and {out.with_suffix('.mp4').stat().st_size / 1e6:.2f} MB; "
+          f"{clocks:,} clocks, {psnr:.1f} dB, {wrong} wrong words")
 
     # ---------------------------------------------------------------- card for links (Settings, Social preview)
     PW, PH = 1280, 640

@@ -2,7 +2,7 @@
 PY ?= python3
 export PYTHONPATH := $(CURDIR)/python
 
-.PHONY: all test smoke quick emit vectors rtl lint hls matlab demos experiments experiments-quick board arty cocotb figures animations hero models models-check report artifact check selfcheck clean
+.PHONY: all test smoke quick emit vectors rtl lint hls matlab demos experiments experiments-quick board arty cocotb figures animations films hero models models-check report artifact check selfcheck clean
 
 all: test
 
@@ -56,10 +56,13 @@ cocotb:                   ## the Verilog driven from Python
 figures:                  ## the still figures from the models, the build record and the stored experiments
 	$(PY) scripts/make_figures.py
 
-animations:               ## the pipeline, an 8 x 8 block and the silicon, clock by clock (animated SVG)
+animations:               ## animations/*.svg: the pipeline, an 8 x 8 block and the Artix-7, clock by clock
 	$(PY) scripts/make_animations.py
 
-hero:                     ## the moving picture of the README and the preview card
+films:                    ## the same as MP4 and GIF (rsvg-convert, ffmpeg; about ten minutes)
+	$(PY) scripts/make_animations.py --film
+
+hero:                     ## animations/04_photograph (Verilator) and the preview card figures/social_preview.png
 	$(PY) scripts/make_hero.py
 
 models:                   ## ONNX graphs and HDF5 files of every processor (models/), with models/README.md

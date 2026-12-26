@@ -14,7 +14,8 @@ from pdct import dct2d
 from pdct.images import luma
 from pdct.pipeline2d import LATENCY_2D, Pipeline2D, run_blocks
 
-from .flow8 import BG0, BG1, FRAME, INK, INK2, LINE, MONO, PANEL, text
+from .colors import AMBER, CARD, DOT, EMPTY, FRAME, FRAME_SOFT, FRAME_TEXT, INK, INK2, LINE, PANEL, TEXT, ground, mix
+from .flow8 import MONO, text
 from .motion import Scene, n
 
 W, H = 1400, 742
@@ -24,7 +25,6 @@ MX, MY = 548, 160                                        # memory
 CX, CY = 1092, 176                                       # coefficients
 ROW, COL = (372, 484), (906, 1018)                       # the two processors, x range
 AXIS = MY + 4 * MCELL                                    # height of the data stream
-EMPTY = "#101a31"
 Y0 = 64, 244                                             # first pixel in the photograph
 
 
@@ -62,12 +62,9 @@ def follow(bl, w: int = 12):
     return writes, outs
 
 
-def shade(v: float, top: float, color: str) -> str:
-    """Dark for zero, the colour of the block for the largest word (logarithmic)."""
-    f = min(1.0, math.log2(1 + abs(v)) / math.log2(1 + top)) ** 1.3
-    a = (24, 36, 66)
-    b = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
-    return "#" + "".join(f"{round(p + (q - p) * f):02x}" for p, q in zip(a, b))
+def shade(v: float, top: float, block: int) -> str:
+    """A light tint for zero, the full colour of the block for the largest word (logarithmic)."""
+    return mix(FRAME_SOFT[block], FRAME[block], min(1.0, math.log2(1 + abs(v)) / math.log2(1 + top)) ** 1.6)
 
 
 def scene(slow: float = 1.0, hold: float = 3.0) -> Scene:
@@ -87,10 +84,9 @@ def scene(slow: float = 1.0, hold: float = 3.0) -> Scene:
     sc = Scene(W, H, dur, "An 8 by 8 block clock by clock",
                "Pixels pass the row processor, wait in a 64-word memory that two blocks share, pass the column processor and leave as coefficients.",
                poster=at(118))
-    sc.defs(f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset="1" stop-color="{BG0}"/></linearGradient>')
-    s = f'<rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>'
+    s = ground(W, H)
     for x, y, c in ((PX, PY, CELL), (MX, MY, MCELL), (CX, CY, CELL)):
-        s += f'<rect x="{x - 10}" y="{y - 10}" width="{8 * c + 20}" height="{8 * c + 20}" rx="12" fill="{PANEL}" fill-opacity=".6" stroke="{LINE}" stroke-width="1.5"/>'
+        s += f'<rect x="{x - 10}" y="{y - 10}" width="{8 * c + 20}" height="{8 * c + 20}" rx="12" fill="{CARD}" stroke="{LINE}" stroke-width="1.5"/>'
     s += text(PX - 4, PY - 24, "8 × 8 pixels", 19, INK, 650)
     s += text(MX - 4, MY - 24, "One 64-word memory", 19, INK, 650)
     s += text(CX - 4, CY - 24, "64 coefficients", 19, INK, 650)
@@ -114,7 +110,7 @@ def scene(slow: float = 1.0, hold: float = 3.0) -> Scene:
     top = max(abs(w[3]) for w in writes)
     cell: dict = {a: [] for a in range(64)}
     for t, a, b, v, _ in writes:
-        cell[a].append((at(t + .5), shade(v, top, FRAME[b]) if b >= 0 else EMPTY))
+        cell[a].append((at(t + .5), shade(v, top, b) if b >= 0 else EMPTY))
     for a in range(64):
         x, y = MX + MCELL * (a % 8), MY + MCELL * (a // 8)
         sc.actor(f'<rect x="{x + 1.5}" y="{y + 1.5}" width="{MCELL - 3}" height="{MCELL - 3}" rx="5"/>', fill=[(0.0, EMPTY), *cell[a]])
@@ -124,15 +120,15 @@ def scene(slow: float = 1.0, hold: float = 3.0) -> Scene:
     for b in range(nb):
         t0, t1 = at(19 + 64 * b), at(19 + 64 * (b + 1))
         m = MX + 4 * MCELL
-        sc.actor(text(m, MY + 8 * MCELL + 38, f"block {b + 1} goes in {order[b % 2]}", 18, FRAME[b], 650, "middle"), life=(t0, t1))
+        sc.actor(text(m, MY + 8 * MCELL + 38, f"block {b + 1} goes in {order[b % 2]}", 18, FRAME_TEXT[b], 650, "middle"), life=(t0, t1))
         if b:
-            sc.actor(text(m, MY + 8 * MCELL + 62, f"while block {b} leaves in the same order", 18, FRAME[b - 1], 500, "middle"), life=(t0, t1))
-    sc.actor(text(MX + 4 * MCELL, MY + 8 * MCELL + 38, f"block {nb} leaves {order[nb % 2]}", 18, FRAME[nb - 1], 650, "middle"), life=(at(19 + 64 * nb), dur))
+            sc.actor(text(m, MY + 8 * MCELL + 62, f"while block {b} leaves in the same order", 18, FRAME_TEXT[b - 1], 500, "middle"), life=(t0, t1))
+    sc.actor(text(MX + 4 * MCELL, MY + 8 * MCELL + 38, f"block {nb} leaves {order[nb % 2]}", 18, FRAME_TEXT[nb - 1], 650, "middle"), life=(at(19 + 64 * nb), dur))
     # ------------------------------------------------------------ coefficients
     topc = max(abs(o[4]) for o in outs)
     for u in range(8):
         for v in range(8):
-            steps = [(at(t), shade(y, topc, FRAME[b])) for t, b, uu, vv, y in outs if (uu, vv) == (u, v)]
+            steps = [(at(t), shade(y, topc, b)) for t, b, uu, vv, y in outs if (uu, vv) == (u, v)]
             sc.actor(f'<rect x="{CX + CELL * v + 1}" y="{CY + CELL * u + 1}" width="{CELL - 2}" height="{CELL - 2}" rx="4"/>', fill=[(0.0, EMPTY), *steps])
     keys = [(at(t), (CX + CELL * v, CY + CELL * u), "cut") for t, b, u, v, y in outs]
     sc.actor(f'<rect width="{CELL}" height="{CELL}" rx="5" fill="none" stroke="{INK}" stroke-width="3"/>', pos=keys, life=(at(LATENCY_2D), at(last)))
@@ -143,7 +139,7 @@ def scene(slow: float = 1.0, hold: float = 3.0) -> Scene:
             for k in range(j, 64 * nb, 3):
                 keys += [(at(first + k - .5), (a, AXIS), "cut"), (at(first + k + 2.45), (b, AXIS), "lin")]
             col = [(at(first + 64 * f + j - .5), FRAME[f]) for f in range(nb)]
-            sc.actor(f'<rect x="-6" y="-6" width="12" height="12" rx="3.5"/>', pos=keys, fill=col, life=(keys[0][0], keys[-1][0]))
+            sc.actor('<rect x="-6" y="-6" width="12" height="12" rx="3.5"/>', pos=keys, fill=col, life=(keys[0][0], keys[-1][0]))
     for (a, b), first in ((ROW, 0), (COL, 84)):            # the processors glow in the colour of the block that enters
         m = (a + b) / 2
         for f in range(nb):
@@ -158,14 +154,14 @@ def scene(slow: float = 1.0, hold: float = 3.0) -> Scene:
 def _chip(a: float, b: float, what: str) -> str:
     """A processor: three adder pairs and the rotation unit in small."""
     m = (a + b) / 2
-    s = f'<rect x="{a}" y="{AXIS - 72}" width="{b - a}" height="144" rx="16" fill="#0c1630" stroke="{LINE}" stroke-width="2.2"/>'
+    s = f'<rect x="{a}" y="{AXIS - 72}" width="{b - a}" height="144" rx="16" fill="{CARD}" stroke="{LINE}" stroke-width="2.2"/>'
     for i in range(3):
         x = a + 20 + 24 * i
-        s += (f'<circle cx="{n(x)}" cy="{AXIS - 28}" r="9.5" fill="#13203d" stroke="{INK2}" stroke-width="1.8"/>'
+        s += (f'<circle cx="{n(x)}" cy="{AXIS - 28}" r="9.5" fill="{PANEL}" stroke="{INK2}" stroke-width="1.8"/>'
               f'<path d="M{n(x - 4)} {AXIS - 30}h8M{n(x)} {AXIS - 34}v8M{n(x - 4)} {AXIS - 23}h8" stroke="{INK}" stroke-width="1.7"/>')
     x = a + 92
-    s += f'<rect x="{x - 10}" y="{AXIS - 38}" width="20" height="20" rx="5" fill="#13203d" stroke="#ffb454" stroke-width="1.8"/>'
-    s += f'<path d="M{x + 3.6} {AXIS - 32}A5 5 0 1 0 {x + 4.6} {AXIS - 26}" stroke="#ffb454" stroke-width="1.8" fill="none"/>'
+    s += f'<rect x="{x - 10}" y="{AXIS - 38}" width="20" height="20" rx="5" fill="{PANEL}" stroke="{AMBER}" stroke-width="1.8"/>'
+    s += f'<path d="M{x + 3.6} {AXIS - 32}A5 5 0 1 0 {x + 4.6} {AXIS - 26}" stroke="{AMBER}" stroke-width="1.8" fill="none"/>'
     s += text(m, AXIS + 14, "8-point DCT", 16.5, INK, 650, "middle") + text(m, AXIS + 37, what, 17, INK2, 500, "middle")
     return s
 
@@ -203,7 +199,7 @@ def _words(sc: Scene, at, last: int, dur: float, nb: int) -> None:
            (147, 9999, "The order alternates from block to block, so one memory is enough.")]
     for a, b, s in cap:
         t0, t1 = (at(a) if a else 0.0), (at(b) if b < last else dur)
-        sc.actor(text(40, 82, s, 20, "#c9d6f2"), life=(t0, t1), opacity=[(t0, 0 if a else 1), (min(t0 + .3, t1), 1)])
+        sc.actor(text(40, 82, s, 20, TEXT), life=(t0, t1), opacity=[(t0, 0 if a else 1), (min(t0 + .3, t1), 1)])
     sc.static(text(1240, 58, "clock", 20, INK2, 500, "end"))
     for t in range(last):
         t0, t1 = (at(t) if t else 0.0), (at(t + 1) if t + 1 < last else dur)
@@ -214,7 +210,7 @@ def _words(sc: Scene, at, last: int, dur: float, nb: int) -> None:
     rows = (("pixels in", 0, 64), ("in the memory", 19, 128), ("coefficients out", LATENCY_2D, 64))
     for i, (name, *_r) in enumerate(rows):
         s += text(x0 - 14, y + 13 + 28 * i, name, 16, INK2, 500, "end") + f'<rect x="{x0}" y="{y + 28 * i}" width="{x1 - x0}" height="16" rx="8" fill="{PANEL}"/>'
-    s += "".join(f'<path d="M{n(x0 + p * c)} {y + 80}v{6 if c % 64 else 11}" stroke="#3a507e" stroke-width="1.5"/>' for c in range(0, last + 1, 16))
+    s += "".join(f'<path d="M{n(x0 + p * c)} {y + 80}v{6 if c % 64 else 11}" stroke="{DOT}" stroke-width="1.5"/>' for c in range(0, last + 1, 16))
     sc.static(s)
     for f in range(nb):
         for i, (_, off, span) in enumerate(rows):

@@ -14,13 +14,14 @@ from matplotlib.collections import PatchCollection
 from matplotlib.patches import Polygon, Rectangle
 
 from . import style as S
-from .flow8 import BG0, BG1, INK, INK2, LINE, PANEL, SANS, text
+from .colors import CARD, CLOCK, FREE_EDGE, GROUND, INK, INK2, KIND, LINE, SLICE, SLICE_EDGE, TEXT, ground
+from .colors import STAGE as STAGE_COLOR
+from .flow8 import SANS, text
 from .motion import n
-from .silicon import KIND, Zoom, configuration, die_map, load, rect
+from .silicon import Zoom, configuration, die_map, load, rect
 
 ROOT = Path(__file__).resolve().parents[2]
-STAGE = {0: ("stage 1", "#3fb6ff"), 1: ("stage 2", "#ffd34d"), 2: ("stage 3", "#ff7eb6"), 3: ("stage 4: waiting words", "#a98bff"),
-         4: ("rotation unit", "#ff9a3d"), 5: ("control", "#c3d0ea"), 6: ("test registers around it", "#53618a")}
+STAGE = dict(enumerate(zip(("stage 1", "stage 2", "stage 3", "stage 4: waiting words", "rotation unit", "control", "test registers around it"), STAGE_COLOR)))
 XC7A25T = {"slices": 3650, "lut": 14600, "ff": 29200, "dsp": 80, "bram": 45}          # DS180, tables 4 and 5
 
 
@@ -33,10 +34,9 @@ def floorplan(out) -> None:
     """Both speed versions on the die: cells by stage, the critical path on top."""
     d = load()
     W, H = 1400, 1130
-    s = (f'<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset="1" stop-color="{BG0}"/></linearGradient></defs>'
-         f'<rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>')
+    s = ground(W, H)
     s += text(40, 50, "The processor on an Artix-7", 31, INK, 700)
-    s += text(40, 82, "Every LUT, carry chain and flip-flop at its place. White: the longest path, from the ring to the square.", 20, "#c9d6f2")
+    s += text(40, 82, "Every LUT, carry chain and flip-flop at its place. Black line: the longest path, from the ring to the square.", 20, TEXT)
     x = 40
     for g, (name, col) in STAGE.items():
         s += f'<rect x="{x}" y="106" width="16" height="16" rx="3" fill="{col}"/>' + text(x + 23, 120, name, 17, INK2)
@@ -47,7 +47,7 @@ def floorplan(out) -> None:
     for (name, y0, h), note in zip(boxes, ("PIPE = 0", "PIPE = 4")):
         c = configuration(d, name)
         z = Zoom(d, c, 372, y0 + 62, 990, h - 78, share=4)
-        s += f'<rect x="352" y="{y0}" width="1026" height="{h}" rx="14" fill="{PANEL}" fill-opacity=".5" stroke="{LINE}" stroke-width="1.5"/>'
+        s += f'<rect x="352" y="{y0}" width="1026" height="{h}" rx="14" fill="{CARD}" stroke="{LINE}" stroke-width="1.5"/>'
         s += text(372, y0 + 32, f"{note}", 21, INK, 700)
         ns = sum(p["ns"] for p in c["critical_path"])
         s += text(486, y0 + 32, f"{c['mhz']:.0f} MHz · {c['slices']} slices · longest path {ns:.2f} ns · first coefficient after {c['latency']} clocks", 18, INK2)
@@ -58,13 +58,13 @@ def floorplan(out) -> None:
         dots = "".join(f"M{n(where(q[1], q[2])[0] - 1.2 + 1.3 * q[3])} {n(where(q[1], q[2])[1])}h1.3v4.4h-1.3z" for q in c["cells"])
         first = name.endswith("0")
         if first:                                         # both versions lie at the same place of the die: draw one box each
-            s += f'<path d="{dots}" fill="#ffe3b8"/>'
+            s += f'<path d="{dots}" fill="{INK}"/>'
         s += rect(bx, f' fill="none" stroke="{INK}" stroke-width="1.6" rx="3"' + ("" if first else ' stroke-dasharray="5 4"'))
         s += (f'<path d="M{n(bx[0] + bx[2])} {n(bx[1])}L352 {y0 + 14}M{n(bx[0] + bx[2])} {n(bx[1] + bx[3])}L352 {y0 + h - 14}" stroke="{INK}" '
               f'stroke-opacity=".3" stroke-width="1.3"/>')
     y = 1024
     for k, name in (("L", "logic"), ("M", "logic and memory"), ("B", "block RAM"), ("D", "DSP")):
-        s += f'<rect x="48" y="{y}" width="14" height="14" rx="3" fill="{KIND[k]}" stroke="#5a6fa3" stroke-width=".8"/>' + text(70, y + 12, f"{name} column", 15, INK2)
+        s += f'<rect x="48" y="{y}" width="14" height="14" rx="3" fill="{KIND[k]}" stroke="{INK2}" stroke-width=".8"/>' + text(70, y + 12, f"{name} column", 15, INK2)
         y += 23
     Path(out).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
                          f'aria-label="Placement of the processor on an Artix-7"><title>Placement of the processor on an Artix-7</title>{s}</svg>\n', encoding="utf-8")
@@ -73,16 +73,17 @@ def floorplan(out) -> None:
 def zoom(d: dict, c: dict, z: Zoom) -> str:
     used = sorted({tuple(q[1:4]) for q in c["cells"] if q[1] in z.pos and z.r0 <= q[2] <= z.r1})
     q3 = " rx=\"3\""
-    s = f'<g fill="#0c1630" stroke="#1a2747" stroke-width="1">{"".join(rect(z.slice(x, y, k), q3) for x in z.cols for y in range(z.r0, z.r1 + 1) if y != z.spine for k in (0, 1))}</g>'
-    s += f'<g fill="#121e3c" stroke="#33476f" stroke-width="1.2">{"".join(rect(z.slice(*u), q3) for u in used)}</g>'
+    s = f'<g fill="{GROUND}" stroke="{FREE_EDGE}" stroke-width="1">{"".join(rect(z.slice(x, y, k), q3) for x in z.cols for y in range(z.r0, z.r1 + 1) if y != z.spine for k in (0, 1))}</g>'
+    s += f'<g fill="{SLICE}" stroke="{SLICE_EDGE}" stroke-width="1.2">{"".join(rect(z.slice(*u), q3) for u in used)}</g>'
     y0, y1 = z.y0, z.y0 + z.rh * (z.r1 - z.r0 + 1) - 4
+    ym = ((y0 + (z.spine - z.r0 + .5) * z.rh if z.spine else y0) + y1) / 2            # names of the columns below the clock row
     for mx, k in z.marks:
-        s += f'<path d="M{n(mx)} {n(y0)}V{n(y1)}" stroke="{KIND[k]}" stroke-width="9" stroke-opacity=".8"/>'
-        s += (f'<text transform="translate({n(mx + 4.5)} {n((y0 + y1) / 2)}) rotate(-90)" font-family="{SANS}" font-size="12.5" fill="{INK}" fill-opacity=".85" '
+        s += f'<path d="M{n(mx)} {n(y0)}V{n(y1)}" stroke="{KIND[k]}" stroke-width="13"/>'
+        s += (f'<text transform="translate({n(mx + 4.5)} {n(ym)}) rotate(-90)" font-family="{SANS}" font-size="12.5" fill="{INK}" fill-opacity=".85" '
               f'text-anchor="middle">{"block RAM" if k == "B" else "DSP"} column, not used</text>')
     if z.spine:
         y = y0 + (z.spine - z.r0 + .5) * z.rh - 2
-        s += f'<path d="M{z.pos[z.cols[0]]} {n(y)}H{n(z.pos[z.cols[-1]] + z.cw)}" stroke="#8a744a" stroke-width="3"/>'
+        s += f'<path d="M{z.pos[z.cols[0]]} {n(y)}H{n(z.pos[z.cols[-1]] + z.cw)}" stroke="{CLOCK}" stroke-width="3"/>'
     by = defaultdict(str)
     for q in c["cells"]:
         if q[1] in z.pos and z.r0 <= q[2] <= z.r1:
@@ -102,12 +103,12 @@ def path(c: dict, z: Zoom) -> str:
                 prev = loc
     ctr = [(r[0] + r[2] * .6, r[1] + r[3] / 2) for r in pts]
     d = "M" + "L".join(f"{n(x)} {n(y)}" for x, y in ctr)
-    s = f'<path d="{d}" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="9" stroke-linejoin="round"/>'
-    s += f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>'
-    s += "".join(f'<circle cx="{n(x)}" cy="{n(y)}" r="4.2" fill="#ffffff"/>' for x, y in ctr[1:-1])
-    s += f'<circle cx="{n(ctr[0][0])}" cy="{n(ctr[0][1])}" r="7" fill="{BG0}" stroke="#ffffff" stroke-width="3"/>'
+    s = f'<path d="{d}" fill="none" stroke="{CARD}" stroke-opacity=".92" stroke-width="8" stroke-linejoin="round"/>'
+    s += f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="2.8" stroke-linejoin="round"/>'
+    s += "".join(f'<circle cx="{n(x)}" cy="{n(y)}" r="4.2" fill="{INK}" stroke="{CARD}" stroke-width="1.5"/>' for x, y in ctr[1:-1])
+    s += f'<circle cx="{n(ctr[0][0])}" cy="{n(ctr[0][1])}" r="7" fill="{CARD}" stroke="{INK}" stroke-width="3"/>'
     x, y = ctr[-1]
-    return s + f'<rect x="{n(x - 7)}" y="{n(y - 7)}" width="14" height="14" fill="#ffffff"/>'
+    return s + f'<rect x="{n(x - 7)}" y="{n(y - 7)}" width="14" height="14" fill="{INK}" stroke="{CARD}" stroke-width="1.5"/>'
 
 
 # ---------------------------------------------------------------------------------------- charts

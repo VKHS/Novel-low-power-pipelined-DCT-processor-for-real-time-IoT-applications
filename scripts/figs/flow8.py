@@ -14,13 +14,11 @@ import numpy as np
 from pdct.core8 import Config
 from pdct_apps.trace import BUTTERFLY, Trace, follow
 
+from .colors import (AMBER, AMBER_TEXT, CARD, DOT, FRAME, FRAME_PALE, FRAME_SOFT, FRAME_TEXT, GROUND, INK, INK2, LINE, PANEL, TEXT, ground)
 from .motion import Scene, actor, n
 
 SANS = "Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif"
 MONO = "'JetBrains Mono','SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
-BG0, BG1, PANEL, LINE, DOT, INK, INK2 = "#0b1224", "#101a33", "#13203d", "#243558", "#3a507e", "#f2f6ff", "#9db0d3"
-FRAME = ("#3fb6ff", "#ff9a3d", "#3ddc97")
-FRAME_DIM = ("#1d4f7a", "#7a4a1d", "#1d6b4a")
 
 W, H = 1400, 790
 ROW0, PITCH = 174, 62
@@ -72,7 +70,7 @@ def bars(recipe: np.ndarray, w: float, h: float, color: str, x0: float = 0.0, y0
 
 
 def card(recipe, value: float, color: str, w=CARD_W, h=CARD_H, number=True) -> str:
-    s = f'<rect x="{n(-w / 2)}" y="{n(-h / 2)}" width="{w}" height="{h}" rx="9" fill="#0e1930" stroke="{color}" stroke-width="1.6"/>'
+    s = f'<rect x="{n(-w / 2)}" y="{n(-h / 2)}" width="{w}" height="{h}" rx="9" fill="{CARD}" stroke="{color}" stroke-width="1.6"/>'
     s += bars(recipe, w - 12, h - 24 if number else h - 12, color, 0, -8 if number else 0)
     if number:
         s += text(0, h / 2 - 6, fmt(value), 14, INK, 600, "middle", MONO)
@@ -122,10 +120,9 @@ def scene(frames, cfg: Config = Config(w=12), slow: float = 1.0, hold: float = 3
     sc = Scene(W, H, dur, "An 8-point DCT clock by clock",
                "Samples enter one per clock, meet their partners in one adder pair per stage, pass one shared rotation unit and leave as "
                "coefficients. The bars of a card show how the eight samples enter the word.", poster=at(17.0))
-    sc.defs(f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset="1" stop-color="{BG0}"/></linearGradient>')
     for i, c in enumerate(FRAME):
-        sc.defs(f'<radialGradient id="g{i}"><stop offset="0" stop-color="{c}" stop-opacity=".75"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
-    sc.static(f'<rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>')
+        sc.defs(f'<radialGradient id="g{i}"><stop offset="0" stop-color="{c}" stop-opacity=".5"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
+    sc.static(ground(W, H))
     _stage_plan(sc, tr)
     _units(sc, tr, at, dur, last)
     _words(sc, tr, at, nf)
@@ -140,8 +137,7 @@ def word_map(frame, out, cfg: Config = Config(w=12)) -> None:
     from pathlib import Path
     tr = follow([frame], cfg)
     sc = Scene(W, H, 1.0, "All words of an 8-point DCT", "Every word of one frame with its value, the samples it holds and the clocks in which it waits.")
-    sc.defs(f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset="1" stop-color="{BG0}"/></linearGradient>')
-    sc.static(f'<rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/>')
+    sc.static(ground(W, H))
     _stage_plan(sc, tr)
     s = ""
     col = FRAME[0]
@@ -150,14 +146,14 @@ def word_map(frame, out, cfg: Config = Config(w=12)) -> None:
         first, second = (1, 2) if stage < 3 else (2, 1)      # stage 3 subtracts the earlier word from the later one
         when = sorted((u[stage][1].used, u[stage][first].name, u[stage][second].name) for u in tr.units if stage in u)
         for q, (t, a, b) in enumerate(when):
-            s += text(x, MID - 148 + 22 * q, f"{t}: {a} ± {b}", 14.5, "#c9d6f2", 500, "middle")
+            s += text(x, MID - 148 + 22 * q, f"{t}: {a} ± {b}", 14.5, TEXT, 500, "middle")
     x0, x1 = ROT[0] - 26, ROT[2] + 26
     s += _rotor()
     ang = {1: "−π/16", 2: "π/8", 3: "3π/16"}
     rot = sorted((u[4][2].used, u[4][1], u[4][2], u[4][3]) for u in tr.units if 4 in u)
     for q, (t, k, a, b) in enumerate(rot):
-        s += text((x0 + x1) / 2, MID + 8 + 21 * q, f"{t}: {ang[k]}", 15, "#ffcb85", 600, "middle")
-        s += text((x0 + x1) / 2, MID + 110 + 22 * q, f"{a.name}, {b.name} → X{tr.cfg.M.rotations[k].outputs[0]}, X{tr.cfg.M.rotations[k].outputs[1]}", 14.5, "#c9d6f2", 500, "middle")
+        s += text((x0 + x1) / 2, MID + 8 + 21 * q, f"{t}: {ang[k]}", 15, AMBER_TEXT, 600, "middle")
+        s += text((x0 + x1) / 2, MID + 110 + 22 * q, f"{a.name}, {b.name} → X{tr.cfg.M.rotations[k].outputs[0]}, X{tr.cfg.M.rotations[k].outputs[1]}", 14.5, TEXT, 500, "middle")
     for stage in range(4):
         for i in range(8):
             w = tr.word(0, stage, i)
@@ -169,12 +165,12 @@ def word_map(frame, out, cfg: Config = Config(w=12)) -> None:
     for i in range(8):
         w = tr.word(0, 4, i)
         s += f'<g transform="translate({DOCK} {n(y_of(i))})">{card(w.recipe, tr.real(w), col, number=False)}</g>'
-        s += text(DOCK + CARD_W / 2 + 10, y_of(i) + 15, fmt(tr.real(w)), 19, col, 700, "start", MONO)
+        s += text(DOCK + CARD_W / 2 + 10, y_of(i) + 15, fmt(tr.real(w)), 19, FRAME_TEXT[0], 700, "start", MONO)
         s += text(DOCK + CARD_W / 2 + 36, y_of(i) - 6, f"at {w.used}", 14, INK2)
     s += text(40, 50, "One frame, all forty words", 31, INK, 700)
-    s += text(40, 82, "Beside each card: the clocks in which the word waits. Above and below each unit: the clocks in which it works.", 20, "#c9d6f2")
+    s += text(40, 82, "Beside each card: the clocks in which the word waits. Above and below each unit: the clocks in which it works.", 20, TEXT)
     s += _legend(792, H - 74)
-    s += text(40, H - 80, "Input: " + ", ".join(f"{v}".replace("-", "−") for v in frame) + " (eight pixels, minus 128)", 17, "#c9d6f2")
+    s += text(40, H - 80, "Input: " + ", ".join(f"{v}".replace("-", "−") for v in frame) + " (eight pixels, minus 128)", 17, TEXT)
     s += text(40, H - 54, "W = 12, values in units of one grey level", 17, INK2)
     sc.static(s)
     Path(out).write_text(sc.still(0), encoding="utf-8")
@@ -207,7 +203,7 @@ def page_data(frames, cfg: Config = Config(w=12)) -> dict:
     full = follow(frames, cfg)
     units = "".join(_ring(k) + _plus_minus(x) for k, x in UNIT.items()) + _rotor() + _rotor_text()
     return {"view": [0, ROW0 - 78, W, 7 * PITCH + 130], "plan": "".join(plan.items) + units, "row0": ROW0, "pitch": PITCH, "mid": MID, "unit": UNIT, "rot": ROT,
-            "dock": DOCK, "tile": TILE, "card": [CARD_W, CARD_H], "color": FRAME, "dim": FRAME_DIM, "ink": INK, "ink2": INK2, "offset": {1: 0, 2: 3, 3: 8},
+            "dock": DOCK, "tile": TILE, "card": [CARD_W, CARD_H], "color": FRAME, "text": FRAME_TEXT, "soft": FRAME_SOFT, "pale": FRAME_PALE, "ink": INK, "paper": CARD, "ground": GROUND, "offset": {1: 0, 2: 3, 3: 8},
             "words": words, "adds": adds, "turns": turns, "latency": 19,
             "golden": {"w": cfg.w, "mode": cfg.mode, "frames": [list(map(int, f)) for f in frames],
                        "raw": [[full.word(f, d["stage"], d["index"]).raw for d in words] for f in range(len(frames))]}}
@@ -221,7 +217,7 @@ def _stage_plan(sc: Scene, tr: Trace) -> None:
     subs = {1: "pairs", 2: "pairs of pairs", 3: "all together", 4: "rotate into cosines"}
     box = {1: (82, 364), 2: (366, 646), 3: (648, 912), 4: (914, 1390)}
     for k, (a, b) in box.items():
-        s += f'<rect x="{a}" y="{ROW0 - 42}" width="{b - a}" height="{n(7 * PITCH + 84)}" rx="14" fill="{PANEL}" fill-opacity="{.55 if k % 2 else .28}"/>'
+        s += f'<rect x="{a}" y="{ROW0 - 42}" width="{b - a}" height="{n(7 * PITCH + 84)}" rx="14" fill="{PANEL}" fill-opacity="{1 if k % 2 else .5}"/>'
         s += text(a + 16, ROW0 - 52, names[k], 17, INK, 650) + text(a + 16 + 70, ROW0 - 52, subs[k], 17, INK2)
     d = dots = spokes = ""
     for stage in range(4):
@@ -307,7 +303,7 @@ def _units(sc: Scene, tr: Trace, at, dur: float, last: int) -> None:
             f = u[1].frame
             sc.actor(f'<circle r="78" fill="url(#g{f})"/>', pos=(x, MID), life=(at(t + .5), at(t + 1.25)),
                      opacity=[(at(t + .5), 0), (at(t + .68), 1, "o"), (at(t + 1.25), 0, "i")])
-            sc.actor(f'<circle r="37" fill="{FRAME_DIM[f]}" stroke="{FRAME[f]}" stroke-width="2.5"/>', pos=(x, MID), life=(at(t + .5), at(t + 1.1)),
+            sc.actor(f'<circle r="37" fill="{FRAME_SOFT[f]}" stroke="{FRAME[f]}" stroke-width="2.5"/>', pos=(x, MID), life=(at(t + .5), at(t + 1.1)),
                      opacity=[(at(t + .5), 0), (at(t + .62), 1), (at(t + .9), 1), (at(t + 1.1), 0)])
         sc.static(_plus_minus(x))
         keys = []                                        # pointer of the phase counter
@@ -331,14 +327,14 @@ def _units(sc: Scene, tr: Trace, at, dur: float, last: int) -> None:
                             (at(t + 2.45), (ROT[1], y)), (at(t + 3), (ROT[2], y)), (at(t + 3.25), (ROT[2], y))],
                  rotate=[(at(t + 1.45), 0), (at(t + 2.6), deg)], life=(at(t + .72), at(t + 3.32)),
                  opacity=[(at(t + .72), 0), (at(t + .95), 1), (at(t + 3.15), 1), (at(t + 3.32), 0)])
-        sc.actor(text(0, 0, label, 16, FRAME[f], 700, "middle", SANS), pos=(ROT[1], MID + 50), life=(at(t + 1.5), at(t + 2.6)),
+        sc.actor(text(0, 0, label, 16, FRAME_TEXT[f], 700, "middle", SANS), pos=(ROT[1], MID + 50), life=(at(t + 1.5), at(t + 2.6)),
                  opacity=[(at(t + 1.5), 0), (at(t + 1.7), 1), (at(t + 2.4), 1), (at(t + 2.6), 0)])
 
 
 def _ring(stage: int) -> str:
-    """Adder pair of a stage: the ring shows the eight phases of its controller, bright when the adder works."""
+    """Adder pair of a stage: the ring shows the eight phases of its controller, dark when the adder works."""
     x = UNIT[stage]
-    s = f'<circle cx="{x}" cy="{n(MID)}" r="37" fill="#0c1630" stroke="{LINE}" stroke-width="2"/>'
+    s = f'<circle cx="{x}" cy="{n(MID)}" r="37" fill="{CARD}" stroke="{LINE}" stroke-width="2"/>'
     for ph in range(8):
         busy = ph in BUTTERFLY[stage]
         s += _arc(x, MID, 46, ph * 45 - 90 + 4, 37, INK2 if busy else LINE, 5 if busy else 3)
@@ -351,14 +347,14 @@ def _plus_minus(x: float) -> str:
 
 def _rotor() -> str:
     x0, x1 = ROT[0] - 26, ROT[2] + 26
-    return (f'<rect x="{x0}" y="{n(MID - 62)}" width="{x1 - x0}" height="124" rx="22" fill="#0c1630" stroke="#ffb454" stroke-width="2.2"/>'
+    return (f'<rect x="{x0}" y="{n(MID - 62)}" width="{x1 - x0}" height="124" rx="22" fill="{CARD}" stroke="{AMBER}" stroke-width="2.2"/>'
             + _swirl((x0 + x1) / 2, MID - 34, 13))
 
 
 def _rotor_text() -> str:
     x = (ROT[0] + ROT[2]) / 2
     s = "".join(f'<circle cx="{v}" cy="{n(MID + 6)}" r="3" fill="{DOT}"/>' for v in ROT)
-    return s + text(x, MID + 84, "one rotation unit", 15, "#ffcb85", 600, "middle") + text(x, MID + 103, "for three angles", 15, INK2, 400, "middle")
+    return s + text(x, MID + 84, "one rotation unit", 15, AMBER_TEXT, 600, "middle") + text(x, MID + 103, "for three angles", 15, INK2, 400, "middle")
 
 
 def _arc(cx, cy, r, a0, sweep, color, width) -> str:
@@ -370,8 +366,8 @@ def _arc(cx, cy, r, a0, sweep, color, width) -> str:
 def _swirl(cx, cy, r) -> str:
     a = [math.radians(v) for v in (-60, 235)]
     x0, y0, x1, y1 = cx + r * math.cos(a[0]), cy + r * math.sin(a[0]), cx + r * math.cos(a[1]), cy + r * math.sin(a[1])
-    return (f'<path d="M{n(x0)} {n(y0)}A{r} {r} 0 1 1 {n(x1)} {n(y1)}" stroke="#ffb454" stroke-width="3" fill="none" stroke-linecap="round"/>'
-            f'<path d="M{n(x1 - 7)} {n(y1 + 1)}L{n(x1 + 5)} {n(y1 - 7)}L{n(x1 + 5)} {n(y1 + 6)}Z" fill="#ffb454"/>')
+    return (f'<path d="M{n(x0)} {n(y0)}A{r} {r} 0 1 1 {n(x1)} {n(y1)}" stroke="{AMBER}" stroke-width="3" fill="none" stroke-linecap="round"/>'
+            f'<path d="M{n(x1 - 7)} {n(y1 + 1)}L{n(x1 + 5)} {n(y1 - 7)}L{n(x1 + 5)} {n(y1 + 6)}Z" fill="{AMBER}"/>')
 
 
 def _words(sc: Scene, tr: Trace, at, nf: int) -> None:
@@ -409,10 +405,10 @@ def _words(sc: Scene, tr: Trace, at, nf: int) -> None:
                     ready = fly[-1][0]
                     # standby in the output registers, then the coefficient leaves
                     if ready < at(out) - 1e-6:
-                        sc.actor(card(rec, val, FRAME_DIM[f % 3], number=False), pos=dock, life=(ready, at(out)))
+                        sc.actor(card(rec, val, FRAME_PALE[f % 3], number=False), pos=dock, life=(ready, at(out)))
                     sc.actor(f'<circle r="58" fill="url(#g{f % 3})"/>', pos=dock, life=(at(out), at(out + .9)), opacity=[(at(out), .95), (at(out + .9), 0, "i")])
                     sc.actor(card(rec, val, col, number=False), pos=dock, life=(at(out), gone), scale=[(at(out), 1.18), (at(out + .5), 1, "o")])
-                    sc.actor(text(0, 0, fmt(val), 19, col, 700, "start", MONO), pos=(DOCK + CARD_W / 2 + 10, y + 15), life=(at(out), gone))
+                    sc.actor(text(0, 0, fmt(val), 19, FRAME_TEXT[f % 3], 700, "start", MONO), pos=(DOCK + CARD_W / 2 + 10, y + 15), life=(at(out), gone))
 
 
 def _to_dock(w):
@@ -471,7 +467,7 @@ def _header(sc: Scene, at, last: int, dur: float, nf: int) -> None:
            (27, 99, "The next frames follow without a gap.")]
     for a, b, s in cap:
         t0, t1 = (at(a) if a else 0.0), (at(b) if b < last else dur)
-        sc.actor(text(40, 82, s, 20, "#c9d6f2", 400), life=(t0, t1), opacity=[(t0, 0 if a else 1), (min(t0 + .3, t1), 1)])
+        sc.actor(text(40, 82, s, 20, TEXT, 400), life=(t0, t1), opacity=[(t0, 0 if a else 1), (min(t0 + .3, t1), 1)])
     sc.static(text(1262, 58, "clock", 20, INK2, 500, "end"))
     for t in range(last):
         t0, t1 = (at(t) if t else 0.0), (at(t + 1) if t + 1 < last else dur)
@@ -503,12 +499,12 @@ def _timeline(sc: Scene, at, last: int, dur: float, nf: int) -> None:
 
 def _legend(x: float, y: float) -> str:
     """How to read a card and the ring around an adder."""
-    s = f'<g transform="translate({x + 31} {y})">{card(np.array([0, 1, -1, 0, 0, 1, -1, 0.0]), 14, "#c9d6f2")}</g>'
-    s += text(x + 74, y - 13, "bars: the samples in a word,", 16, "#c9d6f2") + text(x + 74, y + 8, "added (up) or subtracted (down)", 16, "#c9d6f2")
-    s += text(x + 74, y + 29, "number: its value now", 16, "#c9d6f2")
+    s = f'<g transform="translate({x + 31} {y})">{card(np.array([0, 1, -1, 0, 0, 1, -1, 0.0]), 14, INK2)}</g>'
+    s += text(x + 74, y - 13, "bars: the samples in a word,", 16, TEXT) + text(x + 74, y + 8, "added (up) or subtracted (down)", 16, TEXT)
+    s += text(x + 74, y + 29, "number: its value now", 16, TEXT)
     cx = x + 372
     for ph in range(8):
         s += _arc(cx, y, 21, ph * 45 - 90 + 5, 35, INK2 if ph in BUTTERFLY[1] else LINE, 4 if ph in BUTTERFLY[1] else 2.6)
     s += f'<circle cx="{cx + 21 * math.cos(math.radians(-22))}" cy="{n(y + 21 * math.sin(math.radians(-22)))}" r="4" fill="{INK}"/>'
-    s += text(cx + 36, y - 3, "ring: the 8 clocks of a", 16, "#c9d6f2") + text(cx + 36, y + 18, "frame, bright = busy", 16, "#c9d6f2")
+    s += text(cx + 36, y - 3, "ring: the 8 clocks of a", 16, TEXT) + text(cx + 36, y + 18, "frame, dark = busy", 16, TEXT)
     return s

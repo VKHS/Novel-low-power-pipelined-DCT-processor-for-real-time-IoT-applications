@@ -309,7 +309,7 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; margin-
 td.n { white-space: nowrap; }
 
 /* ---- clock by clock: the player ------------------------------------------------------ */
-.pl-screen { background: linear-gradient(#101a33, #0b1224); border-radius: 12px; overflow-x: auto; }
+.pl-screen { background: #fbfaf7; border: 1px solid #dedad1; border-radius: 12px; overflow-x: auto; }
 .pl-screen svg { display: block; width: 100%; min-width: 860px; height: auto; }
 .pl-screen:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pl-n { font-family: var(--mono); }

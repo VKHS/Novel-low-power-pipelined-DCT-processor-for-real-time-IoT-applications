@@ -1,0 +1,17 @@
+{
+ "01_pipeline": {
+  "seconds": 32,
+  "drawing_sha256": "61ed744c4fa860d616865843fb50780dc1d04af1289521f53285a8706882cb80"
+ },
+ "02_block_8x8": {
+  "seconds": 29,
+  "drawing_sha256": "2ad875e3ea76cf41b0333d816a5c0ddd24d6f60d7aff17c99ac4bb0be21ce2de"
+ },
+ "03_artix7": {
+  "seconds": 32,
+  "drawing_sha256": "f12750d71a2e6403a423f379a9c4f13fdc8d4f2cb1af51adfdcc4baa0f064a21"
+ },
+ "04_photograph": {
+  "seconds": 9
+ }
+}
